@@ -1,0 +1,5714 @@
+[
+  {
+    "abbr": "E/OV",
+    "name": "ependymal and subendymal layer/olfactory ventricle",
+    "figStart": 1,
+    "figEnd": 14,
+    "apStart": 4.25,
+    "apEnd": 1.97
+  },
+  {
+    "abbr": "Epl",
+    "name": "external plexiform layer of the olfactory bulb",
+    "figStart": 1,
+    "figEnd": 9,
+    "apStart": 4.25,
+    "apEnd": 2.57
+  },
+  {
+    "abbr": "Fl",
+    "name": "glomerular layer of the olfactory bulb",
+    "figStart": 1,
+    "figEnd": 8,
+    "apStart": 4.25,
+    "apEnd": 2.65
+  },
+  {
+    "abbr": "GrO",
+    "name": "granule cell layer of the olfactory bulb",
+    "figStart": 1,
+    "figEnd": 9,
+    "apStart": 4.25,
+    "apEnd": 2.57
+  },
+  {
+    "abbr": "IPl",
+    "name": "internal plexiform layer of the olfactory bulb",
+    "figStart": 1,
+    "figEnd": 9,
+    "apStart": 4.25,
+    "apEnd": 2.57
+  },
+  {
+    "abbr": "Mi",
+    "name": "mitral cell layer of the olfactory bulb",
+    "figStart": 1,
+    "figEnd": 9,
+    "apStart": 4.25,
+    "apEnd": 2.57
+  },
+  {
+    "abbr": "ON",
+    "name": "olfactory nerve layer",
+    "figStart": 1,
+    "figEnd": 6,
+    "apStart": 4.25,
+    "apEnd": 2.93
+  },
+  {
+    "abbr": "aci",
+    "name": "anterior commissure, intrabulbar part",
+    "figStart": 1,
+    "figEnd": 13,
+    "apStart": 4.25,
+    "apEnd": 2.09
+  },
+  {
+    "abbr": "lo",
+    "name": "lateral olfactory tract",
+    "figStart": 1,
+    "figEnd": 40,
+    "apStart": 4.25,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "GrA",
+    "name": "granule cell layer of the accessory olfactory bulb",
+    "figStart": 2,
+    "figEnd": 3,
+    "apStart": 3.89,
+    "apEnd": 3.53
+  },
+  {
+    "abbr": "AOE",
+    "name": "anterior olfactory area external part",
+    "figStart": 3,
+    "figEnd": 7,
+    "apStart": 3.53,
+    "apEnd": 2.77
+  },
+  {
+    "abbr": "AOL",
+    "name": "anterior olfactory nucleus, lateral part",
+    "figStart": 3,
+    "figEnd": 11,
+    "apStart": 3.53,
+    "apEnd": 2.33
+  },
+  {
+    "abbr": "EPlA",
+    "name": "external plexiform layer of the accessory olfactory b",
+    "figStart": 3,
+    "figEnd": 6,
+    "apStart": 3.53,
+    "apEnd": 2.93
+  },
+  {
+    "abbr": "FlA",
+    "name": "glomerular layer of the accessory olfactory bulb",
+    "figStart": 3,
+    "figEnd": 6,
+    "apStart": 3.53,
+    "apEnd": 2.93
+  },
+  {
+    "abbr": "MiA",
+    "name": "mitral cell layer of the accessory olfactory bulb",
+    "figStart": 3,
+    "figEnd": 6,
+    "apStart": 3.53,
+    "apEnd": 2.93
+  },
+  {
+    "abbr": "vn",
+    "name": "vomeronasal nerve",
+    "figStart": 3,
+    "figEnd": 3,
+    "apStart": 3.53,
+    "apEnd": 3.53
+  },
+  {
+    "abbr": "AOB",
+    "name": "accessory olfactory bulb",
+    "figStart": 4,
+    "figEnd": 5,
+    "apStart": 3.17,
+    "apEnd": 3.05
+  },
+  {
+    "abbr": "AOD",
+    "name": "anterior olfactory area, dorsal part",
+    "figStart": 4,
+    "figEnd": 9,
+    "apStart": 3.17,
+    "apEnd": 2.57
+  },
+  {
+    "abbr": "AOM",
+    "name": "anterior olfactory nucleus, medial part",
+    "figStart": 4,
+    "figEnd": 14,
+    "apStart": 3.17,
+    "apEnd": 1.97
+  },
+  {
+    "abbr": "AOV",
+    "name": "anterior olfactory area, ventral part",
+    "figStart": 4,
+    "figEnd": 9,
+    "apStart": 3.17,
+    "apEnd": 2.57
+  },
+  {
+    "abbr": "FrA",
+    "name": "frontal association cortex",
+    "figStart": 4,
+    "figEnd": 8,
+    "apStart": 3.17,
+    "apEnd": 2.65
+  },
+  {
+    "abbr": "LO",
+    "name": "lateral orbital cortex",
+    "figStart": 4,
+    "figEnd": 17,
+    "apStart": 3.17,
+    "apEnd": 1.69
+  },
+  {
+    "abbr": "MO",
+    "name": "medial orbital cortex",
+    "figStart": 4,
+    "figEnd": 14,
+    "apStart": 3.17,
+    "apEnd": 1.97
+  },
+  {
+    "abbr": "VO",
+    "name": "ventral orbital cortex",
+    "figStart": 4,
+    "figEnd": 14,
+    "apStart": 3.17,
+    "apEnd": 1.97
+  },
+  {
+    "abbr": "A32",
+    "name": "cingulate cortex, area 32",
+    "figStart": 6,
+    "figEnd": 16,
+    "apStart": 2.93,
+    "apEnd": 1.77
+  },
+  {
+    "abbr": "DLO",
+    "name": "dorsolateral orbital cortex",
+    "figStart": 6,
+    "figEnd": 9,
+    "apStart": 2.93,
+    "apEnd": 2.57
+  },
+  {
+    "abbr": "rf",
+    "name": "rhinal fissure",
+    "figStart": 6,
+    "figEnd": 73,
+    "apStart": 2.93,
+    "apEnd": -5.07
+  },
+  {
+    "abbr": "AOP",
+    "name": "anterior olfactory area posterior part",
+    "figStart": 9,
+    "figEnd": 14,
+    "apStart": 2.57,
+    "apEnd": 1.97
+  },
+  {
+    "abbr": "DTT",
+    "name": "dorsal tenia tecta",
+    "figStart": 9,
+    "figEnd": 23,
+    "apStart": 2.57,
+    "apEnd": 0.97
+  },
+  {
+    "abbr": "M2",
+    "name": "secondary motor cortex",
+    "figStart": 9,
+    "figEnd": 42,
+    "apStart": 2.57,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "VTT",
+    "name": "ventral tenia tecta",
+    "figStart": 9,
+    "figEnd": 14,
+    "apStart": 2.57,
+    "apEnd": 1.97
+  },
+  {
+    "abbr": "AI",
+    "name": "agranular insular cortex",
+    "figStart": 10,
+    "figEnd": 10,
+    "apStart": 2.45,
+    "apEnd": 2.45
+  },
+  {
+    "abbr": "IEn",
+    "name": "intermediate endopiriform nucleus",
+    "figStart": 10,
+    "figEnd": 33,
+    "apStart": 2.45,
+    "apEnd": -0.23
+  },
+  {
+    "abbr": "Pir",
+    "name": "piriform cortex",
+    "figStart": 10,
+    "figEnd": 54,
+    "apStart": 2.45,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "AID",
+    "name": "agranular insular cortex, dorsal part",
+    "figStart": 11,
+    "figEnd": 27,
+    "apStart": 2.33,
+    "apEnd": 0.49
+  },
+  {
+    "abbr": "AIV",
+    "name": "agranular insular cortex, ventral part",
+    "figStart": 11,
+    "figEnd": 27,
+    "apStart": 2.33,
+    "apEnd": 0.49
+  },
+  {
+    "abbr": "DEn",
+    "name": "dorsal endopiriform nucleus",
+    "figStart": 11,
+    "figEnd": 51,
+    "apStart": 2.33,
+    "apEnd": -2.45
+  },
+  {
+    "abbr": "DTr",
+    "name": "dorsal transition zone",
+    "figStart": 11,
+    "figEnd": 11,
+    "apStart": 2.33,
+    "apEnd": 2.33
+  },
+  {
+    "abbr": "Fr3",
+    "name": "frontal cortex, area 3",
+    "figStart": 11,
+    "figEnd": 18,
+    "apStart": 2.33,
+    "apEnd": 1.53
+  },
+  {
+    "abbr": "M1",
+    "name": "primary motor cortex",
+    "figStart": 11,
+    "figEnd": 42,
+    "apStart": 2.33,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "Tu",
+    "name": "olfactory tubercle",
+    "figStart": 13,
+    "figEnd": 32,
+    "apStart": 2.09,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "A24a",
+    "name": "cingulate cortex, area 24a",
+    "figStart": 14,
+    "figEnd": 32,
+    "apStart": 1.97,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "A25",
+    "name": "cingulate cortex, area 25",
+    "figStart": 14,
+    "figEnd": 20,
+    "apStart": 1.97,
+    "apEnd": 1.33
+  },
+  {
+    "abbr": "AcbSh",
+    "name": "accumbens nucleus, shell region",
+    "figStart": 14,
+    "figEnd": 25,
+    "apStart": 1.97,
+    "apEnd": 0.73
+  },
+  {
+    "abbr": "S1J",
+    "name": "primary somatosensory cortex, jaw region",
+    "figStart": 14,
+    "figEnd": 23,
+    "apStart": 1.97,
+    "apEnd": 0.97
+  },
+  {
+    "abbr": "aca",
+    "name": "anterior commissure, anterior part",
+    "figStart": 14,
+    "figEnd": 32,
+    "apStart": 1.97,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "fmi",
+    "name": "forceps minor of the corpus callosum",
+    "figStart": 14,
+    "figEnd": 20,
+    "apStart": 1.97,
+    "apEnd": 1.33
+  },
+  {
+    "abbr": "A24b",
+    "name": "cingulate cortex, area 24b",
+    "figStart": 15,
+    "figEnd": 32,
+    "apStart": 1.93,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "CPu",
+    "name": "caudate putamen (striatum)",
+    "figStart": 15,
+    "figEnd": 50,
+    "apStart": 1.93,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "DI",
+    "name": "dysgranular insular cortex",
+    "figStart": 15,
+    "figEnd": 41,
+    "apStart": 1.93,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "ICj",
+    "name": "island of Calleja",
+    "figStart": 15,
+    "figEnd": 27,
+    "apStart": 1.93,
+    "apEnd": 0.49
+  },
+  {
+    "abbr": "LV",
+    "name": "lateral ventricle",
+    "figStart": 15,
+    "figEnd": 55,
+    "apStart": 1.93,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "Nv",
+    "name": "navicular nucleus of the basal forebrain",
+    "figStart": 15,
+    "figEnd": 18,
+    "apStart": 1.93,
+    "apEnd": 1.53
+  },
+  {
+    "abbr": "SHi",
+    "name": "septohippocampal nucleus",
+    "figStart": 15,
+    "figEnd": 26,
+    "apStart": 1.93,
+    "apEnd": 0.61
+  },
+  {
+    "abbr": "VP",
+    "name": "ventral pallidum",
+    "figStart": 15,
+    "figEnd": 35,
+    "apStart": 1.93,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "acbC",
+    "name": "accumbens nucleus, core region",
+    "figStart": 15,
+    "figEnd": 26,
+    "apStart": 1.93,
+    "apEnd": 0.61
+  },
+  {
+    "abbr": "mfb",
+    "name": "medial forebrain bundle",
+    "figStart": 15,
+    "figEnd": 44,
+    "apStart": 1.93,
+    "apEnd": -1.55
+  },
+  {
+    "abbr": "LSI",
+    "name": "lateral septal nucleus, intermediate part",
+    "figStart": 17,
+    "figEnd": 33,
+    "apStart": 1.69,
+    "apEnd": -0.23
+  },
+  {
+    "abbr": "cl",
+    "name": "claustrum",
+    "figStart": 17,
+    "figEnd": 22,
+    "apStart": 1.69,
+    "apEnd": 1.09
+  },
+  {
+    "abbr": "GI",
+    "name": "granular insular cortex",
+    "figStart": 18,
+    "figEnd": 41,
+    "apStart": 1.53,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "cg",
+    "name": "cingulum",
+    "figStart": 18,
+    "figEnd": 63,
+    "apStart": 1.53,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "ec",
+    "name": "external capsule",
+    "figStart": 18,
+    "figEnd": 67,
+    "apStart": 1.53,
+    "apEnd": -4.35
+  },
+  {
+    "abbr": "ICjM",
+    "name": "island of Calleja, major island",
+    "figStart": 19,
+    "figEnd": 24,
+    "apStart": 1.41,
+    "apEnd": 0.85
+  },
+  {
+    "abbr": "LAcbSh",
+    "name": "lateral accumbens, shell region",
+    "figStart": 19,
+    "figEnd": 25,
+    "apStart": 1.41,
+    "apEnd": 0.73
+  },
+  {
+    "abbr": "LSD",
+    "name": "lateral septal nucleus, dorsal part",
+    "figStart": 19,
+    "figEnd": 35,
+    "apStart": 1.41,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "LSS",
+    "name": "lateral stripe of the striatum",
+    "figStart": 19,
+    "figEnd": 32,
+    "apStart": 1.41,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "S1DZ",
+    "name": "primary somatosensory cortex, dysgranular zone",
+    "figStart": 19,
+    "figEnd": 44,
+    "apStart": 1.41,
+    "apEnd": -1.55
+  },
+  {
+    "abbr": "S1FL",
+    "name": "primary somatosensory cortex, forelimb",
+    "figStart": 19,
+    "figEnd": 38,
+    "apStart": 1.41,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "S1ULp",
+    "name": "primary somatosensory cortex, upper lip region",
+    "figStart": 19,
+    "figEnd": 44,
+    "apStart": 1.41,
+    "apEnd": -1.55
+  },
+  {
+    "abbr": "VDB",
+    "name": "nucleus of the vertical limb of the diagonal band",
+    "figStart": 19,
+    "figEnd": 25,
+    "apStart": 1.41,
+    "apEnd": 0.73
+  },
+  {
+    "abbr": "IG",
+    "name": "indusium griseum",
+    "figStart": 20,
+    "figEnd": 51,
+    "apStart": 1.33,
+    "apEnd": -2.45
+  },
+  {
+    "abbr": "S1DZO",
+    "name": "primary somatosensory cortex, oral dysgranular zone",
+    "figStart": 20,
+    "figEnd": 22,
+    "apStart": 1.33,
+    "apEnd": 1.09
+  },
+  {
+    "abbr": "LSV",
+    "name": "lateral septal nucleus, ventral part",
+    "figStart": 21,
+    "figEnd": 32,
+    "apStart": 1.21,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "MS",
+    "name": "medial septal nucleus",
+    "figStart": 21,
+    "figEnd": 29,
+    "apStart": 1.21,
+    "apEnd": 0.25
+  },
+  {
+    "abbr": "gcc",
+    "name": "genu of the corpus callosum",
+    "figStart": 21,
+    "figEnd": 24,
+    "apStart": 1.21,
+    "apEnd": 0.85
+  },
+  {
+    "abbr": "CB",
+    "name": "cell bridges of the ventral striatum",
+    "figStart": 23,
+    "figEnd": 28,
+    "apStart": 0.97,
+    "apEnd": 0.37
+  },
+  {
+    "abbr": "DCIC",
+    "name": "dorsal claustrum",
+    "figStart": 23,
+    "figEnd": 40,
+    "apStart": 0.97,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "S2",
+    "name": "secondary somatosensory cortex",
+    "figStart": 23,
+    "figEnd": 46,
+    "apStart": 0.97,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "VCI",
+    "name": "ventral claustrum",
+    "figStart": 23,
+    "figEnd": 40,
+    "apStart": 0.97,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "HDB",
+    "name": "nucleus of the horizontal limb of the diagonal band",
+    "figStart": 24,
+    "figEnd": 35,
+    "apStart": 0.85,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "Ld",
+    "name": "lambdoid septal zone",
+    "figStart": 24,
+    "figEnd": 28,
+    "apStart": 0.85,
+    "apEnd": 0.37
+  },
+  {
+    "abbr": "VOLT",
+    "name": "vascular organ of the lamina terminalis",
+    "figStart": 24,
+    "figEnd": 28,
+    "apStart": 0.85,
+    "apEnd": 0.37
+  },
+  {
+    "abbr": "ZL",
+    "name": "zona limitans",
+    "figStart": 25,
+    "figEnd": 29,
+    "apStart": 0.73,
+    "apEnd": 0.25
+  },
+  {
+    "abbr": "LPO",
+    "name": "lateral preoptic area",
+    "figStart": 26,
+    "figEnd": 34,
+    "apStart": 0.61,
+    "apEnd": -0.35
+  },
+  {
+    "abbr": "MPA",
+    "name": "medial preoptic area",
+    "figStart": 26,
+    "figEnd": 36,
+    "apStart": 0.61,
+    "apEnd": -0.59
+  },
+  {
+    "abbr": "S1HL",
+    "name": "primary somatosensory cortex, hindlimb",
+    "figStart": 26,
+    "figEnd": 41,
+    "apStart": 0.61,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "SHy",
+    "name": "septohypothalamic nucleus",
+    "figStart": 26,
+    "figEnd": 32,
+    "apStart": 0.61,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "SIB",
+    "name": "substantia innominata, basal part",
+    "figStart": 26,
+    "figEnd": 33,
+    "apStart": 0.61,
+    "apEnd": -0.23
+  },
+  {
+    "abbr": "STLP",
+    "name": "bed nucleus of the stria terminalis, lateral division, posterior part",
+    "figStart": 26,
+    "figEnd": 33,
+    "apStart": 0.61,
+    "apEnd": -0.23
+  },
+  {
+    "abbr": "STLV",
+    "name": "bed nucleus of the stria terminalis, lateral division, ventral part",
+    "figStart": 26,
+    "figEnd": 32,
+    "apStart": 0.61,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "STMA",
+    "name": "bed nucleus of the stria terminalis, medial division, anterior part",
+    "figStart": 26,
+    "figEnd": 30,
+    "apStart": 0.61,
+    "apEnd": 0.13
+  },
+  {
+    "abbr": "STMV",
+    "name": "bed nucleus of the stria terminalis, medial division, ventral part",
+    "figStart": 26,
+    "figEnd": 32,
+    "apStart": 0.61,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "AVPe",
+    "name": "anteroventral periventricular nucleus",
+    "figStart": 27,
+    "figEnd": 31,
+    "apStart": 0.49,
+    "apEnd": 0.01
+  },
+  {
+    "abbr": "IPACL",
+    "name": "interstitial nucleus of the posterior limb of the anterior commissure, lateral part",
+    "figStart": 27,
+    "figEnd": 36,
+    "apStart": 0.49,
+    "apEnd": -0.59
+  },
+  {
+    "abbr": "IPACM",
+    "name": "interstitial nucleus of the posterior limb of the anterior commissure, medial part",
+    "figStart": 27,
+    "figEnd": 36,
+    "apStart": 0.49,
+    "apEnd": -0.59
+  },
+  {
+    "abbr": "LDB",
+    "name": "lateral nucleus of the diagonal band",
+    "figStart": 27,
+    "figEnd": 35,
+    "apStart": 0.49,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "MnPO",
+    "name": "median preoptic nucleus",
+    "figStart": 27,
+    "figEnd": 30,
+    "apStart": 0.49,
+    "apEnd": 0.13
+  },
+  {
+    "abbr": "VMPO",
+    "name": "ventromedial preoptic nucleus",
+    "figStart": 27,
+    "figEnd": 32,
+    "apStart": 0.49,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "AIP",
+    "name": "agranular insular cortex, posterior part",
+    "figStart": 28,
+    "figEnd": 41,
+    "apStart": 0.37,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "I",
+    "name": "intercalated nuclei of the amygdala",
+    "figStart": 28,
+    "figEnd": 47,
+    "apStart": 0.37,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "PS",
+    "name": "parastrial nucleus",
+    "figStart": 28,
+    "figEnd": 30,
+    "apStart": 0.37,
+    "apEnd": 0.13
+  },
+  {
+    "abbr": "S1BF",
+    "name": "primary somatosensory cortex, barrel field",
+    "figStart": 28,
+    "figEnd": 48,
+    "apStart": 0.37,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "STLD",
+    "name": "bed nucleus of the stria terminalis, lateral division, dorsal part",
+    "figStart": 28,
+    "figEnd": 31,
+    "apStart": 0.37,
+    "apEnd": 0.01
+  },
+  {
+    "abbr": "Fu",
+    "name": "bed nucleus of stria terminalis, fusiform part",
+    "figStart": 29,
+    "figEnd": 30,
+    "apStart": 0.25,
+    "apEnd": 0.13
+  },
+  {
+    "abbr": "Pe",
+    "name": "periventricular hypothalamic nucleus",
+    "figStart": 29,
+    "figEnd": 47,
+    "apStart": 0.25,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "SFi",
+    "name": "septofimbrial nucleus",
+    "figStart": 29,
+    "figEnd": 36,
+    "apStart": 0.25,
+    "apEnd": -0.59
+  },
+  {
+    "abbr": "STLJ",
+    "name": "bed nucleus of the stria terminalis, lateral division, juxtacapsular part",
+    "figStart": 29,
+    "figEnd": 31,
+    "apStart": 0.25,
+    "apEnd": 0.01
+  },
+  {
+    "abbr": "StA",
+    "name": "strial part of the preoptic area",
+    "figStart": 29,
+    "figEnd": 30,
+    "apStart": 0.25,
+    "apEnd": 0.13
+  },
+  {
+    "abbr": "VLPO",
+    "name": "ventrolateral preoptic nucleus",
+    "figStart": 29,
+    "figEnd": 32,
+    "apStart": 0.25,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "acp",
+    "name": "anterior commissure, posterior limb",
+    "figStart": 29,
+    "figEnd": 35,
+    "apStart": 0.25,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "ic",
+    "name": "internal capsule",
+    "figStart": 29,
+    "figEnd": 49,
+    "apStart": 0.25,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "AA",
+    "name": "anterior amygdaloid area",
+    "figStart": 30,
+    "figEnd": 39,
+    "apStart": 0.13,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "MPOL",
+    "name": "medial preoptic nucleus, lateral part",
+    "figStart": 30,
+    "figEnd": 34,
+    "apStart": 0.13,
+    "apEnd": -0.35
+  },
+  {
+    "abbr": "MPOM",
+    "name": "medial preoptic nucleus, medial part",
+    "figStart": 30,
+    "figEnd": 35,
+    "apStart": 0.13,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "STMAL",
+    "name": "bed nucleus of the stria terminalis, medial division, anterolateral part",
+    "figStart": 30,
+    "figEnd": 31,
+    "apStart": 0.13,
+    "apEnd": 0.01
+  },
+  {
+    "abbr": "f",
+    "name": "fornix",
+    "figStart": 30,
+    "figEnd": 56,
+    "apStart": 0.13,
+    "apEnd": -3.07
+  },
+  {
+    "abbr": "A24a`",
+    "name": "cingulate cortex, area 24`",
+    "figStart": 31,
+    "figEnd": 38,
+    "apStart": 0.01,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "AC",
+    "name": "anterior commissural nucleus",
+    "figStart": 31,
+    "figEnd": 32,
+    "apStart": 0.01,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "BAC",
+    "name": "bed nucleus of the anterior commissure",
+    "figStart": 31,
+    "figEnd": 32,
+    "apStart": 0.01,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "CxA",
+    "name": "cortex-amygdala transition zone",
+    "figStart": 31,
+    "figEnd": 42,
+    "apStart": 0.01,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "GP",
+    "name": "globus pallidus",
+    "figStart": 31,
+    "figEnd": 45,
+    "apStart": 0.01,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "STLI",
+    "name": "bed nucleus of the stria terminalis, lateral division, intermediate part",
+    "figStart": 31,
+    "figEnd": 32,
+    "apStart": 0.01,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "STMAM",
+    "name": "bed nucleus of the stria terminalis, medial division, anteromedial part",
+    "figStart": 31,
+    "figEnd": 31,
+    "apStart": 0.01,
+    "apEnd": 0.01
+  },
+  {
+    "abbr": "StHy",
+    "name": "striohypothalamic nucleus",
+    "figStart": 31,
+    "figEnd": 34,
+    "apStart": 0.01,
+    "apEnd": -0.35
+  },
+  {
+    "abbr": "och",
+    "name": "optic chiasm",
+    "figStart": 31,
+    "figEnd": 34,
+    "apStart": 0.01,
+    "apEnd": -0.35
+  },
+  {
+    "abbr": "st",
+    "name": "stria terminalis",
+    "figStart": 31,
+    "figEnd": 49,
+    "apStart": 0.01,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "D3V",
+    "name": "dorsal 3rd ventricle",
+    "figStart": 32,
+    "figEnd": 54,
+    "apStart": -0.11,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "PDPO",
+    "name": "posterodorsal preoptic nucleus",
+    "figStart": 32,
+    "figEnd": 32,
+    "apStart": -0.11,
+    "apEnd": -0.11
+  },
+  {
+    "abbr": "SFO",
+    "name": "subfornical organ",
+    "figStart": 32,
+    "figEnd": 38,
+    "apStart": -0.11,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "STMPI",
+    "name": "bed nucleus of the stria terminalis, medial division, posterointermediate part",
+    "figStart": 32,
+    "figEnd": 35,
+    "apStart": -0.11,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "STMPM",
+    "name": "bed nucleus of the stria terminalis, medial division, posteromedial part",
+    "figStart": 32,
+    "figEnd": 34,
+    "apStart": -0.11,
+    "apEnd": -0.35
+  },
+  {
+    "abbr": "TS",
+    "name": "triangular septal nucleus",
+    "figStart": 32,
+    "figEnd": 37,
+    "apStart": -0.11,
+    "apEnd": -0.71
+  },
+  {
+    "abbr": "VEn",
+    "name": "ventral entopiriform nucleus",
+    "figStart": 32,
+    "figEnd": 45,
+    "apStart": -0.11,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "A24b`",
+    "name": "cingulate cortex, area 24b`",
+    "figStart": 33,
+    "figEnd": 38,
+    "apStart": -0.23,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "ACo",
+    "name": "anterior cortical amygdaloid nucleus",
+    "figStart": 33,
+    "figEnd": 45,
+    "apStart": -0.23,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "APF",
+    "name": "anterior perifornical nucleus",
+    "figStart": 33,
+    "figEnd": 33,
+    "apStart": -0.23,
+    "apEnd": -0.23
+  },
+  {
+    "abbr": "B",
+    "name": "basal nucleus (Meynert)",
+    "figStart": 33,
+    "figEnd": 42,
+    "apStart": -0.23,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "EA",
+    "name": "extension of the amygdala",
+    "figStart": 33,
+    "figEnd": 40,
+    "apStart": -0.23,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "LOT",
+    "name": "nucleus of the lateral olfactory tract",
+    "figStart": 33,
+    "figEnd": 38,
+    "apStart": -0.23,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "PVA",
+    "name": "paraventricular thalamic nucleus, anterior part",
+    "figStart": 33,
+    "figEnd": 38,
+    "apStart": -0.23,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "SCh",
+    "name": "suprachiasmatic nucleus",
+    "figStart": 33,
+    "figEnd": 38,
+    "apStart": -0.23,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "STMPL",
+    "name": "bed nucleus of the stria terminalis, medial division, posterolateral part",
+    "figStart": 33,
+    "figEnd": 36,
+    "apStart": -0.23,
+    "apEnd": -0.59
+  },
+  {
+    "abbr": "VLH",
+    "name": "ventrolateral hypothalamic nucleus",
+    "figStart": 33,
+    "figEnd": 38,
+    "apStart": -0.23,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "df",
+    "name": "dorsal fornix",
+    "figStart": 33,
+    "figEnd": 50,
+    "apStart": -0.23,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "sm",
+    "name": "stria medullaris",
+    "figStart": 33,
+    "figEnd": 44,
+    "apStart": -0.23,
+    "apEnd": -1.55
+  },
+  {
+    "abbr": "vhc",
+    "name": "ventral hippocampal commissure",
+    "figStart": 33,
+    "figEnd": 38,
+    "apStart": -0.23,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "AD",
+    "name": "anterodorsal thalamic nucleus",
+    "figStart": 34,
+    "figEnd": 40,
+    "apStart": -0.35,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "AHA",
+    "name": "anterior hypothalamic area, anterior part",
+    "figStart": 34,
+    "figEnd": 36,
+    "apStart": -0.35,
+    "apEnd": -0.59
+  },
+  {
+    "abbr": "AV",
+    "name": "anteroventral thalamic nucleus",
+    "figStart": 34,
+    "figEnd": 41,
+    "apStart": -0.35,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "ESO",
+    "name": "episupraoptic nucleus",
+    "figStart": 34,
+    "figEnd": 38,
+    "apStart": -0.35,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "LA",
+    "name": "lateroanterior hypothalamic nucleus",
+    "figStart": 34,
+    "figEnd": 37,
+    "apStart": -0.35,
+    "apEnd": -0.71
+  },
+  {
+    "abbr": "PT",
+    "name": "paratenial thalamic nucleus",
+    "figStart": 34,
+    "figEnd": 38,
+    "apStart": -0.35,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "SO",
+    "name": "supraoptic nucleus",
+    "figStart": 34,
+    "figEnd": 40,
+    "apStart": -0.35,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "fi",
+    "name": "fimbria of the hippocampus",
+    "figStart": 34,
+    "figEnd": 52,
+    "apStart": -0.35,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "opt",
+    "name": "optic tract",
+    "figStart": 34,
+    "figEnd": 55,
+    "apStart": -0.35,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "AM",
+    "name": "anteromedial thalamic nucleus",
+    "figStart": 35,
+    "figEnd": 41,
+    "apStart": -0.47,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "ANS",
+    "name": "accessory neurosecretory nuclei",
+    "figStart": 35,
+    "figEnd": 36,
+    "apStart": -0.47,
+    "apEnd": -0.59
+  },
+  {
+    "abbr": "CM",
+    "name": "central medial thalamic nucleus",
+    "figStart": 35,
+    "figEnd": 48,
+    "apStart": -0.47,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "IAD",
+    "name": "interanterodorsal thalamic nucleus",
+    "figStart": 35,
+    "figEnd": 39,
+    "apStart": -0.47,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "LH",
+    "name": "lateral hypothalamic area",
+    "figStart": 35,
+    "figEnd": 52,
+    "apStart": -0.47,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "PC",
+    "name": "paracentral thalamic nucleus",
+    "figStart": 35,
+    "figEnd": 48,
+    "apStart": -0.47,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "Re",
+    "name": "reuniens thalamic nucleus",
+    "figStart": 35,
+    "figEnd": 46,
+    "apStart": -0.47,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "Rt",
+    "name": "reticular nucleus (prethalamus)",
+    "figStart": 35,
+    "figEnd": 49,
+    "apStart": -0.47,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "SChDL",
+    "name": "suprachiasmatic nucleus, dorsolateral part",
+    "figStart": 35,
+    "figEnd": 35,
+    "apStart": -0.47,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "SChVM",
+    "name": "suprachiasmatic nucleus, ventromedial part",
+    "figStart": 35,
+    "figEnd": 35,
+    "apStart": -0.47,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "SM",
+    "name": "nucleus of stria medullaris",
+    "figStart": 35,
+    "figEnd": 36,
+    "apStart": -0.47,
+    "apEnd": -0.59
+  },
+  {
+    "abbr": "ST",
+    "name": "bed nucleus of the stria terminalis",
+    "figStart": 35,
+    "figEnd": 35,
+    "apStart": -0.47,
+    "apEnd": -0.47
+  },
+  {
+    "abbr": "AMV",
+    "name": "anteromedial thalamic nucleus, ventral part",
+    "figStart": 36,
+    "figEnd": 38,
+    "apStart": -0.59,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "AVDM",
+    "name": "anterovent thalamic nucleus, dorsomedial",
+    "figStart": 36,
+    "figEnd": 38,
+    "apStart": -0.59,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "AVVL",
+    "name": "anteroventral thalamic nucleus, ventrolateral part",
+    "figStart": 36,
+    "figEnd": 38,
+    "apStart": -0.59,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "BLA",
+    "name": "basolateral amygdaloid nucleus, anterior",
+    "figStart": 36,
+    "figEnd": 48,
+    "apStart": -0.59,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "CeM",
+    "name": "central amygdaloid nucleus, medial part",
+    "figStart": 36,
+    "figEnd": 45,
+    "apStart": -0.59,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "MD",
+    "name": "mediodorsal thalamic nucleus",
+    "figStart": 36,
+    "figEnd": 39,
+    "apStart": -0.59,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "PaMM",
+    "name": "paraventricular hypothalamic nucleus, medial magnocellular part",
+    "figStart": 36,
+    "figEnd": 37,
+    "apStart": -0.59,
+    "apEnd": -0.71
+  },
+  {
+    "abbr": "PaMP",
+    "name": "paraventricular hypothalamic nucleus, medial parvicellular part",
+    "figStart": 36,
+    "figEnd": 41,
+    "apStart": -0.59,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "PaV",
+    "name": "paraventricular hypothalamic nucleus, ventral part",
+    "figStart": 36,
+    "figEnd": 39,
+    "apStart": -0.59,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "PaXi",
+    "name": "paraxiphoid nucleus of thalamus",
+    "figStart": 36,
+    "figEnd": 44,
+    "apStart": -0.59,
+    "apEnd": -1.55
+  },
+  {
+    "abbr": "VA",
+    "name": "ventral anterior thalamic nucleus",
+    "figStart": 36,
+    "figEnd": 39,
+    "apStart": -0.59,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "VRe",
+    "name": "ventral reuniens thalamic nucleus",
+    "figStart": 36,
+    "figEnd": 46,
+    "apStart": -0.59,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "Xi",
+    "name": "xiphoid thalamic nucleus",
+    "figStart": 36,
+    "figEnd": 45,
+    "apStart": -0.59,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "AHC",
+    "name": "anterior hypothalamic area, central part",
+    "figStart": 37,
+    "figEnd": 41,
+    "apStart": -0.71,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "CeC",
+    "name": "central amygdaloid nucleus, capsular part",
+    "figStart": 37,
+    "figEnd": 46,
+    "apStart": -0.71,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "IAM",
+    "name": "interanteromedial thalamic nucleus",
+    "figStart": 37,
+    "figEnd": 42,
+    "apStart": -0.71,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "IPAC",
+    "name": "interstitial nucleus of the posterior limb of the anterior commiscommissure",
+    "figStart": 37,
+    "figEnd": 38,
+    "apStart": -0.71,
+    "apEnd": -0.83
+  },
+  {
+    "abbr": "JPLH",
+    "name": "juxtaparaventricular part of the lateral hypothalamus",
+    "figStart": 37,
+    "figEnd": 39,
+    "apStart": -0.71,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "MeAD",
+    "name": "medial amygdaloid nucleus, anterodorsal",
+    "figStart": 37,
+    "figEnd": 41,
+    "apStart": -0.71,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "PaLM",
+    "name": "paraventricular hypothalamic nucleus, lateral magnocellular part",
+    "figStart": 37,
+    "figEnd": 39,
+    "apStart": -0.71,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "SPa",
+    "name": "subparaventricular zone of the hypothalamus",
+    "figStart": 37,
+    "figEnd": 39,
+    "apStart": -0.71,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "cst",
+    "name": "commissural stria terminalis",
+    "figStart": 37,
+    "figEnd": 39,
+    "apStart": -0.71,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "CeL",
+    "name": "central amygdaloid nucleus, lateral part",
+    "figStart": 38,
+    "figEnd": 48,
+    "apStart": -0.83,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "IM",
+    "name": "intercalated amygdaloid nucleus, main part",
+    "figStart": 38,
+    "figEnd": 39,
+    "apStart": -0.83,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "LDTgV",
+    "name": "laterodorsal tegmental nucleus, ventral part 71-73, 107-108 LDVL laterodorsal thalamic nucleus, ventrolateral part",
+    "figStart": 38,
+    "figEnd": 45,
+    "apStart": -0.83,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "MHb",
+    "name": "medial habenular nucleus",
+    "figStart": 38,
+    "figEnd": 49,
+    "apStart": -0.83,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "PaDC",
+    "name": "paraventricular hypothalamic nucleus, dorsal cap",
+    "figStart": 38,
+    "figEnd": 39,
+    "apStart": -0.83,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "VPL",
+    "name": "ventral posterolateral thalamic nucleus",
+    "figStart": 38,
+    "figEnd": 50,
+    "apStart": -0.83,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "ZI",
+    "name": "zona incerta",
+    "figStart": 38,
+    "figEnd": 42,
+    "apStart": -0.83,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "mt",
+    "name": "mamillothalamic tract",
+    "figStart": 38,
+    "figEnd": 52,
+    "apStart": -0.83,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "sox",
+    "name": "supraoptic decussation",
+    "figStart": 38,
+    "figEnd": 54,
+    "apStart": -0.83,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "A29c",
+    "name": "cingulate cortex, area 29c",
+    "figStart": 39,
+    "figEnd": 61,
+    "apStart": -0.95,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "A30",
+    "name": "cingulate cortex, area 30",
+    "figStart": 39,
+    "figEnd": 72,
+    "apStart": -0.95,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "AHiPM",
+    "name": "amygdalohippocampal area, posteromedial part 51-62, 114-118 AHP anterior hypothalamic area, posterior part",
+    "figStart": 39,
+    "figEnd": 42,
+    "apStart": -0.95,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "ASt",
+    "name": "amygdalostriatal transition area",
+    "figStart": 39,
+    "figEnd": 49,
+    "apStart": -0.95,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "CA3",
+    "name": "field CA3 of the hippocampus",
+    "figStart": 39,
+    "figEnd": 61,
+    "apStart": -0.95,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "Cir",
+    "name": "circular nucleus",
+    "figStart": 39,
+    "figEnd": 39,
+    "apStart": -0.95,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "GrDG",
+    "name": "granule cell layer of the dentate gyrus",
+    "figStart": 39,
+    "figEnd": 64,
+    "apStart": -0.95,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "LDDM",
+    "name": "laterodorsal thalamic nucleus, dorsomedial part",
+    "figStart": 39,
+    "figEnd": 43,
+    "apStart": -0.95,
+    "apEnd": -1.43
+  },
+  {
+    "abbr": "LHb",
+    "name": "lateral habenular nucleus",
+    "figStart": 39,
+    "figEnd": 49,
+    "apStart": -0.95,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "La",
+    "name": "lateral amygdaloid nucleus",
+    "figStart": 39,
+    "figEnd": 40,
+    "apStart": -0.95,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "MeAV",
+    "name": "medial amygdaloid nucleus, anteroventral",
+    "figStart": 39,
+    "figEnd": 41,
+    "apStart": -0.95,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "MoDG",
+    "name": "molecular layer of the dentate gyrus",
+    "figStart": 39,
+    "figEnd": 65,
+    "apStart": -0.95,
+    "apEnd": -4.15
+  },
+  {
+    "abbr": "Or",
+    "name": "oriens layer of the hippocampus",
+    "figStart": 39,
+    "figEnd": 62,
+    "apStart": -0.95,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "PV",
+    "name": "paraventricular thalamic nucleus",
+    "figStart": 39,
+    "figEnd": 46,
+    "apStart": -0.95,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "Py",
+    "name": "pyramidal cell layer of the hippocampus",
+    "figStart": 39,
+    "figEnd": 62,
+    "apStart": -0.95,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "RCh",
+    "name": "retrochiasmatic area",
+    "figStart": 39,
+    "figEnd": 40,
+    "apStart": -0.95,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "RChL",
+    "name": "retrochiasmatic area, lateral part",
+    "figStart": 39,
+    "figEnd": 42,
+    "apStart": -0.95,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "Rh",
+    "name": "rhomboid thalamic nucleus",
+    "figStart": 39,
+    "figEnd": 46,
+    "apStart": -0.95,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "S1Sh",
+    "name": "primary somatosensory cortex, shoulder",
+    "figStart": 39,
+    "figEnd": 41,
+    "apStart": -0.95,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "Sub",
+    "name": "submedius thalamic nucleus",
+    "figStart": 39,
+    "figEnd": 46,
+    "apStart": -0.95,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "VL",
+    "name": "ventrolateral thalamic nucleus",
+    "figStart": 39,
+    "figEnd": 45,
+    "apStart": -0.95,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "VM",
+    "name": "ventromedial thalamic nucleus x",
+    "figStart": 39,
+    "figEnd": 49,
+    "apStart": -0.95,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "ZIR",
+    "name": "zona incerta, rostral part",
+    "figStart": 39,
+    "figEnd": 39,
+    "apStart": -0.95,
+    "apEnd": -0.95
+  },
+  {
+    "abbr": "dhc",
+    "name": "dorsal hippocampal commissure",
+    "figStart": 39,
+    "figEnd": 71,
+    "apStart": -0.95,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "CA2",
+    "name": "field CA2 of the hippocampus",
+    "figStart": 40,
+    "figEnd": 56,
+    "apStart": -1.07,
+    "apEnd": -3.07
+  },
+  {
+    "abbr": "CL",
+    "name": "centrolateral thalamic nucleus",
+    "figStart": 40,
+    "figEnd": 49,
+    "apStart": -1.07,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "DG",
+    "name": "dentate gyrus",
+    "figStart": 40,
+    "figEnd": 64,
+    "apStart": -1.07,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "EP",
+    "name": "entopeduncular nucleus",
+    "figStart": 40,
+    "figEnd": 44,
+    "apStart": -1.07,
+    "apEnd": -1.55
+  },
+  {
+    "abbr": "MDC",
+    "name": "mediodorsal thalamic nucleus, central part",
+    "figStart": 40,
+    "figEnd": 47,
+    "apStart": -1.07,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "MDL",
+    "name": "mediodorsal thalamic nucleus, lateral part",
+    "figStart": 40,
+    "figEnd": 48,
+    "apStart": -1.07,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "MDM",
+    "name": "mediodorsal thalamic nucleus, medial part",
+    "figStart": 40,
+    "figEnd": 48,
+    "apStart": -1.07,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "PLH",
+    "name": "peduncular lateral hypothalamus",
+    "figStart": 40,
+    "figEnd": 40,
+    "apStart": -1.07,
+    "apEnd": -1.07
+  },
+  {
+    "abbr": "PaPo",
+    "name": "paraventricular hypothalamic nucleus, posterior part",
+    "figStart": 40,
+    "figEnd": 41,
+    "apStart": -1.07,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "PoDG",
+    "name": "polymorph layer of the dentate gyrus",
+    "figStart": 40,
+    "figEnd": 64,
+    "apStart": -1.07,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "Rad",
+    "name": "radiatum layer of the hippocampus",
+    "figStart": 40,
+    "figEnd": 62,
+    "apStart": -1.07,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "SLu",
+    "name": "stratum lucidum of the hippocampus",
+    "figStart": 40,
+    "figEnd": 60,
+    "apStart": -1.07,
+    "apEnd": -3.51
+  },
+  {
+    "abbr": "VMH",
+    "name": "ventromedial hypothalamic nucleus x",
+    "figStart": 40,
+    "figEnd": 48,
+    "apStart": -1.07,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "VMHSh",
+    "name": "ventromedial hypothalamic nucleus, shell region",
+    "figStart": 40,
+    "figEnd": 48,
+    "apStart": -1.07,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "alv",
+    "name": "alveus of the hippocampus",
+    "figStart": 40,
+    "figEnd": 67,
+    "apStart": -1.07,
+    "apEnd": -4.35
+  },
+  {
+    "abbr": "ns",
+    "name": "nigrostriatal bundle",
+    "figStart": 40,
+    "figEnd": 54,
+    "apStart": -1.07,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "Ang",
+    "name": "angular thalamic nucleus",
+    "figStart": 41,
+    "figEnd": 44,
+    "apStart": -1.23,
+    "apEnd": -1.55
+  },
+  {
+    "abbr": "Arc",
+    "name": "arcuate hypothalamic nucleus",
+    "figStart": 41,
+    "figEnd": 46,
+    "apStart": -1.23,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "CA1",
+    "name": "field CA1 of the hippocampus",
+    "figStart": 41,
+    "figEnd": 62,
+    "apStart": -1.23,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "DA13",
+    "name": "DA13 dopamine cells",
+    "figStart": 41,
+    "figEnd": 43,
+    "apStart": -1.23,
+    "apEnd": -1.43
+  },
+  {
+    "abbr": "IMD",
+    "name": "intermediodorsal thalamic nucleus",
+    "figStart": 41,
+    "figEnd": 45,
+    "apStart": -1.23,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "LaDL",
+    "name": "lateral amygdaloid nucleus, dorsolateral",
+    "figStart": 41,
+    "figEnd": 51,
+    "apStart": -1.23,
+    "apEnd": -2.45
+  },
+  {
+    "abbr": "PLCo",
+    "name": "posterolateral cortical amygdaloid area",
+    "figStart": 41,
+    "figEnd": 57,
+    "apStart": -1.23,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "STIA",
+    "name": "bed nucleus of the stria terminalis, intraamygdaloid division",
+    "figStart": 41,
+    "figEnd": 50,
+    "apStart": -1.23,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "Stg",
+    "name": "stigmoid hypothalamic nucleus",
+    "figStart": 41,
+    "figEnd": 41,
+    "apStart": -1.23,
+    "apEnd": -1.23
+  },
+  {
+    "abbr": "SubD",
+    "name": "submedius thalamic nucleus, dorsal part",
+    "figStart": 41,
+    "figEnd": 43,
+    "apStart": -1.23,
+    "apEnd": -1.43
+  },
+  {
+    "abbr": "SubV",
+    "name": "submedius thalamic nucleus, ventral part",
+    "figStart": 41,
+    "figEnd": 43,
+    "apStart": -1.23,
+    "apEnd": -1.43
+  },
+  {
+    "abbr": "VPM",
+    "name": "ventral posteromedial thalamic nucleus",
+    "figStart": 41,
+    "figEnd": 52,
+    "apStart": -1.23,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "DM",
+    "name": "dorsomedial hypothalamic nucleus",
+    "figStart": 42,
+    "figEnd": 50,
+    "apStart": -1.31,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "Ect",
+    "name": "ectorhinal cortex",
+    "figStart": 42,
+    "figEnd": 74,
+    "apStart": -1.31,
+    "apEnd": -5.19
+  },
+  {
+    "abbr": "LMol",
+    "name": "lacunosum moleculare layer of the",
+    "figStart": 42,
+    "figEnd": 62,
+    "apStart": -1.31,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "MePD",
+    "name": "medial amygdaloid nucleus, posterodorsal",
+    "figStart": 42,
+    "figEnd": 50,
+    "apStart": -1.31,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "MePV",
+    "name": "medial amygdaloid nucleus, posteroventral part",
+    "figStart": 42,
+    "figEnd": 49,
+    "apStart": -1.31,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "PRh",
+    "name": "perirhinal cortex",
+    "figStart": 42,
+    "figEnd": 71,
+    "apStart": -1.31,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "PTe",
+    "name": "paraterete nucleus",
+    "figStart": 42,
+    "figEnd": 47,
+    "apStart": -1.31,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "Po",
+    "name": "posterior thalamic nuclear group",
+    "figStart": 42,
+    "figEnd": 53,
+    "apStart": -1.31,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "S1Tr",
+    "name": "primary somatosensory cortex, trunk region",
+    "figStart": 42,
+    "figEnd": 46,
+    "apStart": -1.31,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "SolVL",
+    "name": "solitary nucleus, ventrolateral part x solitary nucleus, ventrolateral part 91-99 SOR supraoptic nucleus, retrochiasmatic part",
+    "figStart": 42,
+    "figEnd": 42,
+    "apStart": -1.31,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "SubI",
+    "name": "subincertal nucleus",
+    "figStart": 42,
+    "figEnd": 45,
+    "apStart": -1.31,
+    "apEnd": -1.67
+  },
+  {
+    "abbr": "VMHC",
+    "name": "ventromedial hypothalamic nucleus, central part x",
+    "figStart": 42,
+    "figEnd": 47,
+    "apStart": -1.31,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "VMHDM",
+    "name": "ventromedial hypothalamic nucleus, dorsomedial part",
+    "figStart": 42,
+    "figEnd": 47,
+    "apStart": -1.31,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "aot",
+    "name": "accessory olfactory tract",
+    "figStart": 42,
+    "figEnd": 42,
+    "apStart": -1.31,
+    "apEnd": -1.31
+  },
+  {
+    "abbr": "fr",
+    "name": "fasciculus retroflexus",
+    "figStart": 42,
+    "figEnd": 57,
+    "apStart": -1.31,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "hif",
+    "name": "hippocampal fissure",
+    "figStart": 42,
+    "figEnd": 64,
+    "apStart": -1.31,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "BLP",
+    "name": "basolateral amygdaloid nucleus, posterior part",
+    "figStart": 43,
+    "figEnd": 57,
+    "apStart": -1.43,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "BLV",
+    "name": "basolateral amygdaloid nucleus, ventral part 40-50, 127-130, 135-137 BMA basomedial amygdaloid nucleus, anterior part 36-44, 119-126, 135-138 BMP basomedial amygdaloid nucleus, posterior",
+    "figStart": 43,
+    "figEnd": 53,
+    "apStart": -1.43,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "DA",
+    "name": "dorsal hypothalamic area",
+    "figStart": 43,
+    "figEnd": 47,
+    "apStart": -1.43,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "LPMR",
+    "name": "lateral posterior thalamic nucleus, mediorostral part",
+    "figStart": 43,
+    "figEnd": 53,
+    "apStart": -1.43,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "LPtA",
+    "name": "lateral parietal association cortex",
+    "figStart": 43,
+    "figEnd": 48,
+    "apStart": -1.43,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "LaVL",
+    "name": "lateral amygdaloid nucleus, ventrolateral part",
+    "figStart": 43,
+    "figEnd": 49,
+    "apStart": -1.43,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "MPtA",
+    "name": "medial parietal association cortex",
+    "figStart": 43,
+    "figEnd": 48,
+    "apStart": -1.43,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "MTu",
+    "name": "medial tuberal nucleus",
+    "figStart": 43,
+    "figEnd": 49,
+    "apStart": -1.43,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "ZIV",
+    "name": "zona incerta, ventral part",
+    "figStart": 43,
+    "figEnd": 54,
+    "apStart": -1.43,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "DLG",
+    "name": "dorsal lateral geniculate nucleus",
+    "figStart": 44,
+    "figEnd": 55,
+    "apStart": -1.55,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "MCLH",
+    "name": "magnocellular nucleus of the lateral hypothalamus",
+    "figStart": 44,
+    "figEnd": 47,
+    "apStart": -1.55,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "ME",
+    "name": "median eminence",
+    "figStart": 44,
+    "figEnd": 49,
+    "apStart": -1.55,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "PrG",
+    "name": "pregeniculate nucleus of the prethalamus",
+    "figStart": 44,
+    "figEnd": 47,
+    "apStart": -1.55,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "ArcD",
+    "name": "arcuate hypothalamic nucleus, dorsal part",
+    "figStart": 45,
+    "figEnd": 48,
+    "apStart": -1.67,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "AuV",
+    "name": "secondary auditory cortex, ventral area",
+    "figStart": 45,
+    "figEnd": 59,
+    "apStart": -1.67,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "DA11",
+    "name": "DA11 dopamine cells",
+    "figStart": 45,
+    "figEnd": 52,
+    "apStart": -1.67,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "FC",
+    "name": "fasciola cinereum",
+    "figStart": 45,
+    "figEnd": 53,
+    "apStart": -1.67,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "IMG",
+    "name": "amygdaloid intramedullary gray",
+    "figStart": 45,
+    "figEnd": 46,
+    "apStart": -1.67,
+    "apEnd": -1.79
+  },
+  {
+    "abbr": "LHbL",
+    "name": "lateral habenular nucleus, lateral part",
+    "figStart": 45,
+    "figEnd": 47,
+    "apStart": -1.67,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "LHbM",
+    "name": "lateral habenular nucleus, medial part",
+    "figStart": 45,
+    "figEnd": 47,
+    "apStart": -1.67,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "LaVM",
+    "name": "lateral amygdaloid nucleus, ventromedial",
+    "figStart": 45,
+    "figEnd": 52,
+    "apStart": -1.67,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "Op",
+    "name": "optic nerve layer of the superior colliculus 55-71, 101-114, 158-162 OPC oval paracentral thalamic nucleus",
+    "figStart": 45,
+    "figEnd": 49,
+    "apStart": -1.67,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "PHD",
+    "name": "posterior hypothalamic area, dorsal part",
+    "figStart": 45,
+    "figEnd": 48,
+    "apStart": -1.67,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "PeF",
+    "name": "perifornical nucleus",
+    "figStart": 45,
+    "figEnd": 48,
+    "apStart": -1.67,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "RAPir",
+    "name": "rostral amygdalopiriform area",
+    "figStart": 45,
+    "figEnd": 52,
+    "apStart": -1.67,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "eml",
+    "name": "external medullary lamina",
+    "figStart": 45,
+    "figEnd": 49,
+    "apStart": -1.67,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "ml",
+    "name": "medial lemniscus",
+    "figStart": 45,
+    "figEnd": 94,
+    "apStart": -1.67,
+    "apEnd": -7.47
+  },
+  {
+    "abbr": "DMC",
+    "name": "dorsomedial hypothalamic nucleus, compact part",
+    "figStart": 46,
+    "figEnd": 48,
+    "apStart": -1.79,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "DMD",
+    "name": "dorsomedial hypothalamic nucleus, dorsal",
+    "figStart": 46,
+    "figEnd": 47,
+    "apStart": -1.79,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "DMV",
+    "name": "dorsomedial hypothalamic nucleus, ventral part",
+    "figStart": 46,
+    "figEnd": 47,
+    "apStart": -1.79,
+    "apEnd": -1.91
+  },
+  {
+    "abbr": "LPLR",
+    "name": "lateral posterior thalamic nucleus, laterorostral part",
+    "figStart": 46,
+    "figEnd": 53,
+    "apStart": -1.79,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "PMCo",
+    "name": "posteromedial cortical amygdaloid area",
+    "figStart": 46,
+    "figEnd": 62,
+    "apStart": -1.79,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "Te",
+    "name": "terete hypothalamic nucleus",
+    "figStart": 46,
+    "figEnd": 50,
+    "apStart": -1.79,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "TeA",
+    "name": "temporal association cortex",
+    "figStart": 46,
+    "figEnd": 71,
+    "apStart": -1.79,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "cp",
+    "name": "cerebral peduncle",
+    "figStart": 46,
+    "figEnd": 65,
+    "apStart": -1.79,
+    "apEnd": -4.15
+  },
+  {
+    "abbr": "hbc",
+    "name": "habenular commissure",
+    "figStart": 46,
+    "figEnd": 50,
+    "apStart": -1.79,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "ArcM",
+    "name": "arcuate hypothalamic nucleus, medial part",
+    "figStart": 47,
+    "figEnd": 48,
+    "apStart": -1.91,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "DA12",
+    "name": "DA12 dopamine cells",
+    "figStart": 47,
+    "figEnd": 48,
+    "apStart": -1.91,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "DLEnt",
+    "name": "dorsolateral entorhinal cortex",
+    "figStart": 47,
+    "figEnd": 70,
+    "apStart": -1.91,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "IGL",
+    "name": "intergeniculate leaflet",
+    "figStart": 47,
+    "figEnd": 55,
+    "apStart": -1.91,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "PVP",
+    "name": "paraventricular thalamic nucleus, posterior part",
+    "figStart": 47,
+    "figEnd": 50,
+    "apStart": -1.91,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "PoMn",
+    "name": "posteromedian thalamic nucleus",
+    "figStart": 47,
+    "figEnd": 48,
+    "apStart": -1.91,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "PtPD",
+    "name": "parietal cortex, posterior area, dorsal part 48, 120-123 PtPR parietal cortex, posterior area, rostral",
+    "figStart": 47,
+    "figEnd": 48,
+    "apStart": -1.91,
+    "apEnd": -2.03
+  },
+  {
+    "abbr": "RRe",
+    "name": "retroreuniens nucleus",
+    "figStart": 47,
+    "figEnd": 49,
+    "apStart": -1.91,
+    "apEnd": -2.15
+  },
+  {
+    "abbr": "scp",
+    "name": "superior cerebellar peduncle",
+    "figStart": 47,
+    "figEnd": 82,
+    "apStart": -1.91,
+    "apEnd": -6.11
+  },
+  {
+    "abbr": "AuD",
+    "name": "secondary auditory cortex, dorsal area",
+    "figStart": 48,
+    "figEnd": 61,
+    "apStart": -2.03,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "IMA",
+    "name": "intramedullary thalamic area",
+    "figStart": 48,
+    "figEnd": 54,
+    "apStart": -2.03,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "PH",
+    "name": "posterior hypothalamic nucleus",
+    "figStart": 48,
+    "figEnd": 53,
+    "apStart": -2.03,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "PSTh",
+    "name": "parasubthalamic nucleus",
+    "figStart": 48,
+    "figEnd": 53,
+    "apStart": -2.03,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "PaF",
+    "name": "parafascicular thalamic nucleus",
+    "figStart": 48,
+    "figEnd": 52,
+    "apStart": -2.03,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "PrGMC",
+    "name": "pregeniculate nucleus of the prethalamus, magnocellular part",
+    "figStart": 48,
+    "figEnd": 55,
+    "apStart": -2.03,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "SPF",
+    "name": "subparafascicular thalamic nucleus",
+    "figStart": 48,
+    "figEnd": 50,
+    "apStart": -2.03,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "APTD",
+    "name": "anterior pretectal nucleus, dorsal part",
+    "figStart": 49,
+    "figEnd": 55,
+    "apStart": -2.15,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "ArcLP",
+    "name": "arcuate hypothalamic nucleus, lateroposterior part",
+    "figStart": 49,
+    "figEnd": 51,
+    "apStart": -2.15,
+    "apEnd": -2.45
+  },
+  {
+    "abbr": "ArcMP",
+    "name": "arcuate hypothalamic nucleus, medial posterior part",
+    "figStart": 49,
+    "figEnd": 54,
+    "apStart": -2.15,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "Au1",
+    "name": "primary auditory cortex",
+    "figStart": 49,
+    "figEnd": 61,
+    "apStart": -2.15,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "DTM",
+    "name": "dorsal tuberomamillary nucleus",
+    "figStart": 49,
+    "figEnd": 52,
+    "apStart": -2.15,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "Gem",
+    "name": "gemini hypothalamic nucleus",
+    "figStart": 49,
+    "figEnd": 51,
+    "apStart": -2.15,
+    "apEnd": -2.45
+  },
+  {
+    "abbr": "PrC",
+    "name": "precommissural nucleus",
+    "figStart": 49,
+    "figEnd": 53,
+    "apStart": -2.15,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "S1",
+    "name": "primary somatosensory cortex",
+    "figStart": 49,
+    "figEnd": 51,
+    "apStart": -2.15,
+    "apEnd": -2.45
+  },
+  {
+    "abbr": "SMT",
+    "name": "submamillothalamic nucleus",
+    "figStart": 49,
+    "figEnd": 52,
+    "apStart": -2.15,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "V1",
+    "name": "primary visual cortex",
+    "figStart": 49,
+    "figEnd": 74,
+    "apStart": -2.15,
+    "apEnd": -5.19
+  },
+  {
+    "abbr": "V2L",
+    "name": "secondary visual cortex, lateral area",
+    "figStart": 49,
+    "figEnd": 72,
+    "apStart": -2.15,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "V2MM",
+    "name": "secondary visual cortex, mediomedial area",
+    "figStart": 49,
+    "figEnd": 72,
+    "apStart": -2.15,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "MPT",
+    "name": "medial pretectal area",
+    "figStart": 50,
+    "figEnd": 54,
+    "apStart": -2.27,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "Me",
+    "name": "medial amygdaloid nucleus",
+    "figStart": 50,
+    "figEnd": 50,
+    "apStart": -2.27,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "PMV",
+    "name": "premamillary nucleus, ventral part",
+    "figStart": 50,
+    "figEnd": 52,
+    "apStart": -2.27,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "PR",
+    "name": "prerubral field",
+    "figStart": 50,
+    "figEnd": 55,
+    "apStart": -2.27,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "PVG",
+    "name": "periventricular gray",
+    "figStart": 50,
+    "figEnd": 50,
+    "apStart": -2.27,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "ReC",
+    "name": "retrocommissural nucleus",
+    "figStart": 50,
+    "figEnd": 50,
+    "apStart": -2.27,
+    "apEnd": -2.27
+  },
+  {
+    "abbr": "SCO",
+    "name": "subcommissural organ",
+    "figStart": 50,
+    "figEnd": 54,
+    "apStart": -2.27,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "STr",
+    "name": "superior thalamic radiation",
+    "figStart": 50,
+    "figEnd": 53,
+    "apStart": -2.27,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "SubG",
+    "name": "subgeniculate nucleus of prethalamus",
+    "figStart": 50,
+    "figEnd": 55,
+    "apStart": -2.27,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "V2ML",
+    "name": "secondary visual cortex, mediolateral area",
+    "figStart": 50,
+    "figEnd": 65,
+    "apStart": -2.27,
+    "apEnd": -4.15
+  },
+  {
+    "abbr": "pc",
+    "name": "posterior commissure",
+    "figStart": 50,
+    "figEnd": 58,
+    "apStart": -2.27,
+    "apEnd": -3.27
+  },
+  {
+    "abbr": "DS",
+    "name": "dorsal subiculum",
+    "figStart": 51,
+    "figEnd": 64,
+    "apStart": -2.45,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "F",
+    "name": "nucleus of the fields of Forel",
+    "figStart": 51,
+    "figEnd": 53,
+    "apStart": -2.45,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "LPMC",
+    "name": "lateral posterior thalamic nucleus, mediocaudal part",
+    "figStart": 51,
+    "figEnd": 57,
+    "apStart": -2.45,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "OPT",
+    "name": "olivary pretectal nucleus",
+    "figStart": 51,
+    "figEnd": 55,
+    "apStart": -2.45,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "PMD",
+    "name": "premamillary nucleus, dorsal part",
+    "figStart": 51,
+    "figEnd": 53,
+    "apStart": -2.45,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "RI",
+    "name": "rostral interstitial nucleus of the medial longitudinal fasciculus",
+    "figStart": 51,
+    "figEnd": 54,
+    "apStart": -2.45,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "RMM",
+    "name": "retromammillary nucleus, medial part",
+    "figStart": 51,
+    "figEnd": 54,
+    "apStart": -2.45,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "SPFPC",
+    "name": "subparafascicular thalamic nucleus, parvicellular part",
+    "figStart": 51,
+    "figEnd": 56,
+    "apStart": -2.45,
+    "apEnd": -3.07
+  },
+  {
+    "abbr": "p1PAG",
+    "name": "prosomere 1 periaqueductal gray",
+    "figStart": 51,
+    "figEnd": 51,
+    "apStart": -2.45,
+    "apEnd": -2.45
+  },
+  {
+    "abbr": "AHiAL",
+    "name": "amygdalohippocampal area, anterolateral part 46-51, 139-140 AHiPL amygdalohippocampal area, posterolateral",
+    "figStart": 52,
+    "figEnd": 53,
+    "apStart": -2.53,
+    "apEnd": -2.69
+  },
+  {
+    "abbr": "Eth",
+    "name": "ethmoid thalamic nucleus",
+    "figStart": 52,
+    "figEnd": 54,
+    "apStart": -2.53,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "Sc",
+    "name": "scaphoid thalamic nucleus",
+    "figStart": 52,
+    "figEnd": 52,
+    "apStart": -2.53,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "VTM",
+    "name": "ventral tuberomamillary nucleus",
+    "figStart": 52,
+    "figEnd": 55,
+    "apStart": -2.53,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "bsc",
+    "name": "brachium of the superior colliculus",
+    "figStart": 52,
+    "figEnd": 67,
+    "apStart": -2.53,
+    "apEnd": -4.35
+  },
+  {
+    "abbr": "mtg",
+    "name": "mamillotegmental tract",
+    "figStart": 52,
+    "figEnd": 59,
+    "apStart": -2.53,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "scc",
+    "name": "splenium of the corpus callosum",
+    "figStart": 52,
+    "figEnd": 52,
+    "apStart": -2.53,
+    "apEnd": -2.53
+  },
+  {
+    "abbr": "A29a",
+    "name": "cingulate cortex, area 29a",
+    "figStart": 53,
+    "figEnd": 64,
+    "apStart": -2.69,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "APTV",
+    "name": "anterior pretectal nucleus, ventral part",
+    "figStart": 53,
+    "figEnd": 55,
+    "apStart": -2.69,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "APir",
+    "name": "amygdalopiriform transition area",
+    "figStart": 53,
+    "figEnd": 62,
+    "apStart": -2.69,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "LT",
+    "name": "lateral terminal nucleus of the accessory optic tract",
+    "figStart": 53,
+    "figEnd": 57,
+    "apStart": -2.69,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "Lth",
+    "name": "lithoid nucleus",
+    "figStart": 53,
+    "figEnd": 54,
+    "apStart": -2.69,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "MCPC",
+    "name": "magnocellular nucleus of the posterior commissure",
+    "figStart": 53,
+    "figEnd": 56,
+    "apStart": -2.69,
+    "apEnd": -3.07
+  },
+  {
+    "abbr": "ML",
+    "name": "medial mamillary nucleus, lateral part",
+    "figStart": 53,
+    "figEnd": 57,
+    "apStart": -2.69,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "MM",
+    "name": "medial mamillary nucleus, medial part",
+    "figStart": 53,
+    "figEnd": 59,
+    "apStart": -2.69,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "MRe",
+    "name": "mamillary recess of the 3rd ventricle",
+    "figStart": 53,
+    "figEnd": 54,
+    "apStart": -2.69,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "MnM",
+    "name": "medial mammillary nucleus, median part",
+    "figStart": 53,
+    "figEnd": 54,
+    "apStart": -2.69,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "OT",
+    "name": "nucleus of the optic tract",
+    "figStart": 53,
+    "figEnd": 57,
+    "apStart": -2.69,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "PCom",
+    "name": "nucleus of the posterior commissure",
+    "figStart": 53,
+    "figEnd": 55,
+    "apStart": -2.69,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "PIL",
+    "name": "posterior intralaminar thalamic nucleus",
+    "figStart": 53,
+    "figEnd": 59,
+    "apStart": -2.69,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "PLi",
+    "name": "posterior limitans thalamic nucleus",
+    "figStart": 53,
+    "figEnd": 58,
+    "apStart": -2.69,
+    "apEnd": -3.27
+  },
+  {
+    "abbr": "PP",
+    "name": "peripeduncular nucleus",
+    "figStart": 53,
+    "figEnd": 60,
+    "apStart": -2.69,
+    "apEnd": -3.51
+  },
+  {
+    "abbr": "REn",
+    "name": "retroendopiriform nucleus",
+    "figStart": 53,
+    "figEnd": 55,
+    "apStart": -2.69,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "REth",
+    "name": "retroethmoid nucleus",
+    "figStart": 53,
+    "figEnd": 56,
+    "apStart": -2.69,
+    "apEnd": -3.07
+  },
+  {
+    "abbr": "RML",
+    "name": "retromamillary nucleus, lateral part",
+    "figStart": 53,
+    "figEnd": 54,
+    "apStart": -2.69,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "RPF",
+    "name": "retroparafascicular nucleus",
+    "figStart": 53,
+    "figEnd": 54,
+    "apStart": -2.69,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "SNC",
+    "name": "substantia nigra, compact part",
+    "figStart": 53,
+    "figEnd": 63,
+    "apStart": -2.69,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "SNCD",
+    "name": "substantia nigra, compact part, dorsal tier",
+    "figStart": 53,
+    "figEnd": 62,
+    "apStart": -2.69,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "fmj",
+    "name": "forceps major of the corpus callosum",
+    "figStart": 53,
+    "figEnd": 56,
+    "apStart": -2.69,
+    "apEnd": -3.07
+  },
+  {
+    "abbr": "ll",
+    "name": "lateral lemniscus 65-73, 107-118, 133-155 LM lateral mamillary nucleus",
+    "figStart": 53,
+    "figEnd": 56,
+    "apStart": -2.69,
+    "apEnd": -3.07
+  },
+  {
+    "abbr": "pm",
+    "name": "principal mammillary tract",
+    "figStart": 53,
+    "figEnd": 57,
+    "apStart": -2.69,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "rmx",
+    "name": "retromamillary decussation",
+    "figStart": 53,
+    "figEnd": 55,
+    "apStart": -2.69,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "Dk",
+    "name": "nucleus of Darkschewitsch",
+    "figStart": 54,
+    "figEnd": 61,
+    "apStart": -2.79,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "LPLC",
+    "name": "lateral posterior thalamic nucleus, laterocaudal part",
+    "figStart": 54,
+    "figEnd": 55,
+    "apStart": -2.79,
+    "apEnd": -2.91
+  },
+  {
+    "abbr": "MGD",
+    "name": "medial geniculate nucleus, dorsal part",
+    "figStart": 54,
+    "figEnd": 59,
+    "apStart": -2.79,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "MGM",
+    "name": "medial geniculate nucleus, medial part",
+    "figStart": 54,
+    "figEnd": 59,
+    "apStart": -2.79,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "MGV",
+    "name": "medial geniculate nucleus, ventral part",
+    "figStart": 54,
+    "figEnd": 61,
+    "apStart": -2.79,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "PAG",
+    "name": "periaqueductal gray",
+    "figStart": 54,
+    "figEnd": 57,
+    "apStart": -2.79,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "PBP",
+    "name": "parabrachial pigmented nucleus of the ventral tegmental area",
+    "figStart": 54,
+    "figEnd": 63,
+    "apStart": -2.79,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "PHA",
+    "name": "posterior hypothalamic area",
+    "figStart": 54,
+    "figEnd": 54,
+    "apStart": -2.79,
+    "apEnd": -2.79
+  },
+  {
+    "abbr": "PPT",
+    "name": "posterior pretectal nucleus",
+    "figStart": 54,
+    "figEnd": 57,
+    "apStart": -2.79,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "PoT",
+    "name": "posterior thalamic nuclear group, triangular part",
+    "figStart": 54,
+    "figEnd": 59,
+    "apStart": -2.79,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "PrEW",
+    "name": "pre-Edinger-Westphal nucleus",
+    "figStart": 54,
+    "figEnd": 60,
+    "apStart": -2.79,
+    "apEnd": -3.51
+  },
+  {
+    "abbr": "SG",
+    "name": "suprageniculate thalamic nucleus",
+    "figStart": 54,
+    "figEnd": 59,
+    "apStart": -2.79,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "SNL",
+    "name": "substantia nigra, lateral part",
+    "figStart": 54,
+    "figEnd": 62,
+    "apStart": -2.79,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "VTAR",
+    "name": "ventral tegmental area, rostral part",
+    "figStart": 54,
+    "figEnd": 57,
+    "apStart": -2.79,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "Aq",
+    "name": "aqueduct",
+    "figStart": 55,
+    "figEnd": 73,
+    "apStart": -2.91,
+    "apEnd": -5.07
+  },
+  {
+    "abbr": "DIEnt",
+    "name": "dorsal intermediate entorhinal cortex",
+    "figStart": 55,
+    "figEnd": 67,
+    "apStart": -2.91,
+    "apEnd": -4.35
+  },
+  {
+    "abbr": "InC",
+    "name": "interstitial nucleus of Cajal",
+    "figStart": 55,
+    "figEnd": 62,
+    "apStart": -2.91,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "InCSh",
+    "name": "interstitial nucleus of Cajal, shell region",
+    "figStart": 55,
+    "figEnd": 62,
+    "apStart": -2.91,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "InG",
+    "name": "intermediate gray layer of the superior colliculus",
+    "figStart": 55,
+    "figEnd": 71,
+    "apStart": -2.91,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "InWh",
+    "name": "intermediate white layer of the superior colliculus",
+    "figStart": 55,
+    "figEnd": 71,
+    "apStart": -2.91,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "MZMG",
+    "name": "marginal zone of the medial geniculate",
+    "figStart": 55,
+    "figEnd": 62,
+    "apStart": -2.91,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "RM",
+    "name": "retromamillary nucleus",
+    "figStart": 55,
+    "figEnd": 57,
+    "apStart": -2.91,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "ZIC",
+    "name": "zona incerta, caudal part",
+    "figStart": 55,
+    "figEnd": 57,
+    "apStart": -2.91,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "mp",
+    "name": "mamillary peduncle",
+    "figStart": 55,
+    "figEnd": 58,
+    "apStart": -2.91,
+    "apEnd": -3.27
+  },
+  {
+    "abbr": "p1Rt",
+    "name": "prosomere 1 reticular formation",
+    "figStart": 55,
+    "figEnd": 57,
+    "apStart": -2.91,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "APT",
+    "name": "anterior pretectal nucleus",
+    "figStart": 56,
+    "figEnd": 59,
+    "apStart": -3.07,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "DpG",
+    "name": "deep gray layer of the superior colliculus",
+    "figStart": 56,
+    "figEnd": 71,
+    "apStart": -3.07,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "DpWh",
+    "name": "deep white layer of the superior colliculus",
+    "figStart": 56,
+    "figEnd": 70,
+    "apStart": -3.07,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "IF",
+    "name": "interfascicular nucleus",
+    "figStart": 56,
+    "figEnd": 62,
+    "apStart": -3.07,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "IPF",
+    "name": "interpeduncular fossa",
+    "figStart": 56,
+    "figEnd": 59,
+    "apStart": -3.07,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "MA3",
+    "name": "medial accessory oculomotor nucleus",
+    "figStart": 56,
+    "figEnd": 61,
+    "apStart": -3.07,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "MT",
+    "name": "medial terminal nucleus",
+    "figStart": 56,
+    "figEnd": 59,
+    "apStart": -3.07,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "RLi",
+    "name": "rostral linear nucleus (midbrain)",
+    "figStart": 56,
+    "figEnd": 63,
+    "apStart": -3.07,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "RPC",
+    "name": "red nucleus, parvicellular part",
+    "figStart": 56,
+    "figEnd": 62,
+    "apStart": -3.07,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "SNCM",
+    "name": "substantia nigra, compact part, medial tier",
+    "figStart": 56,
+    "figEnd": 57,
+    "apStart": -3.07,
+    "apEnd": -3.15
+  },
+  {
+    "abbr": "SuG",
+    "name": "superficial gray layer of the superior colliculus",
+    "figStart": 56,
+    "figEnd": 71,
+    "apStart": -3.07,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "V1B",
+    "name": "primary visual cortex, binocular area",
+    "figStart": 56,
+    "figEnd": 67,
+    "apStart": -3.07,
+    "apEnd": -4.35
+  },
+  {
+    "abbr": "V1M",
+    "name": "primary visual cortex, monocular area",
+    "figStart": 56,
+    "figEnd": 67,
+    "apStart": -3.07,
+    "apEnd": -4.35
+  },
+  {
+    "abbr": "Zo",
+    "name": "zonal layer of superior colliculus",
+    "figStart": 56,
+    "figEnd": 72,
+    "apStart": -3.07,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "csc",
+    "name": "commissure of the superior colliculus",
+    "figStart": 56,
+    "figEnd": 59,
+    "apStart": -3.07,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "IPR",
+    "name": "interpeduncular nucleus, rostral subnucleus",
+    "figStart": 57,
+    "figEnd": 63,
+    "apStart": -3.15,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "PN",
+    "name": "paranigral nucleus of the ventral tegmental area",
+    "figStart": 57,
+    "figEnd": 63,
+    "apStart": -3.15,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "RMC",
+    "name": "red nucleus, magnocellular part",
+    "figStart": 57,
+    "figEnd": 64,
+    "apStart": -3.15,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "DMPAG",
+    "name": "dorsomedial periaqueductal gray",
+    "figStart": 58,
+    "figEnd": 74,
+    "apStart": -3.27,
+    "apEnd": -5.19
+  },
+  {
+    "abbr": "DT",
+    "name": "dorsal terminal nucleus",
+    "figStart": 58,
+    "figEnd": 61,
+    "apStart": -3.27,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "IPC",
+    "name": "interpeduncular nucleus, caudal subnucleus",
+    "figStart": 58,
+    "figEnd": 65,
+    "apStart": -3.27,
+    "apEnd": -4.15
+  },
+  {
+    "abbr": "IPL",
+    "name": "interpeduncular nucleus, lateral subnucleus",
+    "figStart": 58,
+    "figEnd": 64,
+    "apStart": -3.27,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "LPAG",
+    "name": "lateral periaqueductal gray",
+    "figStart": 58,
+    "figEnd": 74,
+    "apStart": -3.27,
+    "apEnd": -5.19
+  },
+  {
+    "abbr": "PIF",
+    "name": "parainterfascicular nucleus of the ventral tegmental area",
+    "figStart": 58,
+    "figEnd": 63,
+    "apStart": -3.27,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "PlPAG",
+    "name": "pleioglia periaqueductal gray",
+    "figStart": 58,
+    "figEnd": 59,
+    "apStart": -3.27,
+    "apEnd": -3.39
+  },
+  {
+    "abbr": "Post",
+    "name": "postsubiculum",
+    "figStart": 58,
+    "figEnd": 69,
+    "apStart": -3.27,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "VS",
+    "name": "ventral subiculum",
+    "figStart": 58,
+    "figEnd": 64,
+    "apStart": -3.27,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "vtgx",
+    "name": "ventral tegmental decussation",
+    "figStart": 58,
+    "figEnd": 62,
+    "apStart": -3.27,
+    "apEnd": -3.79
+  },
+  {
+    "abbr": "DLPAG",
+    "name": "dorsolateral periaqueductal gray",
+    "figStart": 59,
+    "figEnd": 72,
+    "apStart": -3.39,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "IPDL",
+    "name": "interpeduncular nucleus, dorsolateral subnucleus",
+    "figStart": 59,
+    "figEnd": 63,
+    "apStart": -3.39,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "IPDM",
+    "name": "interpeduncular nucleus, dorsomedial subnucleus",
+    "figStart": 59,
+    "figEnd": 63,
+    "apStart": -3.39,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "IPI",
+    "name": "interpeduncular nucleus, intermediate subnucleus",
+    "figStart": 59,
+    "figEnd": 64,
+    "apStart": -3.39,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "Pi",
+    "name": "pineal gland",
+    "figStart": 59,
+    "figEnd": 63,
+    "apStart": -3.39,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "VIEnt",
+    "name": "ventral intermediate entorhinal cortex",
+    "figStart": 59,
+    "figEnd": 68,
+    "apStart": -3.39,
+    "apEnd": -4.47
+  },
+  {
+    "abbr": "mlf",
+    "name": "medial longitudinal fasciculus",
+    "figStart": 59,
+    "figEnd": 100,
+    "apStart": -3.39,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "SubB",
+    "name": "subbrachial nucleus",
+    "figStart": 60,
+    "figEnd": 65,
+    "apStart": -3.51,
+    "apEnd": -4.15
+  },
+  {
+    "abbr": "bic",
+    "name": "brachium of the inferior colliculus",
+    "figStart": 60,
+    "figEnd": 69,
+    "apStart": -3.51,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "EW",
+    "name": "Edinger-Westphal nucleus",
+    "figStart": 61,
+    "figEnd": 64,
+    "apStart": -3.63,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "PaR",
+    "name": "pararubral nucleus",
+    "figStart": 61,
+    "figEnd": 63,
+    "apStart": -3.63,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "RRF",
+    "name": "retrorubral field",
+    "figStart": 61,
+    "figEnd": 66,
+    "apStart": -3.63,
+    "apEnd": -4.23
+  },
+  {
+    "abbr": "Su3C",
+    "name": "supraoculomotor cap",
+    "figStart": 61,
+    "figEnd": 66,
+    "apStart": -3.63,
+    "apEnd": -4.23
+  },
+  {
+    "abbr": "bas",
+    "name": "basilar artery",
+    "figStart": 61,
+    "figEnd": 61,
+    "apStart": -3.63,
+    "apEnd": -3.63
+  },
+  {
+    "abbr": "mRt",
+    "name": "mesencephalic reticular formation",
+    "figStart": 61,
+    "figEnd": 69,
+    "apStart": -3.63,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "A29b",
+    "name": "cingulate cortex, area 29b",
+    "figStart": 62,
+    "figEnd": 69,
+    "apStart": -3.79,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "BIC",
+    "name": "nucleus of the brachium of the inferior colliculus",
+    "figStart": 62,
+    "figEnd": 69,
+    "apStart": -3.79,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "DA8",
+    "name": "DA8 dopamine cells",
+    "figStart": 62,
+    "figEnd": 66,
+    "apStart": -3.79,
+    "apEnd": -4.23
+  },
+  {
+    "abbr": "Pn",
+    "name": "pontine nuclei",
+    "figStart": 62,
+    "figEnd": 69,
+    "apStart": -3.79,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "dtgx",
+    "name": "dorsal tegmental decussation",
+    "figStart": 62,
+    "figEnd": 63,
+    "apStart": -3.79,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "rs",
+    "name": "rubrospinal tract",
+    "figStart": 62,
+    "figEnd": 100,
+    "apStart": -3.79,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "tfp",
+    "name": "transverse fibers of the pons",
+    "figStart": 62,
+    "figEnd": 71,
+    "apStart": -3.79,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "MEnt",
+    "name": "medial entorhinal cortex",
+    "figStart": 63,
+    "figEnd": 70,
+    "apStart": -3.87,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "MG",
+    "name": "medial geniculate nucleus",
+    "figStart": 63,
+    "figEnd": 63,
+    "apStart": -3.87,
+    "apEnd": -3.87
+  },
+  {
+    "abbr": "PrS",
+    "name": "presubiculum",
+    "figStart": 63,
+    "figEnd": 69,
+    "apStart": -3.87,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "STS",
+    "name": "bed nucleus of stria terminalis, supracapsular division x bed nucleus of stria terminalis, supracapsular division 31-39 Su3 supraoculomotor periaqueductal gray",
+    "figStart": 63,
+    "figEnd": 66,
+    "apStart": -3.87,
+    "apEnd": -4.23
+  },
+  {
+    "abbr": "STr",
+    "name": "subiculum, transition area",
+    "figStart": 63,
+    "figEnd": 68,
+    "apStart": -3.87,
+    "apEnd": -4.47
+  },
+  {
+    "abbr": "B9",
+    "name": "B9 serotonin cells",
+    "figStart": 64,
+    "figEnd": 68,
+    "apStart": -4.03,
+    "apEnd": -4.47
+  },
+  {
+    "abbr": "CLi",
+    "name": "caudal linear nucleus of the raphe",
+    "figStart": 64,
+    "figEnd": 68,
+    "apStart": -4.03,
+    "apEnd": -4.47
+  },
+  {
+    "abbr": "DR",
+    "name": "dorsal raphe nucleus",
+    "figStart": 64,
+    "figEnd": 66,
+    "apStart": -4.03,
+    "apEnd": -4.23
+  },
+  {
+    "abbr": "IPA",
+    "name": "interpeduncular nucleus, apical subnucleus",
+    "figStart": 64,
+    "figEnd": 64,
+    "apStart": -4.03,
+    "apEnd": -4.03
+  },
+  {
+    "abbr": "MnR",
+    "name": "median raphe nucleus",
+    "figStart": 64,
+    "figEnd": 72,
+    "apStart": -4.03,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "PMnR",
+    "name": "paramedian raphe nucleus",
+    "figStart": 64,
+    "figEnd": 72,
+    "apStart": -4.03,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "PTg",
+    "name": "pedunculotegmental nucleus",
+    "figStart": 64,
+    "figEnd": 72,
+    "apStart": -4.03,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "PnO",
+    "name": "pontine reticular nucleus, oral part",
+    "figStart": 64,
+    "figEnd": 71,
+    "apStart": -4.03,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "mcp",
+    "name": "middle cerebellar peduncle",
+    "figStart": 64,
+    "figEnd": 79,
+    "apStart": -4.03,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "ts",
+    "name": "tectospinal tract",
+    "figStart": 64,
+    "figEnd": 100,
+    "apStart": -4.03,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "ATg",
+    "name": "anterior tegmental nucleus",
+    "figStart": 65,
+    "figEnd": 69,
+    "apStart": -4.15,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "CEnt",
+    "name": "caudomedial entorhinal cortex",
+    "figStart": 65,
+    "figEnd": 74,
+    "apStart": -4.15,
+    "apEnd": -5.19
+  },
+  {
+    "abbr": "ECIC",
+    "name": "external cortex of the inferior colliculus",
+    "figStart": 65,
+    "figEnd": 75,
+    "apStart": -4.15,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "Me5",
+    "name": "mesencephalic trigeminal nucleus",
+    "figStart": 65,
+    "figEnd": 78,
+    "apStart": -4.15,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "MiTg",
+    "name": "microcellular tegmental nucleus",
+    "figStart": 65,
+    "figEnd": 72,
+    "apStart": -4.15,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "PBG",
+    "name": "parabigeminal nucleus",
+    "figStart": 65,
+    "figEnd": 70,
+    "apStart": -4.15,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "PL",
+    "name": "paralemniscal nucleus",
+    "figStart": 65,
+    "figEnd": 69,
+    "apStart": -4.15,
+    "apEnd": -4.59
+  },
+  {
+    "abbr": "PaS",
+    "name": "parasubiculum",
+    "figStart": 65,
+    "figEnd": 73,
+    "apStart": -4.15,
+    "apEnd": -5.07
+  },
+  {
+    "abbr": "PrCnF",
+    "name": "precuneiform area",
+    "figStart": 65,
+    "figEnd": 70,
+    "apStart": -4.15,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "R",
+    "name": "red nucleus",
+    "figStart": 65,
+    "figEnd": 65,
+    "apStart": -4.15,
+    "apEnd": -4.15
+  },
+  {
+    "abbr": "Rbd",
+    "name": "rhabdoid nucleus",
+    "figStart": 65,
+    "figEnd": 71,
+    "apStart": -4.15,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "RtTg",
+    "name": "reticulotegmental nucleus of the pons",
+    "figStart": 65,
+    "figEnd": 75,
+    "apStart": -4.15,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "VLL",
+    "name": "ventral nucleus of the lateral lemniscus",
+    "figStart": 65,
+    "figEnd": 72,
+    "apStart": -4.15,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "VLPAG",
+    "name": "ventrolateral periaqueductal gray",
+    "figStart": 65,
+    "figEnd": 74,
+    "apStart": -4.15,
+    "apEnd": -5.19
+  },
+  {
+    "abbr": "xscp",
+    "name": "decussation of the superior cerebellar peduncle",
+    "figStart": 65,
+    "figEnd": 70,
+    "apStart": -4.15,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "IP",
+    "name": "interpeduncular nucleus",
+    "figStart": 66,
+    "figEnd": 66,
+    "apStart": -4.23,
+    "apEnd": -4.23
+  },
+  {
+    "abbr": "RIs",
+    "name": "retroisthmic nucleus",
+    "figStart": 66,
+    "figEnd": 67,
+    "apStart": -4.23,
+    "apEnd": -4.35
+  },
+  {
+    "abbr": "RtTgP",
+    "name": "reticulotegmental nucleus of the pons, pericentral part",
+    "figStart": 66,
+    "figEnd": 72,
+    "apStart": -4.23,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "isRt",
+    "name": "isthmic reticular formation",
+    "figStart": 66,
+    "figEnd": 70,
+    "apStart": -4.23,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "lfp",
+    "name": "longitudinal fasciculus of the pons",
+    "figStart": 66,
+    "figEnd": 71,
+    "apStart": -4.23,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "m5",
+    "name": "motor root of the trigeminal nerve",
+    "figStart": 66,
+    "figEnd": 75,
+    "apStart": -4.23,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "DRD",
+    "name": "dorsal raphe nucleus, dorsal part",
+    "figStart": 67,
+    "figEnd": 72,
+    "apStart": -4.35,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "DRL",
+    "name": "dorsal raphe nucleus, lateral part",
+    "figStart": 67,
+    "figEnd": 72,
+    "apStart": -4.35,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "ERS",
+    "name": "epirubrospinal nucleus",
+    "figStart": 67,
+    "figEnd": 68,
+    "apStart": -4.35,
+    "apEnd": -4.47
+  },
+  {
+    "abbr": "ILL",
+    "name": "intermediate nucleus of the lateral",
+    "figStart": 67,
+    "figEnd": 71,
+    "apStart": -4.35,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "PDF",
+    "name": "posterodorsal raphe nucleus",
+    "figStart": 67,
+    "figEnd": 72,
+    "apStart": -4.35,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "Pa4",
+    "name": "paratrochlear nucleus",
+    "figStart": 67,
+    "figEnd": 70,
+    "apStart": -4.35,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "DRI",
+    "name": "dorsal raphe nucleus, interfascicular part",
+    "figStart": 68,
+    "figEnd": 70,
+    "apStart": -4.47,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "MPL",
+    "name": "medial paralemniscial nucleus",
+    "figStart": 68,
+    "figEnd": 71,
+    "apStart": -4.47,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "PLV",
+    "name": "perilemniscal nucleus, ventral part",
+    "figStart": 68,
+    "figEnd": 70,
+    "apStart": -4.47,
+    "apEnd": -4.71
+  },
+  {
+    "abbr": "SPTg",
+    "name": "subpeduncular tegmental nucleus",
+    "figStart": 68,
+    "figEnd": 71,
+    "apStart": -4.47,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "TrLL",
+    "name": "triangular nucleus of the lateral lemniscus",
+    "figStart": 68,
+    "figEnd": 71,
+    "apStart": -4.47,
+    "apEnd": -4.83
+  },
+  {
+    "abbr": "vsc",
+    "name": "ventral spinocerebellar tract",
+    "figStart": 68,
+    "figEnd": 100,
+    "apStart": -4.47,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "CAT",
+    "name": "nucleus of the central acoustic tract",
+    "figStart": 69,
+    "figEnd": 72,
+    "apStart": -4.59,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "DLL",
+    "name": "dorsal nucleus of the lateral lemniscus",
+    "figStart": 69,
+    "figEnd": 72,
+    "apStart": -4.59,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "MVPO",
+    "name": "medioventral periolivary nucleus",
+    "figStart": 69,
+    "figEnd": 78,
+    "apStart": -4.59,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "IF5",
+    "name": "interfascicular trigeminar nucleus",
+    "figStart": 70,
+    "figEnd": 75,
+    "apStart": -4.71,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "NA7",
+    "name": "NA7 noradrenalin cells",
+    "figStart": 70,
+    "figEnd": 72,
+    "apStart": -4.71,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "Pr5VL",
+    "name": "principal sensory trigeminal nucleus, ventrolateral part",
+    "figStart": 70,
+    "figEnd": 78,
+    "apStart": -4.71,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "Tz",
+    "name": "nucleus of the trapezoid body",
+    "figStart": 70,
+    "figEnd": 78,
+    "apStart": -4.71,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "VTg",
+    "name": "ventral tegmental nucleus",
+    "figStart": 70,
+    "figEnd": 73,
+    "apStart": -4.71,
+    "apEnd": -5.07
+  },
+  {
+    "abbr": "s5",
+    "name": "sensory root of the trigeminal nerve",
+    "figStart": 70,
+    "figEnd": 75,
+    "apStart": -4.71,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "CIC",
+    "name": "central nucleus of the inferior colliculus",
+    "figStart": 71,
+    "figEnd": 75,
+    "apStart": -4.83,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "CnF",
+    "name": "cuneiform nucleus",
+    "figStart": 71,
+    "figEnd": 74,
+    "apStart": -4.83,
+    "apEnd": -5.19
+  },
+  {
+    "abbr": "KF",
+    "name": "Kolliker-Fuse nucleus",
+    "figStart": 71,
+    "figEnd": 74,
+    "apStart": -4.83,
+    "apEnd": -5.19
+  },
+  {
+    "abbr": "LDTg",
+    "name": "laterodorsal tegmental nucleus",
+    "figStart": 71,
+    "figEnd": 78,
+    "apStart": -4.83,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "P5",
+    "name": "peritrigeminal zone",
+    "figStart": 71,
+    "figEnd": 75,
+    "apStart": -4.83,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "PnV",
+    "name": "pontine reticular nucleus, ventral part",
+    "figStart": 71,
+    "figEnd": 76,
+    "apStart": -4.83,
+    "apEnd": -5.41
+  },
+  {
+    "abbr": "Pr5",
+    "name": "principal sensory trigeminal nucleus",
+    "figStart": 71,
+    "figEnd": 72,
+    "apStart": -4.83,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "RMg",
+    "name": "raphe magnus nucleus",
+    "figStart": 71,
+    "figEnd": 85,
+    "apStart": -4.83,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "Sag",
+    "name": "sagulum nucleus",
+    "figStart": 71,
+    "figEnd": 73,
+    "apStart": -4.83,
+    "apEnd": -5.07
+  },
+  {
+    "abbr": "Su5",
+    "name": "supratrigeminal nucleus",
+    "figStart": 71,
+    "figEnd": 80,
+    "apStart": -4.83,
+    "apEnd": -5.91
+  },
+  {
+    "abbr": "SubCV",
+    "name": "subcoeruleus nucleus, ventral part",
+    "figStart": 71,
+    "figEnd": 75,
+    "apStart": -4.83,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "cic",
+    "name": "commissure of the inferior colliculus",
+    "figStart": 71,
+    "figEnd": 72,
+    "apStart": -4.83,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "Com",
+    "name": "commissural nucleus of the inferior colliculus",
+    "figStart": 72,
+    "figEnd": 73,
+    "apStart": -4.95,
+    "apEnd": -5.07
+  },
+  {
+    "abbr": "DCIC",
+    "name": "dorsal cortex of the inferior colliculus",
+    "figStart": 72,
+    "figEnd": 76,
+    "apStart": -4.95,
+    "apEnd": -5.41
+  },
+  {
+    "abbr": "DMTg",
+    "name": "dorsomedial tegmental area",
+    "figStart": 72,
+    "figEnd": 76,
+    "apStart": -4.95,
+    "apEnd": -5.41
+  },
+  {
+    "abbr": "LPBE",
+    "name": "lateral parabrachial nucleus, external part",
+    "figStart": 72,
+    "figEnd": 75,
+    "apStart": -4.95,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "LPBS",
+    "name": "lateral parabrachial nucleus, superior part",
+    "figStart": 72,
+    "figEnd": 73,
+    "apStart": -4.95,
+    "apEnd": -5.07
+  },
+  {
+    "abbr": "LVPO",
+    "name": "lateroventral periolivary nucleus",
+    "figStart": 72,
+    "figEnd": 78,
+    "apStart": -4.95,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "MPB",
+    "name": "medial parabrachial nucleus",
+    "figStart": 72,
+    "figEnd": 78,
+    "apStart": -4.95,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "PnC",
+    "name": "pontine reticular nucleus, caudal part",
+    "figStart": 72,
+    "figEnd": 78,
+    "apStart": -4.95,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "SubCD",
+    "name": "subcoeruleus nucleus, dorsal part",
+    "figStart": 72,
+    "figEnd": 75,
+    "apStart": -4.95,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "VCA",
+    "name": "ventral cochlear nucleus, anterior part",
+    "figStart": 72,
+    "figEnd": 80,
+    "apStart": -4.95,
+    "apEnd": -5.91
+  },
+  {
+    "abbr": "cll",
+    "name": "commissure of the lateral lemniscus",
+    "figStart": 72,
+    "figEnd": 72,
+    "apStart": -4.95,
+    "apEnd": -4.95
+  },
+  {
+    "abbr": "py",
+    "name": "pyramidal tract",
+    "figStart": 72,
+    "figEnd": 97,
+    "apStart": -4.95,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "DPO",
+    "name": "dorsal periolivary region",
+    "figStart": 73,
+    "figEnd": 77,
+    "apStart": -5.07,
+    "apEnd": -5.51
+  },
+  {
+    "abbr": "DRC",
+    "name": "dorsal raphe nucleus, caudal part",
+    "figStart": 73,
+    "figEnd": 75,
+    "apStart": -5.07,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "DTgP",
+    "name": "dorsal tegmental nucleus, pericentral part",
+    "figStart": 73,
+    "figEnd": 75,
+    "apStart": -5.07,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "Fl",
+    "name": "flocculus",
+    "figStart": 73,
+    "figEnd": 82,
+    "apStart": -5.07,
+    "apEnd": -6.11
+  },
+  {
+    "abbr": "LPB",
+    "name": "lateral parabrachial nucleus",
+    "figStart": 73,
+    "figEnd": 78,
+    "apStart": -5.07,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "LSO",
+    "name": "lateral superior olive",
+    "figStart": 73,
+    "figEnd": 78,
+    "apStart": -5.07,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "MSO",
+    "name": "medial superior olive",
+    "figStart": 73,
+    "figEnd": 75,
+    "apStart": -5.07,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "PCRtA",
+    "name": "parvicellular reticular nucleus, alpha part",
+    "figStart": 73,
+    "figEnd": 85,
+    "apStart": -5.07,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "PnR",
+    "name": "pontine raphe nucleus",
+    "figStart": 73,
+    "figEnd": 75,
+    "apStart": -5.07,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "Pr5DM",
+    "name": "principal sensory trigeminal nucleus, dorsomedial part",
+    "figStart": 73,
+    "figEnd": 78,
+    "apStart": -5.07,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "SPO",
+    "name": "superior paraolivary nucleus",
+    "figStart": 73,
+    "figEnd": 78,
+    "apStart": -5.07,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "Sim",
+    "name": "simple lobule",
+    "figStart": 73,
+    "figEnd": 84,
+    "apStart": -5.07,
+    "apEnd": -6.35
+  },
+  {
+    "abbr": "me5",
+    "name": "mesencephalic trigeminal tract",
+    "figStart": 73,
+    "figEnd": 77,
+    "apStart": -5.07,
+    "apEnd": -5.51
+  },
+  {
+    "abbr": "DTgC",
+    "name": "dorsal tegmental nucleus, central part",
+    "figStart": 74,
+    "figEnd": 75,
+    "apStart": -5.19,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "LPBC",
+    "name": "lateral parabrachial nucleus, central part",
+    "figStart": 74,
+    "figEnd": 76,
+    "apStart": -5.19,
+    "apEnd": -5.41
+  },
+  {
+    "abbr": "LPBCr",
+    "name": "lateral parabrachial nucleus, crescent part",
+    "figStart": 74,
+    "figEnd": 75,
+    "apStart": -5.19,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "LPBD",
+    "name": "lateral parabrachial nucleus, dorsal part",
+    "figStart": 74,
+    "figEnd": 75,
+    "apStart": -5.19,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "LPBV",
+    "name": "lateral parabrachial nucleus, ventral part",
+    "figStart": 74,
+    "figEnd": 76,
+    "apStart": -5.19,
+    "apEnd": -5.41
+  },
+  {
+    "abbr": "MPBE",
+    "name": "medial parabrachial nucleus, external part",
+    "figStart": 74,
+    "figEnd": 76,
+    "apStart": -5.19,
+    "apEnd": -5.41
+  },
+  {
+    "abbr": "PFl",
+    "name": "paraflocculus",
+    "figStart": 74,
+    "figEnd": 87,
+    "apStart": -5.19,
+    "apEnd": -6.75
+  },
+  {
+    "abbr": "BAOT",
+    "name": "bed nucleus of the accessory olfactory tract 38-39, 116-117, 133-134 Bar Barrington’s nucleus",
+    "figStart": 75,
+    "figEnd": 78,
+    "apStart": -5.33,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "CGA",
+    "name": "central gray, alpha part",
+    "figStart": 75,
+    "figEnd": 79,
+    "apStart": -5.33,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "CGB",
+    "name": "central gray, beta part",
+    "figStart": 75,
+    "figEnd": 78,
+    "apStart": -5.33,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "GrC",
+    "name": "granule cell layer of the cochlear nuclei",
+    "figStart": 75,
+    "figEnd": 83,
+    "apStart": -5.33,
+    "apEnd": -6.23
+  },
+  {
+    "abbr": "LC",
+    "name": "locus coeruleus",
+    "figStart": 75,
+    "figEnd": 79,
+    "apStart": -5.33,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "LPBI",
+    "name": "lateral parabrachial nucleus, internal part",
+    "figStart": 75,
+    "figEnd": 76,
+    "apStart": -5.33,
+    "apEnd": -5.41
+  },
+  {
+    "abbr": "NA5",
+    "name": "NA5 noradrenalin cells",
+    "figStart": 75,
+    "figEnd": 81,
+    "apStart": -5.33,
+    "apEnd": -5.99
+  },
+  {
+    "abbr": "PDTg",
+    "name": "posterodorsal tegmental nucleus",
+    "figStart": 75,
+    "figEnd": 79,
+    "apStart": -5.33,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "RIP",
+    "name": "raphe interpositus nucleus",
+    "figStart": 75,
+    "figEnd": 79,
+    "apStart": -5.33,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "RPa",
+    "name": "raphe pallidus nucleus",
+    "figStart": 75,
+    "figEnd": 96,
+    "apStart": -5.33,
+    "apEnd": -7.67
+  },
+  {
+    "abbr": "SubCA",
+    "name": "subcoeruleus nucleus, alpha part",
+    "figStart": 75,
+    "figEnd": 75,
+    "apStart": -5.33,
+    "apEnd": -5.33
+  },
+  {
+    "abbr": "pfs",
+    "name": "parafloccular sulcus",
+    "figStart": 75,
+    "figEnd": 87,
+    "apStart": -5.33,
+    "apEnd": -6.75
+  },
+  {
+    "abbr": "plf",
+    "name": "posterolateral fissure",
+    "figStart": 75,
+    "figEnd": 89,
+    "apStart": -5.33,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "prf",
+    "name": "primary fissure",
+    "figStart": 75,
+    "figEnd": 87,
+    "apStart": -5.33,
+    "apEnd": -6.75
+  },
+  {
+    "abbr": "tz",
+    "name": "trapezoid body",
+    "figStart": 75,
+    "figEnd": 83,
+    "apStart": -5.33,
+    "apEnd": -6.23
+  },
+  {
+    "abbr": "CGO",
+    "name": "central gray, nucleus O",
+    "figStart": 76,
+    "figEnd": 78,
+    "apStart": -5.41,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "Crus1",
+    "name": "crus 1 of the ansiform lobule",
+    "figStart": 76,
+    "figEnd": 91,
+    "apStart": -5.41,
+    "apEnd": -7.19
+  },
+  {
+    "abbr": "IRt",
+    "name": "intermediate reticular nucleus",
+    "figStart": 76,
+    "figEnd": 100,
+    "apStart": -5.41,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "MVe",
+    "name": "medial vestibular nucleus",
+    "figStart": 76,
+    "figEnd": 90,
+    "apStart": -5.41,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "PCGS",
+    "name": "paracochlear glial substance",
+    "figStart": 76,
+    "figEnd": 77,
+    "apStart": -5.41,
+    "apEnd": -5.51
+  },
+  {
+    "abbr": "SMV",
+    "name": "superior medullary velum",
+    "figStart": 76,
+    "figEnd": 81,
+    "apStart": -5.41,
+    "apEnd": -5.99
+  },
+  {
+    "abbr": "Sph",
+    "name": "sphenoid nucleus",
+    "figStart": 76,
+    "figEnd": 77,
+    "apStart": -5.41,
+    "apEnd": -5.51
+  },
+  {
+    "abbr": "SuS",
+    "name": "superior salivatory nucleus",
+    "figStart": 76,
+    "figEnd": 80,
+    "apStart": -5.41,
+    "apEnd": -5.91
+  },
+  {
+    "abbr": "ocb",
+    "name": "olivocochlear bundle",
+    "figStart": 76,
+    "figEnd": 78,
+    "apStart": -5.41,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "pcn",
+    "name": "precentral fissure",
+    "figStart": 76,
+    "figEnd": 80,
+    "apStart": -5.41,
+    "apEnd": -5.91
+  },
+  {
+    "abbr": "pcuf",
+    "name": "preculminate fissure",
+    "figStart": 76,
+    "figEnd": 81,
+    "apStart": -5.41,
+    "apEnd": -5.99
+  },
+  {
+    "abbr": "psf",
+    "name": "post superior fissure",
+    "figStart": 76,
+    "figEnd": 94,
+    "apStart": -5.41,
+    "apEnd": -7.47
+  },
+  {
+    "abbr": "sp5",
+    "name": "spinal trigeminal tract x spinal trigeminal tract",
+    "figStart": 76,
+    "figEnd": 100,
+    "apStart": -5.41,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "un",
+    "name": "uncinate fasciculus of the cerebellum",
+    "figStart": 76,
+    "figEnd": 78,
+    "apStart": -5.41,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "veme",
+    "name": "vestibulomesencephalic tract",
+    "figStart": 76,
+    "figEnd": 79,
+    "apStart": -5.41,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "CG",
+    "name": "central gray",
+    "figStart": 77,
+    "figEnd": 78,
+    "apStart": -5.51,
+    "apEnd": -5.63
+  },
+  {
+    "abbr": "EVe",
+    "name": "nucleus of origin of efferents of the vestibular nerve",
+    "figStart": 77,
+    "figEnd": 80,
+    "apStart": -5.51,
+    "apEnd": -5.91
+  },
+  {
+    "abbr": "GiA",
+    "name": "gigantocellular reticular nucleus, alpha",
+    "figStart": 77,
+    "figEnd": 85,
+    "apStart": -5.51,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "LPGi",
+    "name": "lateral paragigantocellular nucleus",
+    "figStart": 77,
+    "figEnd": 90,
+    "apStart": -5.51,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "LR4V",
+    "name": "lateral recess of the 4th ventricle",
+    "figStart": 77,
+    "figEnd": 90,
+    "apStart": -5.51,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "CGG",
+    "name": "central gray, gamma",
+    "figStart": 78,
+    "figEnd": 79,
+    "apStart": -5.63,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "DC",
+    "name": "dorsal cochlear nucleus",
+    "figStart": 78,
+    "figEnd": 85,
+    "apStart": -5.63,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "Gi",
+    "name": "gigantocellular reticular nucleus",
+    "figStart": 78,
+    "figEnd": 91,
+    "apStart": -5.63,
+    "apEnd": -7.19
+  },
+  {
+    "abbr": "IRtA",
+    "name": "intermediate reticular nucleus, alpha part",
+    "figStart": 78,
+    "figEnd": 80,
+    "apStart": -5.63,
+    "apEnd": -5.91
+  },
+  {
+    "abbr": "Lat",
+    "name": "lateral (dentate) cerebellar nucleus",
+    "figStart": 78,
+    "figEnd": 84,
+    "apStart": -5.63,
+    "apEnd": -6.35
+  },
+  {
+    "abbr": "MVeMC",
+    "name": "medial vestibular nucleus, magnocellular",
+    "figStart": 78,
+    "figEnd": 89,
+    "apStart": -5.63,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "MVePC",
+    "name": "medial vestibular nucleus, parvicellular",
+    "figStart": 78,
+    "figEnd": 89,
+    "apStart": -5.63,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "P7",
+    "name": "perifacial zone",
+    "figStart": 78,
+    "figEnd": 85,
+    "apStart": -5.63,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "PPy",
+    "name": "parapyramidal nucleus",
+    "figStart": 78,
+    "figEnd": 85,
+    "apStart": -5.63,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "Pa6",
+    "name": "paraabducens nucleus",
+    "figStart": 78,
+    "figEnd": 79,
+    "apStart": -5.63,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "Sp5O",
+    "name": "spinal trigeminal nucleus, oral part",
+    "figStart": 78,
+    "figEnd": 85,
+    "apStart": -5.63,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "icp",
+    "name": "inferior cerebellar peduncle",
+    "figStart": 78,
+    "figEnd": 94,
+    "apStart": -5.63,
+    "apEnd": -7.47
+  },
+  {
+    "abbr": "DCDp",
+    "name": "dorsal cochlear nucleus, deep layer",
+    "figStart": 79,
+    "figEnd": 82,
+    "apStart": -5.79,
+    "apEnd": -6.11
+  },
+  {
+    "abbr": "DCFu",
+    "name": "dorsal cochlear nucleus, fusiform layer",
+    "figStart": 79,
+    "figEnd": 85,
+    "apStart": -5.79,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "DCMo",
+    "name": "dorsal cochlear nucleus, molecular layer",
+    "figStart": 79,
+    "figEnd": 85,
+    "apStart": -5.79,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "DMSp5",
+    "name": "dorsomedial spinal trigeminal nucleus",
+    "figStart": 79,
+    "figEnd": 90,
+    "apStart": -5.79,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "I8",
+    "name": "interstitial nucleus of the vestibular part of the 8th nerve",
+    "figStart": 79,
+    "figEnd": 79,
+    "apStart": -5.79,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "IS",
+    "name": "inferior salivatory nucleus",
+    "figStart": 79,
+    "figEnd": 88,
+    "apStart": -5.79,
+    "apEnd": -6.83
+  },
+  {
+    "abbr": "LVe",
+    "name": "lateral vestibular nucleus",
+    "figStart": 79,
+    "figEnd": 83,
+    "apStart": -5.79,
+    "apEnd": -6.23
+  },
+  {
+    "abbr": "SGe",
+    "name": "supragenual nucleus",
+    "figStart": 79,
+    "figEnd": 79,
+    "apStart": -5.79,
+    "apEnd": -5.79
+  },
+  {
+    "abbr": "VCP",
+    "name": "ventral cochlear nucleus, posterior part",
+    "figStart": 79,
+    "figEnd": 84,
+    "apStart": -5.79,
+    "apEnd": -6.35
+  },
+  {
+    "abbr": "g7",
+    "name": "genu of the facial nerve",
+    "figStart": 79,
+    "figEnd": 80,
+    "apStart": -5.79,
+    "apEnd": -5.91
+  },
+  {
+    "abbr": "CVL",
+    "name": "caudoventrolateral reticular nucleus",
+    "figStart": 80,
+    "figEnd": 95,
+    "apStart": -5.91,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "Crus2",
+    "name": "crus 2 of the ansiform lobule",
+    "figStart": 80,
+    "figEnd": 95,
+    "apStart": -5.91,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "DPGi",
+    "name": "dorsal paragigantocellular nucleus",
+    "figStart": 80,
+    "figEnd": 89,
+    "apStart": -5.91,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "IntA",
+    "name": "interposed cerebellar nucleus, anterior part 79-84, 109-117, 151-154 IntDL interposed cerebellar nucleus, dorsolateral hump",
+    "figStart": 80,
+    "figEnd": 85,
+    "apStart": -5.91,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "Med",
+    "name": "medial cerebellar nucleus",
+    "figStart": 80,
+    "figEnd": 88,
+    "apStart": -5.91,
+    "apEnd": -6.83
+  },
+  {
+    "abbr": "Pr",
+    "name": "prepositus nucleus",
+    "figStart": 80,
+    "figEnd": 89,
+    "apStart": -5.91,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "VCPO",
+    "name": "ventral cochlear nucleus, posterior part, octopus cell area",
+    "figStart": 80,
+    "figEnd": 82,
+    "apStart": -5.91,
+    "apEnd": -6.11
+  },
+  {
+    "abbr": "VeCb",
+    "name": "vestibulocerebellar nucleus",
+    "figStart": 80,
+    "figEnd": 83,
+    "apStart": -5.91,
+    "apEnd": -6.23
+  },
+  {
+    "abbr": "icf",
+    "name": "intercrural fissure",
+    "figStart": 80,
+    "figEnd": 91,
+    "apStart": -5.91,
+    "apEnd": -7.19
+  },
+  {
+    "abbr": "vesp",
+    "name": "vestibulospinal tract",
+    "figStart": 80,
+    "figEnd": 80,
+    "apStart": -5.91,
+    "apEnd": -5.91
+  },
+  {
+    "abbr": "Inf",
+    "name": "infundibulum",
+    "figStart": 81,
+    "figEnd": 81,
+    "apStart": -5.99,
+    "apEnd": -5.99
+  },
+  {
+    "abbr": "LPGiA",
+    "name": "lateral paragigantocellular nucleus, alpha part",
+    "figStart": 81,
+    "figEnd": 88,
+    "apStart": -5.99,
+    "apEnd": -6.83
+  },
+  {
+    "abbr": "LPGiE",
+    "name": "lateral paragigantocellular nucleus, external part",
+    "figStart": 81,
+    "figEnd": 81,
+    "apStart": -5.99,
+    "apEnd": -5.99
+  },
+  {
+    "abbr": "LatPC",
+    "name": "lateral cerebellar nucleus, parvicellular part",
+    "figStart": 81,
+    "figEnd": 84,
+    "apStart": -5.99,
+    "apEnd": -6.35
+  },
+  {
+    "abbr": "Y",
+    "name": "nucleus Y of the vestibular complex",
+    "figStart": 81,
+    "figEnd": 83,
+    "apStart": -5.99,
+    "apEnd": -6.23
+  },
+  {
+    "abbr": "asc7",
+    "name": "ascending fibers of the facial nerve",
+    "figStart": 81,
+    "figEnd": 81,
+    "apStart": -5.99,
+    "apEnd": -5.99
+  },
+  {
+    "abbr": "Sp5I",
+    "name": "spinal trigeminal nucleus, interpolar part",
+    "figStart": 82,
+    "figEnd": 95,
+    "apStart": -6.11,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "SpVe",
+    "name": "spinal vestibular nucleus",
+    "figStart": 82,
+    "figEnd": 90,
+    "apStart": -6.11,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "IntDM",
+    "name": "interposed cerebellar nucleus, dorsomedial crest",
+    "figStart": 83,
+    "figEnd": 83,
+    "apStart": -6.23,
+    "apEnd": -6.23
+  },
+  {
+    "abbr": "IntP",
+    "name": "interposed cerebellar nucleus, posterior",
+    "figStart": 83,
+    "figEnd": 87,
+    "apStart": -6.23,
+    "apEnd": -6.75
+  },
+  {
+    "abbr": "ROb",
+    "name": "raphe obscurus nucleus",
+    "figStart": 83,
+    "figEnd": 99,
+    "apStart": -6.23,
+    "apEnd": -8.03
+  },
+  {
+    "abbr": "SolIM",
+    "name": "solitary nucleus, intermediate part",
+    "figStart": 83,
+    "figEnd": 95,
+    "apStart": -6.23,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "das",
+    "name": "dorsal acoustic stria",
+    "figStart": 83,
+    "figEnd": 84,
+    "apStart": -6.23,
+    "apEnd": -6.35
+  },
+  {
+    "abbr": "sol",
+    "name": "solitary tract",
+    "figStart": 83,
+    "figEnd": 100,
+    "apStart": -6.23,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "B4",
+    "name": "B4 serotonin cells",
+    "figStart": 84,
+    "figEnd": 89,
+    "apStart": -6.35,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "IntPPC",
+    "name": "interposed cerebellar nucleus, posterior parvicellular",
+    "figStart": 84,
+    "figEnd": 86,
+    "apStart": -6.35,
+    "apEnd": -6.59
+  },
+  {
+    "abbr": "MedDL",
+    "name": "medial cerebellar nucleus, dorsolateral protuberance",
+    "figStart": 84,
+    "figEnd": 88,
+    "apStart": -6.35,
+    "apEnd": -6.83
+  },
+  {
+    "abbr": "MedL",
+    "name": "medial cerebellar nucleus, lateral part",
+    "figStart": 84,
+    "figEnd": 86,
+    "apStart": -6.35,
+    "apEnd": -6.59
+  },
+  {
+    "abbr": "SolM",
+    "name": "solitary nucleus, medial part",
+    "figStart": 84,
+    "figEnd": 100,
+    "apStart": -6.35,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "cbc",
+    "name": "cerebellar commissure",
+    "figStart": 84,
+    "figEnd": 85,
+    "apStart": -6.35,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "ppf",
+    "name": "prepyramidal fissure",
+    "figStart": 84,
+    "figEnd": 98,
+    "apStart": -6.35,
+    "apEnd": -7.91
+  },
+  {
+    "abbr": "Ad1",
+    "name": "Ad1 adrenalin cells",
+    "figStart": 85,
+    "figEnd": 100,
+    "apStart": -6.47,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "PM",
+    "name": "paramedian lobule",
+    "figStart": 85,
+    "figEnd": 98,
+    "apStart": -6.47,
+    "apEnd": -7.91
+  },
+  {
+    "abbr": "RVL",
+    "name": "rostroventrolateral reticular nucleus",
+    "figStart": 85,
+    "figEnd": 88,
+    "apStart": -6.47,
+    "apEnd": -6.83
+  },
+  {
+    "abbr": "SolL",
+    "name": "solitary nucleus, lateral part",
+    "figStart": 85,
+    "figEnd": 93,
+    "apStart": -6.47,
+    "apEnd": -7.43
+  },
+  {
+    "abbr": "SolRL",
+    "name": "solitary nucleus, rostrolateral part",
+    "figStart": 85,
+    "figEnd": 85,
+    "apStart": -6.47,
+    "apEnd": -6.47
+  },
+  {
+    "abbr": "SolV",
+    "name": "solitary nucleus, ventral part",
+    "figStart": 85,
+    "figEnd": 99,
+    "apStart": -6.47,
+    "apEnd": -8.03
+  },
+  {
+    "abbr": "apmf",
+    "name": "ansoparamedian fissure",
+    "figStart": 85,
+    "figEnd": 95,
+    "apStart": -6.47,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "AmbC",
+    "name": "ambiguus nucleus, compact part",
+    "figStart": 86,
+    "figEnd": 94,
+    "apStart": -6.59,
+    "apEnd": -7.47
+  },
+  {
+    "abbr": "Bo",
+    "name": "Botzinger complex",
+    "figStart": 86,
+    "figEnd": 87,
+    "apStart": -6.59,
+    "apEnd": -6.75
+  },
+  {
+    "abbr": "GiV",
+    "name": "gigantocellular reticular nucleus, ventral part",
+    "figStart": 86,
+    "figEnd": 90,
+    "apStart": -6.59,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "Mx",
+    "name": "matrix region of the medulla",
+    "figStart": 86,
+    "figEnd": 98,
+    "apStart": -6.59,
+    "apEnd": -7.91
+  },
+  {
+    "abbr": "PCRt",
+    "name": "parvicellular reticular nucleus",
+    "figStart": 86,
+    "figEnd": 93,
+    "apStart": -6.59,
+    "apEnd": -7.43
+  },
+  {
+    "abbr": "SolDM",
+    "name": "solitary nucleus, dorsomedial part",
+    "figStart": 86,
+    "figEnd": 93,
+    "apStart": -6.59,
+    "apEnd": -7.43
+  },
+  {
+    "abbr": "Ad3",
+    "name": "Ad3 adrenalin cells",
+    "figStart": 87,
+    "figEnd": 89,
+    "apStart": -6.75,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "Amb",
+    "name": "ambiguus nucleus",
+    "figStart": 87,
+    "figEnd": 95,
+    "apStart": -6.75,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "CI",
+    "name": "caudal interstitial nucleus of the medial longitudinal fasciculus",
+    "figStart": 87,
+    "figEnd": 90,
+    "apStart": -6.75,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "Cop",
+    "name": "copula of the pyramis",
+    "figStart": 87,
+    "figEnd": 98,
+    "apStart": -6.75,
+    "apEnd": -7.91
+  },
+  {
+    "abbr": "ECu",
+    "name": "external cuneate nucleus",
+    "figStart": 87,
+    "figEnd": 95,
+    "apStart": -6.75,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "FVe",
+    "name": "F cell group of the vestibular complex",
+    "figStart": 87,
+    "figEnd": 89,
+    "apStart": -6.75,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "IOD",
+    "name": "inferior olive, dorsal nucleus",
+    "figStart": 87,
+    "figEnd": 95,
+    "apStart": -6.75,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "IOM",
+    "name": "inferior olive, medial nucleus",
+    "figStart": 87,
+    "figEnd": 91,
+    "apStart": -6.75,
+    "apEnd": -7.19
+  },
+  {
+    "abbr": "IOPr",
+    "name": "inferior olive, principal nucleus",
+    "figStart": 87,
+    "figEnd": 93,
+    "apStart": -6.75,
+    "apEnd": -7.43
+  },
+  {
+    "abbr": "IODM",
+    "name": "inferior olive, dorsomedial cell group",
+    "figStart": 88,
+    "figEnd": 90,
+    "apStart": -6.83,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "Li",
+    "name": "linear nucleus of the hindbrain",
+    "figStart": 88,
+    "figEnd": 90,
+    "apStart": -6.83,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "PrBo",
+    "name": "pre-Botzinger complex",
+    "figStart": 88,
+    "figEnd": 90,
+    "apStart": -6.83,
+    "apEnd": -7.07
+  },
+  {
+    "abbr": "Ad2",
+    "name": "Ad2 adrenalin cells",
+    "figStart": 89,
+    "figEnd": 89,
+    "apStart": -6.95,
+    "apEnd": -6.95
+  },
+  {
+    "abbr": "Ro",
+    "name": "nucleus of Roller",
+    "figStart": 89,
+    "figEnd": 95,
+    "apStart": -6.95,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "In",
+    "name": "intercalated nucleus",
+    "figStart": 90,
+    "figEnd": 92,
+    "apStart": -7.07,
+    "apEnd": -7.31
+  },
+  {
+    "abbr": "LRt",
+    "name": "lateral reticular nucleus",
+    "figStart": 90,
+    "figEnd": 100,
+    "apStart": -7.07,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "PMn",
+    "name": "paramedian reticular nucleus",
+    "figStart": 90,
+    "figEnd": 96,
+    "apStart": -7.07,
+    "apEnd": -7.67
+  },
+  {
+    "abbr": "Pa5",
+    "name": "paratrigeminal nucleus",
+    "figStart": 90,
+    "figEnd": 97,
+    "apStart": -7.07,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "SolCe",
+    "name": "solitary nucleus, central part",
+    "figStart": 90,
+    "figEnd": 93,
+    "apStart": -7.07,
+    "apEnd": -7.43
+  },
+  {
+    "abbr": "SolDL",
+    "name": "solitary nucleus, dorsolateral part",
+    "figStart": 90,
+    "figEnd": 97,
+    "apStart": -7.07,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "SolG",
+    "name": "solitary nucleus, gelatinous part",
+    "figStart": 90,
+    "figEnd": 92,
+    "apStart": -7.07,
+    "apEnd": -7.31
+  },
+  {
+    "abbr": "AP",
+    "name": "area postrema",
+    "figStart": 91,
+    "figEnd": 96,
+    "apStart": -7.19,
+    "apEnd": -7.67
+  },
+  {
+    "abbr": "Cu",
+    "name": "cuneate nucleus",
+    "figStart": 91,
+    "figEnd": 100,
+    "apStart": -7.19,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "IOB",
+    "name": "inferior olive, subnucleus B of medial nucleus 92-97, 104-105, 135 IOBe inferior olive, beta subnucleus of the medial nucleus",
+    "figStart": 91,
+    "figEnd": 97,
+    "apStart": -7.19,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "IOK",
+    "name": "inferior olive, cap of Kooy of the medial nucleus",
+    "figStart": 91,
+    "figEnd": 96,
+    "apStart": -7.19,
+    "apEnd": -7.67
+  },
+  {
+    "abbr": "IOVL",
+    "name": "inferior olive, ventrolateral protrusion",
+    "figStart": 91,
+    "figEnd": 92,
+    "apStart": -7.19,
+    "apEnd": -7.31
+  },
+  {
+    "abbr": "LRtPC",
+    "name": "lateral reticular nucleus, parvicellular",
+    "figStart": 91,
+    "figEnd": 98,
+    "apStart": -7.19,
+    "apEnd": -7.91
+  },
+  {
+    "abbr": "Psol",
+    "name": "parasolitary nucleus",
+    "figStart": 91,
+    "figEnd": 94,
+    "apStart": -7.19,
+    "apEnd": -7.47
+  },
+  {
+    "abbr": "RVRG",
+    "name": "rostral ventral respiratory group",
+    "figStart": 91,
+    "figEnd": 96,
+    "apStart": -7.19,
+    "apEnd": -7.67
+  },
+  {
+    "abbr": "SolI",
+    "name": "solitary nucleus, interstitial part",
+    "figStart": 91,
+    "figEnd": 96,
+    "apStart": -7.19,
+    "apEnd": -7.67
+  },
+  {
+    "abbr": "sf",
+    "name": "secondary fissure",
+    "figStart": 91,
+    "figEnd": 100,
+    "apStart": -7.19,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "IOC",
+    "name": "inferior olive, subnucleus C of medial nucleus",
+    "figStart": 92,
+    "figEnd": 97,
+    "apStart": -7.31,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "MdD",
+    "name": "medullary reticular nucleus, dorsal part",
+    "figStart": 92,
+    "figEnd": 100,
+    "apStart": -7.31,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "MdV",
+    "name": "medullary reticular nucleus, ventral part",
+    "figStart": 92,
+    "figEnd": 100,
+    "apStart": -7.31,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "SubP",
+    "name": "area subpostrema",
+    "figStart": 92,
+    "figEnd": 95,
+    "apStart": -7.31,
+    "apEnd": -7.55
+  },
+  {
+    "abbr": "cbw",
+    "name": "cerebellar white matter",
+    "figStart": 92,
+    "figEnd": 97,
+    "apStart": -7.31,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "CC",
+    "name": "central canal",
+    "figStart": 93,
+    "figEnd": 100,
+    "apStart": -7.43,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "InM",
+    "name": "intermedius nucleus of the medulla",
+    "figStart": 93,
+    "figEnd": 93,
+    "apStart": -7.43,
+    "apEnd": -7.43
+  },
+  {
+    "abbr": "SolC",
+    "name": "solitary nucleus, commissural part",
+    "figStart": 93,
+    "figEnd": 100,
+    "apStart": -7.43,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "CeCv",
+    "name": "central cervical nucleus",
+    "figStart": 94,
+    "figEnd": 100,
+    "apStart": -7.47,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "Gr",
+    "name": "gracile nucleus",
+    "figStart": 94,
+    "figEnd": 100,
+    "apStart": -7.47,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "IOA",
+    "name": "inferior olive, subnucleus A of medial nucleus",
+    "figStart": 94,
+    "figEnd": 97,
+    "apStart": -7.47,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "Sp5C",
+    "name": "spinal trigeminal nucleus, caudal part",
+    "figStart": 94,
+    "figEnd": 100,
+    "apStart": -7.47,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "cu",
+    "name": "cuneate fasciculus",
+    "figStart": 94,
+    "figEnd": 100,
+    "apStart": -7.47,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "CuR",
+    "name": "cuneate nucleus, rotundus part",
+    "figStart": 95,
+    "figEnd": 96,
+    "apStart": -7.55,
+    "apEnd": -7.67
+  },
+  {
+    "abbr": "AmbL",
+    "name": "ambiguus nucleus, loose part",
+    "figStart": 96,
+    "figEnd": 97,
+    "apStart": -7.67,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "vert",
+    "name": "vertebral artery",
+    "figStart": 96,
+    "figEnd": 99,
+    "apStart": -7.67,
+    "apEnd": -8.03
+  },
+  {
+    "abbr": "dsc",
+    "name": "dorsal spinocerebellar tract",
+    "figStart": 97,
+    "figEnd": 100,
+    "apStart": -7.83,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "gr",
+    "name": "gracile fasciculus",
+    "figStart": 97,
+    "figEnd": 97,
+    "apStart": -7.83,
+    "apEnd": -7.83
+  },
+  {
+    "abbr": "IO",
+    "name": "inferior olivary nucleus",
+    "figStart": 98,
+    "figEnd": 98,
+    "apStart": -7.91,
+    "apEnd": -7.91
+  },
+  {
+    "abbr": "RAmb",
+    "name": "retroambiguus nucleus",
+    "figStart": 98,
+    "figEnd": 99,
+    "apStart": -7.91,
+    "apEnd": -8.03
+  },
+  {
+    "abbr": "pyx",
+    "name": "pyramidal decussation",
+    "figStart": 98,
+    "figEnd": 100,
+    "apStart": -7.91,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "NA2",
+    "name": "NA2 noradrenalin cells",
+    "figStart": 99,
+    "figEnd": 100,
+    "apStart": -8.03,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "IB",
+    "name": "interstitial nucleus of the medulla",
+    "figStart": 100,
+    "figEnd": 100,
+    "apStart": -8.15,
+    "apEnd": -8.15
+  },
+  {
+    "abbr": "MnA",
+    "name": "median accessory nucleus of the medulla",
+    "figStart": 100,
+    "figEnd": 100,
+    "apStart": -8.15,
+    "apEnd": -8.15
+  }
+]

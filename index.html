@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f4f8">
+  <title>小鼠脑图谱立体定位坐标查询系统</title>
+  <meta name="description" content="在线小鼠脑图谱立体定位坐标查询工具，支持按AP坐标浏览脑图谱切片，鼠标悬停查看实时AP/ML/DV坐标。基于Paxinos & Franklin 小鼠脑图谱第4版。">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (e) {
+          console.warn('Service Worker registration failed:', e);
+        });
+      });
+    }
+  </script>
+  <style>
+    /* ===== Design System ===== */
+    :root {
+      /* Colors */
+      --bg: #f0f4f8;
+      --panel: #ffffff;
+      --text: #1a2332;
+      --text-secondary: #5e6f88;
+      --border: #d0d8e4;
+      --accent: #2563eb;
+      --accent-light: #e8f0fe;
+      --accent-soft: #dbeafe;
+      --highlight: #f59e0b;
+      --destructive: #dc2626;
+      --destructive-bg: rgba(220, 38, 38, 0.08);
+      --destructive-border: rgba(220, 38, 38, 0.25);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, .06);
+      --shadow-md: 0 4px 24px rgba(30, 41, 59, .08);
+      --shadow-lg: 0 8px 32px rgba(30, 41, 59, .10);
+
+      /* Radii */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+
+      /* Typography */
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", "Cascadia Code", "Consolas", monospace;
+
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 12px;
+      --space-lg: 16px;
+      --space-xl: 24px;
+    }
+
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* ===== Layout ===== */
+    .app {
+      width: min(1600px, calc(100% - var(--space-xl)));
+      margin: var(--space-lg) auto;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      grid-column: 1 / -1;
+    }
+    .header h1 {
+      font-size: clamp(20px, 2.8vw, 30px);
+      font-weight: 750;
+      letter-spacing: -.02em;
+      color: var(--text);
+    }
+    .header p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: var(--space-xs);
+    }
+
+    /* ===== Panels ===== */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      padding: var(--space-lg) var(--space-lg);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .section {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section h2 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      padding: 0;
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* ===== Controls ===== */
+    label {
+      display: grid;
+      gap: var(--space-xs);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .input-row input[type="number"] {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input-row input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+    }
+    .input-row .unit {
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 28px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 4px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--border);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,.24), 0 0 0 1px rgba(0,0,0,.04);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 1px 6px rgba(0,0,0,.3), 0 0 0 4px rgba(0,0,0,.06);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      border: none;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      border: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,.24);
+      cursor: pointer;
+    }
+
+    .help {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ===== Slice List ===== */
+    .slice-list {
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      scrollbar-width: thin;
+    }
+    .slice-list::-webkit-scrollbar { width: 5px; }
+    .slice-list::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
+    }
+
+    .slice-item {
+      padding: 6px var(--space-md);
+      cursor: pointer;
+      font-size: 13px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background .12s ease;
+    }
+    .slice-item:last-child { border-bottom: none; }
+    .slice-item:hover { background: var(--accent-light); }
+    .slice-item.active {
+      background: var(--accent-soft);
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .slice-item .fig-num {
+      color: var(--text-secondary);
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    /* ===== Search ===== */
+    .search-box {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px var(--space-md);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .search-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+    }
+    .search-box::placeholder {
+      color: var(--text-secondary);
+      opacity: .7;
+    }
+
+    /* ===== Toggle Button ===== */
+    .toggle-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 8px var(--space-md);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+      text-align: center;
+    }
+    .toggle-btn:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+    .toggle-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .toggle-btn:active { transform: scale(.98); }
+
+    .region-results {
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .region-results:empty { display: none; }
+    .region-item {
+      padding: 7px var(--space-md);
+      font-size: 13px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background .12s ease;
+    }
+    .region-item:last-child { border-bottom: none; }
+    .region-item:hover { background: var(--accent-light); }
+    .region-item .abbr {
+      font-weight: 700;
+      color: var(--accent);
+      margin-right: var(--space-sm);
+    }
+
+    /* ===== Workspace ===== */
+    .workspace {
+      padding: var(--space-lg);
+      min-width: 0;
+    }
+
+    /* ===== Viewer ===== */
+    .viewer-wrapper {
+      width: 100%;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .viewer-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .viewer-info .page-label { font-weight: 700; }
+    .viewer-info .ap-label {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .viewer-stack {
+      position: relative;
+      width: 100%;
+    }
+    .viewer-stack img {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    .viewer-stack canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .viewer-stack .click-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      z-index: 2;
+    }
+
+    /* ===== Coord Cards ===== */
+    .coord-panel {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+    }
+    .coord-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      background: #fafcff;
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .coord-card:hover {
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+    .coord-card .label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .coord-card .value {
+      font-size: clamp(16px, 1.8vw, 22px);
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      transition: color .15s ease;
+    }
+    .coord-card .value.highlight {
+      color: var(--highlight);
+    }
+    .coord-card .note {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* ===== Pin / Fixed Point ===== */
+    .pin-section {
+      margin-top: var(--space-lg);
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .pin-controls {
+      flex: 1;
+      min-width: 240px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      background: #fafcff;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .pin-controls-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .pin-controls-title {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .pin-input-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+    .pin-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+    }
+    .pin-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+      display: inline;
+    }
+    .pin-field input[type="number"] {
+      width: 60px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .pin-field input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, .12);
+    }
+    .pin-field input[type="number"]:hover {
+      border-color: var(--accent);
+    }
+    .btn-pin {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: opacity .15s ease, transform .12s ease;
+    }
+    .btn-pin:hover { opacity: .88; transform: scale(1.02); }
+    .btn-pin:active { transform: scale(.97); }
+
+    .pin-status {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      min-height: 1.2em;
+    }
+
+    .btn-clear-pin {
+      display: none;
+      background: var(--destructive-bg);
+      color: var(--destructive);
+      border: 1px solid var(--destructive-border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s ease, transform .12s ease;
+    }
+    .btn-clear-pin:hover {
+      background: rgba(220, 38, 38, 0.14);
+      transform: scale(1.02);
+    }
+    .btn-clear-pin:active { transform: scale(.97); }
+
+    /* ===== Region Detail ===== */
+    .region-detail {
+      margin-top: var(--space-lg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg) var(--space-xl);
+      background: #fafcff;
+      display: none;
+    }
+    .region-detail.visible { display: block; }
+    .region-detail h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .region-detail .abbr-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: var(--space-md);
+    }
+    .region-detail .info-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 5px var(--space-lg);
+      font-size: 13px;
+    }
+    .region-detail .info-grid dt {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+      padding: var(--space-lg) 0;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .app { grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-md); }
+    }
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+        width: calc(100% - var(--space-md));
+        gap: var(--space-md);
+      }
+      .sidebar {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .workspace { padding: var(--space-md); }
+    }
+    @media (max-width: 600px) {
+      .app { margin: var(--space-sm) auto; gap: var(--space-sm); }
+      .sidebar { padding: var(--space-md); }
+      .workspace { padding: var(--space-sm); }
+      .coord-panel { grid-template-columns: 1fr 1fr; }
+      .pin-field input[type="number"] { width: 50px; }
+    }
+    @media (max-width: 400px) {
+      .coord-panel { grid-template-columns: 1fr; }
+      .pin-field input[type="number"] { width: 100%; }
+      .pin-controls-header { flex-direction: column; align-items: stretch; }
+    }
+
+    /* ===== Loading Screen ===== */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      transition: opacity .5s ease;
+    }
+    /* Hide the real app while the loading overlay is visible. */
+    body.is-loading .app { visibility: hidden; }
+    .loading-screen.hidden { opacity: 0; pointer-events: none; }
+    .loading-card {
+      width: min(420px, 84vw);
+      text-align: center;
+    }
+    .loading-brain {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto var(--space-lg);
+      border-radius: 50%;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 var(--space-sm);
+    }
+    .loading-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 var(--space-xl);
+    }
+    .loading-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .loading-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width .2s ease;
+    }
+    .loading-status {
+      margin-top: var(--space-md);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .loading-retry {
+      margin-top: var(--space-lg);
+      display: none;
+    }
+    .loading-retry.show { display: inline-flex; }
+  </style>
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-brain"></div>
+      <h2 class="loading-title">小鼠脑图谱</h2>
+      <p class="loading-subtitle">正在准备图谱切片，请稍候…</p>
+      <div class="loading-track"><div id="loadingBar" class="loading-bar"></div></div>
+      <div id="loadingStatus" class="loading-status">正在加载 0 / 0 张图片</div>
+      <button id="loadingEnter" class="toggle-btn loading-retry" type="button">直接进入</button>
+    </div>
+  </div>
+  <div class="app">
+    <header class="header">
+      <h1>小鼠脑图谱 · 立体定位坐标查询</h1>
+      <p>浏览脑图谱冠状面切片，移动鼠标实时查看立体定位坐标 AP/ML/DV · Paxinos &amp; Franklin 第4版</p>
+    </header>
+
+    <aside class="panel sidebar">
+      <section class="section">
+        <h2>冠状面切片</h2>
+        <label>
+          AP 坐标 (mm)，相对于 Bregma
+          <div class="input-row">
+            <input type="number" id="apInput" step="0.01" value="0.25">
+            <span class="unit">mm</span>
+          </div>
+        </label>
+        <input type="range" id="apRange" step="0.01" value="0.25">
+        <p class="help" id="pageInfo">加载中……</p>
+      </section>
+
+      <section class="section">
+        <h2>快速跳转</h2>
+        <div class="slice-list" id="sliceList"></div>
+      </section>
+
+      <section class="section">
+        <h2>脑区搜索</h2>
+        <input type="text" id="regionSearch" class="search-box" placeholder="输入脑区缩写或名称，如 CPu、VTA、海马……">
+        <div class="region-results" id="regionResults"></div>
+      </section>
+
+      <section class="section">
+        <h2>显示设置</h2>
+        <label>
+          图谱透明度
+          <input type="range" id="atlasOpacity" min="0.05" max="1" step="0.01" value="0.92">
+        </label>
+        <button id="showGridBtn" class="toggle-btn active">显示坐标网格</button>
+      </section>
+    </aside>
+
+    <main class="panel workspace">
+      <div class="viewer-info">
+        <span class="page-label" id="pageLabel">Figure —</span>
+        <span class="ap-label" id="apLabel">AP = —</span>
+      </div>
+
+      <div class="viewer-wrapper">
+        <div class="viewer-stack" id="viewerStack">
+          <img id="atlasImg" src="" alt="脑图谱切片" style="opacity:0.92">
+          <canvas id="overlayCanvas"></canvas>
+          <div class="click-layer" id="clickLayer"></div>
+        </div>
+      </div>
+
+      <div class="coord-panel">
+        <div class="coord-card">
+          <div class="label">AP (前-后)</div>
+          <div class="value" id="coordAp">—</div>
+          <div class="note">相对于 Bregma</div>
+        </div>
+        <div class="coord-card">
+          <div class="label">ML (中-侧)</div>
+          <div class="value" id="coordMl">—</div>
+          <div class="note">相对于中线，右为正</div>
+        </div>
+        <div class="coord-card">
+          <div class="label">DV (背-腹)</div>
+          <div class="value" id="coordDv">—</div>
+          <div class="note">相对于 Bregma，下为负</div>
+        </div>
+        <div class="coord-card">
+          <div class="label">图像坐标</div>
+          <div class="value highlight" id="coordPixel">—</div>
+          <div class="note">像素 (x, y)</div>
+        </div>
+      </div>
+
+      <div class="pin-section">
+        <div class="pin-controls" id="fixedPointInfo">
+          <div class="pin-controls-header">
+            <span class="pin-controls-title">固定点坐标</span>
+            <div class="pin-input-group">
+              <span class="pin-field">
+                <label for="pinApInput">AP</label>
+                <input type="number" id="pinApInput" step="0.01" value="0.25" onfocus="this.select()">
+              </span>
+              <span class="pin-field">
+                <label for="pinMlInput">ML</label>
+                <input type="number" id="pinMlInput" step="0.01" value="0" onfocus="this.select()">
+              </span>
+              <span class="pin-field">
+                <label for="pinDvInput">DV</label>
+                <input type="number" id="pinDvInput" step="0.01" value="-2" onfocus="this.select()">
+              </span>
+              <button id="setPinBtn" class="btn-pin">设置</button>
+            </div>
+          </div>
+          <div class="pin-status" id="pinStatus">点击图谱定位或输入坐标后点"设置"</div>
+        </div>
+        <button id="clearPinBtn" class="btn-clear-pin">清除固定点</button>
+      </div>
+
+      <div class="region-detail" id="regionDetail">
+        <h3 id="regionName">—</h3>
+        <span class="abbr-badge" id="regionAbbr">—</span>
+        <dl class="info-grid">
+          <dt>缩写</dt><dd id="detailAbbr">—</dd>
+          <dt>全称</dt><dd id="detailFullName">—</dd>
+          <dt>切片范围</dt><dd id="detailSlices">—</dd>
+          <dt>AP 范围</dt><dd id="detailApRange">—</dd>
+          <dt>参考切片</dt><dd id="detailCoord">—</dd>
+        </dl>
+      </div>
+    </main>
+
+    <footer class="footer">
+      基于 Paxinos &amp; Franklin's The Mouse Brain in Stereotaxic Coordinates, 4th Edition (2013) · 图谱切片 Figure 1–100
+    </footer>
+  </div>
+
+  <script src="atlas-data.js"></script>
+  <script src="atlas-regions-data.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      // ===== BUILD FIG→AP LOOKUP =====
+      const atlasIndex = window.ATLAS_INDEX || [];
+      atlasIndex.sort((a, b) => b.ap - a.ap);
+
+      const fig2ap = {};
+      atlasIndex.forEach(s => { fig2ap[s.figure] = s.ap; });
+
+      const minAp = atlasIndex.reduce((m, s) => Math.min(m, s.ap), Infinity);
+      const maxAp = atlasIndex.reduce((m, s) => Math.max(m, s.ap), -Infinity);
+
+      // Atlas image coordinate system (atlas_pages JPG, 1294×764)
+      // Calibrated from the atlas grid lines (identical on every slice):
+      //   vertical grid lines  x = 137, 270, 404, 537, 671, 804, 937, 1070, 1204
+      //   horizontal grid lines y = 101, 234, 368, 501, 634
+      //   grid spacing = 133.38 px = 1 mm (both axes)
+      //   ML=0 at x=671 (midline).
+      // DV origin: from the atlas's own right-side DV scale, the horizontal grid
+      //   lines are labeled -1,-2,-3,-4,-5 (1st..5th), so DV=0 lies one grid step
+      //   ABOVE the first line: y = 101 - 133.38 = -32.4 (just above the image).
+      //   This matches the PDF vector scale (grid @ PDF y=122.2 = DV -1,
+      //   DV=0 @ PDF y=33.3). Using y=101 was 1 mm too low.
+      // SVG_W / SVG_H are kept as the native image dimensions used for normalization.
+      const SVG_W = 1294;          // native JPG width (px)
+      const SVG_H = 764;           // native JPG height (px)
+      const ML_ORIGIN_X = 671;     // image x where ML=0 (midline, from grid)
+      const DV_ORIGIN_Y = -32.4;   // image y where DV=0 (one grid step above 1st line)
+      const PT_PER_MM = 133.38;    // px per mm (grid spacing)
+
+      // Stereotaxic coordinate ranges (mm)
+      const ML_HALF = 5;
+      const DV_TOP = 2;
+      const DV_BOT = -6.3;
+
+      // ===== DOM =====
+      const atlasImg = document.getElementById('atlasImg');
+      const overlayCanvas = document.getElementById('overlayCanvas');
+      const ctx = overlayCanvas.getContext('2d');
+      const clickLayer = document.getElementById('clickLayer');
+      const apInput = document.getElementById('apInput');
+      const apRange = document.getElementById('apRange');
+      const pageInfo = document.getElementById('pageInfo');
+      const pageLabel = document.getElementById('pageLabel');
+      const apLabel = document.getElementById('apLabel');
+      const sliceList = document.getElementById('sliceList');
+      const regionSearch = document.getElementById('regionSearch');
+      const regionResults = document.getElementById('regionResults');
+      const atlasOpacity = document.getElementById('atlasOpacity');
+      const showGridBtn = document.getElementById('showGridBtn');
+      let showGridEnabled = true; // matches initial active class
+      const coordAp = document.getElementById('coordAp');
+      const coordMl = document.getElementById('coordMl');
+      const coordDv = document.getElementById('coordDv');
+      const coordPixel = document.getElementById('coordPixel');
+      const regionDetail = document.getElementById('regionDetail');
+      const regionName = document.getElementById('regionName');
+      const regionAbbr = document.getElementById('regionAbbr');
+      const detailAbbr = document.getElementById('detailAbbr');
+      const detailFullName = document.getElementById('detailFullName');
+      const detailSlices = document.getElementById('detailSlices');
+      const detailApRange = document.getElementById('detailApRange');
+      const detailCoord = document.getElementById('detailCoord');
+
+      // ===== LOADING DOM =====
+      const loadingScreen = document.getElementById('loadingScreen');
+      const loadingBar = document.getElementById('loadingBar');
+      const loadingStatus = document.getElementById('loadingStatus');
+      const loadingEnter = document.getElementById('loadingEnter');
+      // Keep the real app hidden behind the loading overlay until preload finishes.
+      document.body.classList.add('is-loading');
+
+      // ===== MANUAL PIN DOM =====
+      const pinApInput = document.getElementById('pinApInput');
+      const pinMlInput = document.getElementById('pinMlInput');
+      const pinDvInput = document.getElementById('pinDvInput');
+      const setPinBtn = document.getElementById('setPinBtn');
+
+      // ===== STATE =====
+      let currentAp = 0.25;
+      let mouseNormX = -1;
+      let mouseNormY = -1;
+      let rafId = null;
+      let pinnedPoint = null; // { x: normX, y: normY, ap: sliceAp } or null
+      let isDraggingPin = false; // whether user is dragging the fixed point
+
+      // ===== HELPERS =====
+      const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+      function nearestSlice(ap) {
+        return atlasIndex.reduce((best, s) =>
+          (!best || Math.abs(s.ap - ap) < Math.abs(best.ap - ap)) ? s : best, null
+        );
+      }
+
+      /** Given a figure number, return the AP coordinate */
+      function figureToAp(fig) {
+        return fig2ap[fig] !== undefined ? fig2ap[fig] : null;
+      }
+
+      function pixelToCoord(imgX, imgY, sliceAp) {
+        // ML: 0 at image x=ML_ORIGIN_X (grid midline), 1 mm = PT_PER_MM px
+        const ml = (imgX - ML_ORIGIN_X) / PT_PER_MM;
+        // DV: 0 at image y=DV_ORIGIN_Y (grid line nearest bregma), 1 mm = PT_PER_MM px
+        const dv = (DV_ORIGIN_Y - imgY) / PT_PER_MM;
+        return {
+          ap: sliceAp,
+          ml: clamp(ml, -ML_HALF, ML_HALF),
+          dv: clamp(dv, DV_BOT, DV_TOP)
+        };
+      }
+
+      /** Convert ML and DV (mm) to image pixel coordinates */
+      function coordToPixel(ml, dv) {
+        const imgX = ML_ORIGIN_X + ml * PT_PER_MM;
+        const imgY = DV_ORIGIN_Y - dv * PT_PER_MM;
+        return {
+          x: clamp(imgX, 0, SVG_W),
+          y: clamp(imgY, 0, SVG_H)
+        };
+      }
+
+      // ===== RESIZE OVERLAY =====
+      function resizeOverlay() {
+        const rect = atlasImg.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        overlayCanvas.width = rect.width;
+        overlayCanvas.height = rect.height;
+        drawOverlay();
+      }
+
+      // ===== DRAW OVERLAY =====
+      function drawOverlay() {
+        const w = overlayCanvas.width;
+        const h = overlayCanvas.height;
+        if (w === 0 || h === 0) return;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const slice = nearestSlice(currentAp);
+        if (!slice) return;
+
+        // Convert ML coordinate (mm) to canvas pixel X using SVG coordinate system
+        const mlToX = (ml, cw) => {
+          const svgX = ML_ORIGIN_X + ml * PT_PER_MM;
+          return (svgX / SVG_W) * cw;
+        };
+
+        // Convert SVG Y to canvas Y
+        const svgYToCanvas = (svgY, ch) => (svgY / SVG_H) * ch;
+
+        if (showGridEnabled) {
+          ctx.save();
+
+          // Two-tier grid: 1 mm major lines + 0.25 mm minor lines.
+          // Integer indices avoid floating-point accumulation error.
+          const GRID_STEP = 0.25;                       // mm
+          const STEPS_PER_MM = Math.round(1 / GRID_STEP); // 4
+          const ML_MIN = -4, ML_MAX = 4;                // mm
+          const DV_MIN = -6, DV_MAX = 1;                // mm
+
+          const drawGrid = (major, style, width, dash) => {
+            ctx.strokeStyle = style;
+            ctx.lineWidth = width;
+            ctx.setLineDash(dash);
+            // vertical (ML) lines
+            for (let i = Math.round(ML_MIN / GRID_STEP); i <= Math.round(ML_MAX / GRID_STEP); i++) {
+              if ((i % STEPS_PER_MM === 0) !== major) continue;
+              const ml = i * GRID_STEP;
+              if (ml === 0) continue;                   // midline drawn separately
+              const x = mlToX(ml, w);
+              ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            // horizontal (DV) lines
+            for (let i = Math.round(DV_MIN / GRID_STEP); i <= Math.round(DV_MAX / GRID_STEP); i++) {
+              if ((i % STEPS_PER_MM === 0) !== major) continue;
+              const dv = i * GRID_STEP;
+              if (dv === 0) continue;
+              const svgY = DV_ORIGIN_Y - dv * PT_PER_MM;
+              const y = svgYToCanvas(svgY, h);
+              ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+          };
+
+          // Draw minor (0.25 mm) first so major (1 mm) lines sit on top.
+          drawGrid(false, 'rgba(37, 99, 235, 0.38)', 0.8, [3, 3]);
+          drawGrid(true,  'rgba(37, 99, 235, 0.65)', 1.2, [5, 3]);
+
+          ctx.setLineDash([]);
+
+          ctx.strokeStyle = 'rgba(37, 99, 235, 0.45)';
+          ctx.lineWidth = 1.2;
+          const midX = mlToX(0, w);
+          ctx.beginPath(); ctx.moveTo(midX, 0); ctx.lineTo(midX, h); ctx.stroke();
+          const bregmaSvgY = DV_ORIGIN_Y - 0 * PT_PER_MM;
+          const bregmaY = svgYToCanvas(bregmaSvgY, h);
+          ctx.beginPath(); ctx.moveTo(0, bregmaY); ctx.lineTo(w, bregmaY); ctx.stroke();
+
+          ctx.fillStyle = 'rgba(37, 99, 235, 0.55)';
+          ctx.font = '10px sans-serif';
+          ctx.textAlign = 'center';
+          for (let ml = -4; ml <= 4; ml += 1) {
+            if (ml === 0) continue;
+            const x = mlToX(ml, w);
+            ctx.fillText(ml + '', x, 12);
+          }
+          ctx.textAlign = 'right';
+          for (let dv = -6; dv <= 1; dv += 1) {
+            if (dv === 0) continue;
+            const svgY = DV_ORIGIN_Y - dv * PT_PER_MM;
+            const y = svgYToCanvas(svgY, h);
+            ctx.fillText(dv + '', 36, y + 4);
+          }
+
+          ctx.fillStyle = 'rgba(37, 99, 235, 0.7)';
+          ctx.font = 'bold 11px sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText('DV', 4, 13);
+          ctx.textAlign = 'center';
+          ctx.fillText('ML', mlToX(0, w), h - 3);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.7)';
+          ctx.fillText('AP ' + slice.ap.toFixed(2) + ' mm', w - 84, 12);
+
+          ctx.restore();
+        }
+
+        // Cursor
+        if (mouseNormX >= 0 && mouseNormY >= 0) {
+          const cx = mouseNormX * w;
+          const cy = mouseNormY * h;
+          const coord = pixelToCoord(mouseNormX * SVG_W, mouseNormY * SVG_H, slice.ap);
+
+          ctx.save();
+
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+          ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(245, 158, 11, 0.85)';
+          ctx.fill();
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          const text = 'AP ' + coord.ap.toFixed(2) + '  ML ' + coord.ml.toFixed(2) + '  DV ' + coord.dv.toFixed(2);
+          ctx.font = 'bold 12px sans-serif';
+          const tw = ctx.measureText(text).width;
+          const tx = clamp(cx + 12, 4, w - tw - 10);
+          const ty = clamp(cy - 16, 22, h - 10);
+
+          ctx.fillStyle = 'rgba(0,0,0,0.75)';
+          ctx.fillRect(tx - 4, ty - 16, tw + 10, 22);
+          ctx.fillStyle = '#fff';
+          ctx.textAlign = 'left';
+          ctx.fillText(text, tx, ty);
+
+          ctx.restore();
+        }
+
+        // ===== FIXED POINT =====
+        if (pinnedPoint) {
+          const pw = overlayCanvas.width;
+          const ph = overlayCanvas.height;
+          const px = pinnedPoint.x * pw;
+          const py = pinnedPoint.y * ph;
+          const coord = pixelToCoord(pinnedPoint.x * SVG_W, pinnedPoint.y * SVG_H, pinnedPoint.ap);
+
+          ctx.save();
+
+          // Crosshair
+          ctx.strokeStyle = 'rgba(220, 38, 38, 0.5)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, ph);
+          ctx.moveTo(0, py); ctx.lineTo(pw, py);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Red dot
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.9)';
+          ctx.fill();
+          ctx.strokeStyle = '#fff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Second ring
+          ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(220, 38, 38, 0.5)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Label
+          const text = 'AP ' + coord.ap.toFixed(2) + '  ML ' + coord.ml.toFixed(2) + '  DV ' + coord.dv.toFixed(2);
+          ctx.font = 'bold 12px sans-serif';
+          const tw = ctx.measureText(text).width;
+          let tx = px + 16, ty = py + 6;
+          if (tx + tw + 10 > pw) tx = px - tw - 20;
+          if (ty + 10 > ph) ty = py - 18;
+          if (ty < 22) ty = py + 26;
+
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.85)';
+          ctx.fillRect(tx - 4, ty - 14, tw + 10, 22);
+          ctx.fillStyle = '#fff';
+          ctx.textAlign = 'left';
+          ctx.fillText(text, tx, ty);
+
+          ctx.restore();
+        }
+      }
+
+      function updateApRangeFill() {
+        const val = (apRange.value - apRange.min) / (apRange.max - apRange.min);
+        const pct = Math.round(val * 100);
+        apRange.style.background = 'linear-gradient(to right, var(--accent) 0%, var(--accent) ' + pct + '%, var(--border) ' + pct + '%)';
+      }
+
+      // ===== LOAD SLICE =====
+      function loadSlice(ap) {
+        currentAp = clamp(ap, minAp, maxAp);
+        const slice = nearestSlice(currentAp);
+        if (!slice) return;
+
+        pageLabel.textContent = 'Figure ' + slice.figure + ' | PDF p.' + slice.pdfPage;
+        apLabel.textContent = 'AP = ' + slice.ap.toFixed(2) + ' mm';
+        pageInfo.textContent = 'Figure ' + slice.figure + ' · AP ' + slice.ap.toFixed(2) + ' mm (偏差 ' + (currentAp - slice.ap).toFixed(2) + ' mm)';
+
+        apInput.value = slice.ap.toFixed(2);
+        apRange.value = slice.ap;
+        updateApRangeFill();
+
+        // Keep pinned point on the new slice (same relative x,y, update AP)
+        if (pinnedPoint) {
+          pinnedPoint.ap = slice.ap;
+          updateFixedPointDisplay();
+        }
+
+        atlasImg.style.opacity = parseFloat(atlasOpacity.value);
+        atlasImg.src = slice.image;
+
+        highlightSliceInList();
+        updateCoordDisplay();
+      }
+
+      function onImgLoad() {
+        resizeOverlay();
+      }
+
+      // ===== COORD DISPLAY =====
+      function updateCoordDisplay() {
+        if (mouseNormX < 0 || mouseNormY < 0) {
+          coordAp.textContent = '—';
+          coordMl.textContent = '—';
+          coordDv.textContent = '—';
+          coordPixel.textContent = '—';
+          return;
+        }
+        const slice = nearestSlice(currentAp);
+        if (!slice) return;
+        const coord = pixelToCoord(mouseNormX * SVG_W, mouseNormY * SVG_H, slice.ap);
+        coordAp.textContent = coord.ap.toFixed(2) + ' mm';
+        coordMl.textContent = coord.ml.toFixed(2) + ' mm';
+        coordDv.textContent = coord.dv.toFixed(2) + ' mm';
+        coordPixel.textContent = Math.round(mouseNormX * SVG_W) + ', ' + Math.round(mouseNormY * SVG_H);
+      }
+
+      function onMouseMove(e) {
+        const rect = atlasImg.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+
+        // Dragging the fixed point
+        if (isDraggingPin && pinnedPoint) {
+          if (x >= 0 && x <= 1 && y >= 0 && y <= 1) {
+            pinnedPoint.x = x;
+            pinnedPoint.y = y;
+            syncManualInputsFromPin();
+            updateFixedPointDisplay();
+          }
+        } else {
+          if (x < 0 || x > 1 || y < 0 || y > 1) {
+            mouseNormX = -1;
+            mouseNormY = -1;
+          } else {
+            mouseNormX = x;
+            mouseNormY = y;
+          }
+
+          // Show grab cursor when hovering over fixed point
+          if (pinnedPoint && !isDraggingPin) {
+            const dx = (x - pinnedPoint.x) * rect.width;
+            const dy = (y - pinnedPoint.y) * rect.height;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            clickLayer.style.cursor = (dist <= 24) ? 'grab' : 'crosshair';
+          } else {
+            clickLayer.style.cursor = 'crosshair';
+          }
+        }
+        updateCoordDisplay();
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = null;
+            drawOverlay();
+          });
+        }
+      }
+
+      function onMouseLeave() {
+        mouseNormX = -1;
+        mouseNormY = -1;
+        coordPixel.textContent = '—';
+        drawOverlay();
+      }
+
+      function onCanvasClick(e) {
+        // Ignore click if we were just dragging
+        if (isDraggingPin) return;
+        const rect = atlasImg.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        if (x < 0 || x > 1 || y < 0 || y > 1) return;
+        const slice = nearestSlice(currentAp);
+        if (!slice) return;
+        pinnedPoint = { x, y, ap: slice.ap };
+        syncManualInputsFromPin();
+        updateFixedPointDisplay();
+        drawOverlay();
+      }
+
+      function onMouseDown(e) {
+        if (!pinnedPoint) return;
+        const rect = atlasImg.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) / rect.width;
+        const my = (e.clientY - rect.top) / rect.height;
+        const dx = (mx - pinnedPoint.x) * rect.width;
+        const dy = (my - pinnedPoint.y) * rect.height;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        // 20px hit radius for the outer ring (radius 11px * 2 for generous grabbing)
+        if (dist <= 24) {
+          isDraggingPin = true;
+          clickLayer.style.cursor = 'grabbing';
+          // Prevent mousedown from triggering click
+          e.preventDefault();
+        }
+      }
+
+      function onMouseUp(e) {
+        if (isDraggingPin) {
+          isDraggingPin = false;
+          clickLayer.style.cursor = 'crosshair';
+          drawOverlay();
+        }
+      }
+
+      function onWheel(e) {
+        // Scroll up (deltaY < 0) → go forward (increase AP), scroll down → go backward
+        e.preventDefault();
+        const slice = nearestSlice(currentAp);
+        if (!slice) return;
+        const idx = atlasIndex.findIndex(s => s.figure === slice.figure);
+        if (idx === -1) return;
+        const dir = e.deltaY < 0 ? -1 : 1; // deltaY < 0 = scroll up = forward
+        const nextIdx = clamp(idx + dir, 0, atlasIndex.length - 1);
+        if (nextIdx === idx) return;
+        loadSlice(atlasIndex[nextIdx].ap);
+      }
+
+      function validateAndStyleInput() {
+        const ap = parseFloat(pinApInput.value);
+        const ml = parseFloat(pinMlInput.value);
+        const dv = parseFloat(pinDvInput.value);
+
+        const apOk = Number.isFinite(ap) && ap >= minAp && ap <= maxAp;
+        const mlOk = Number.isFinite(ml) && ml >= -ML_HALF && ml <= ML_HALF;
+        const dvOk = Number.isFinite(dv) && dv >= DV_BOT && dv <= DV_TOP;
+
+        pinApInput.style.borderColor = apOk ? 'var(--border)' : '#dc2626';
+        pinApInput.style.backgroundColor = apOk ? '#fff' : 'rgba(220,38,38,0.06)';
+        pinMlInput.style.borderColor = mlOk ? 'var(--border)' : '#dc2626';
+        pinMlInput.style.backgroundColor = mlOk ? '#fff' : 'rgba(220,38,38,0.06)';
+        pinDvInput.style.borderColor = dvOk ? 'var(--border)' : '#dc2626';
+        pinDvInput.style.backgroundColor = dvOk ? '#fff' : 'rgba(220,38,38,0.06)';
+
+        const status = document.getElementById('pinStatus');
+        if (!apOk || !mlOk || !dvOk) {
+          const parts = [];
+          if (!apOk) parts.push('AP 范围 ' + minAp.toFixed(2) + ' ~ ' + maxAp.toFixed(2) + ' mm');
+          if (!mlOk) parts.push('ML 范围 ±' + ML_HALF + ' mm');
+          if (!dvOk) parts.push('DV 范围 ' + DV_BOT + ' ~ ' + DV_TOP + ' mm');
+          status.innerHTML = '<span style="color:#dc2626">⚠ 超出范围: ' + parts.join('; ') + '</span>';
+          return false;
+        }
+        return true;
+      }
+
+      function updatePinStatus(text, isError) {
+        const status = document.getElementById('pinStatus');
+        if (isError) {
+          status.innerHTML = '<span style="color:#dc2626">⚠ ' + text + '</span>';
+        } else {
+          status.textContent = text;
+          status.style.color = '';
+        }
+      }
+
+      function setPinFromManual() {
+        const ap = parseFloat(pinApInput.value);
+        const ml = parseFloat(pinMlInput.value);
+        const dv = parseFloat(pinDvInput.value);
+        if (!Number.isFinite(ap) || !Number.isFinite(ml) || !Number.isFinite(dv)) {
+          updatePinStatus('请输入有效的数值', true);
+          return;
+        }
+
+        // Validate ranges
+        const apOk = ap >= minAp && ap <= maxAp;
+        const mlOk = ml >= -ML_HALF && ml <= ML_HALF;
+        const dvOk = dv >= DV_BOT && dv <= DV_TOP;
+
+        if (!apOk || !mlOk || !dvOk) {
+          validateAndStyleInput();
+          return;
+        }
+
+        // Clear any red styling
+        [pinApInput, pinMlInput, pinDvInput].forEach(el => {
+          el.style.borderColor = 'var(--border)';
+          el.style.backgroundColor = '#fff';
+        });
+
+        const px = coordToPixel(ml, dv).x;
+        const py = coordToPixel(ml, dv).y;
+
+        // Load the nearest slice for this AP
+        loadSlice(ap);
+
+        // Set pinned point: normalized coordinates relative to image
+        const slice = nearestSlice(ap);
+        pinnedPoint = { x: px / SVG_W, y: py / SVG_H, ap: slice.ap };
+        isDraggingPin = false;
+        updateFixedPointDisplay();
+        drawOverlay();
+      }
+
+      function syncManualInputsFromPin() {
+        if (!pinnedPoint) {
+          pinApInput.value = '';
+          pinMlInput.value = '';
+          pinDvInput.value = '';
+          return;
+        }
+        const coord = pixelToCoord(pinnedPoint.x * SVG_W, pinnedPoint.y * SVG_H, pinnedPoint.ap);
+        pinApInput.value = coord.ap.toFixed(2);
+        pinMlInput.value = coord.ml.toFixed(2);
+        pinDvInput.value = coord.dv.toFixed(2);
+        // Clear any validation styling
+        [pinApInput, pinMlInput, pinDvInput].forEach(el => {
+          el.style.borderColor = 'var(--border)';
+          el.style.backgroundColor = '#fff';
+        });
+      }
+
+      function clearFixedPoint() {
+        pinnedPoint = null;
+        isDraggingPin = false;
+        document.getElementById('clearPinBtn').style.display = 'none';
+        updatePinStatus('点击图谱定位或输入坐标后点"设置"', false);
+        pinApInput.value = '';
+        pinMlInput.value = '';
+        pinDvInput.value = '';
+        [pinApInput, pinMlInput, pinDvInput].forEach(el => {
+          el.style.borderColor = 'var(--border)';
+          el.style.backgroundColor = '#fff';
+        });
+        drawOverlay();
+      }
+
+      function updateFixedPointDisplay() {
+        const clearBtn = document.getElementById('clearPinBtn');
+        if (!pinnedPoint) {
+          clearBtn.style.display = 'none';
+          return;
+        }
+        const coord = pixelToCoord(pinnedPoint.x * SVG_W, pinnedPoint.y * SVG_H, pinnedPoint.ap);
+        const pixelStr = Math.round(pinnedPoint.x * SVG_W) + ', ' + Math.round(pinnedPoint.y * SVG_H);
+        updatePinStatus(
+          '当前位置: AP ' + coord.ap.toFixed(2) + ' mm · ML ' + coord.ml.toFixed(2) + ' mm · DV ' + coord.dv.toFixed(2) + ' mm | 像素 (' + pixelStr + ')',
+          false
+        );
+        clearBtn.style.display = 'inline-block';
+      }
+
+      // ===== SLICE LIST =====
+      function buildSliceList() {
+        sliceList.innerHTML = '';
+        atlasIndex.forEach(s => {
+          const div = document.createElement('div');
+          div.className = 'slice-item';
+          div.dataset.ap = s.ap;
+          div.innerHTML = '<span>AP ' + s.ap.toFixed(2) + ' mm</span><span class="fig-num">Fig.' + s.figure + '</span>';
+          div.addEventListener('click', () => loadSlice(s.ap));
+          sliceList.appendChild(div);
+        });
+        highlightSliceInList();
+      }
+
+      function highlightSliceInList() {
+        const items = sliceList.querySelectorAll('.slice-item');
+        items.forEach(el => el.classList.remove('active'));
+        const slice = nearestSlice(currentAp);
+        if (slice) {
+          const target = sliceList.querySelector('[data-ap="' + slice.ap + '"]');
+          if (target) {
+            target.classList.add('active');
+            target.scrollIntoView({ block: 'nearest' });
+          }
+        }
+      }
+
+      // ===== REGION DATA (from PDF index, 714 regions) =====
+      // Loaded from external file: atlas-regions-data.js → ATLAS_REGIONS
+      const REGION_DATA = ATLAS_REGIONS;
+
+      function buildRegionSearch() {
+        regionSearch.addEventListener('input', () => {
+          const q = regionSearch.value.trim().toLowerCase();
+          regionResults.innerHTML = '';
+          if (!q) return;
+
+          const matches = REGION_DATA.filter(r =>
+            r.abbr.toLowerCase().includes(q) ||
+            r.name.toLowerCase().includes(q)
+          ).slice(0, 20);
+
+          if (matches.length === 0) {
+            regionResults.innerHTML = '<div class="region-item" style="color:var(--muted)">未匹配到脑区</div>';
+            return;
+          }
+
+          matches.forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'region-item';
+            div.innerHTML = '<span class="abbr">' + r.abbr + '</span>' + r.name +
+              ' <span style="color:var(--muted);font-size:11px">Fig.' + r.figStart + '-' + r.figEnd + '</span>';
+            div.addEventListener('click', () => {
+              // Jump to the MIDDLE figure of the region's range
+              const midFig = Math.round((r.figStart + r.figEnd) / 2);
+              const ap = figureToAp(midFig);
+              if (ap !== null) {
+                loadSlice(ap);
+                showRegionDetail(r);
+              }
+              regionResults.innerHTML = '';
+              regionSearch.value = '';
+            });
+            regionResults.appendChild(div);
+          });
+        });
+      }
+
+      function showRegionDetail(r) {
+        const midFig = Math.round((r.figStart + r.figEnd) / 2);
+        const midAp = figureToAp(midFig);
+        const apStart = figureToAp(r.figStart);
+        const apEnd = figureToAp(r.figEnd);
+
+        regionDetail.classList.add('visible');
+        regionName.textContent = r.name;
+        regionAbbr.textContent = r.abbr;
+        detailAbbr.textContent = r.abbr;
+        detailFullName.textContent = r.name;
+        detailSlices.textContent = 'Figure ' + r.figStart + ' – ' + r.figEnd;
+        detailApRange.textContent = 'AP ' + (apStart !== null ? apStart.toFixed(2) : '?') +
+          ' ~ ' + (apEnd !== null ? apEnd.toFixed(2) : '?') + ' mm';
+        detailCoord.textContent = 'Figure ' + midFig + ' (AP ' + (midAp !== null ? midAp.toFixed(2) : '?') + ' mm)';
+      }
+
+      // ===== EVENTS =====
+      atlasImg.addEventListener('load', onImgLoad);
+      atlasImg.addEventListener('error', (e) => {
+        console.error('Image load error:', atlasImg.src, e);
+        pageInfo.textContent = '⚠️ 图片加载失败: ' + atlasImg.src;
+      });
+
+      clickLayer.addEventListener('mousemove', onMouseMove);
+      clickLayer.addEventListener('mouseleave', onMouseLeave);
+      clickLayer.addEventListener('mousedown', onMouseDown);
+      clickLayer.addEventListener('mouseup', onMouseUp);
+      clickLayer.addEventListener('click', onCanvasClick);
+      clickLayer.addEventListener('wheel', onWheel, { passive: false });
+      // Also listen on document for mouseup to catch releases outside the viewer
+      document.addEventListener('mouseup', onMouseUp);
+      document.getElementById('clearPinBtn').addEventListener('click', clearFixedPoint);
+      setPinBtn.addEventListener('click', setPinFromManual);
+      // Press Enter in any pin input to set
+      [pinApInput, pinMlInput, pinDvInput].forEach(el => {
+        el.addEventListener('keydown', e => { if (e.key === 'Enter') setPinFromManual(); });
+        el.addEventListener('input', validateAndStyleInput);
+      });
+
+      apInput.addEventListener('input', () => {
+        const ap = parseFloat(apInput.value);
+        if (Number.isFinite(ap)) loadSlice(ap);
+      });
+
+      apRange.addEventListener('input', () => {
+        loadSlice(parseFloat(apRange.value));
+      });
+
+      atlasOpacity.addEventListener('input', () => {
+        atlasImg.style.opacity = parseFloat(atlasOpacity.value);
+      });
+
+      showGridBtn.addEventListener('click', () => {
+        showGridEnabled = !showGridEnabled;
+        showGridBtn.classList.toggle('active', showGridEnabled);
+        drawOverlay();
+      });
+      window.addEventListener('resize', resizeOverlay);
+
+      // ===== BOOTSTRAP (preload then init) =====
+      let booted = false;
+      function bootstrap() {
+        if (booted) return;
+        booted = true;
+        // Set AP slider range dynamically from actual data
+        apRange.min = minAp;
+        apRange.max = maxAp;
+        buildSliceList();
+        buildRegionSearch();
+        loadSlice(0.25);
+        new ResizeObserver(resizeOverlay).observe(atlasImg);
+        // Reveal the app and hide loading screen
+        document.body.classList.remove('is-loading');
+        loadingScreen.classList.add('hidden');
+        setTimeout(() => { loadingScreen.style.display = 'none'; }, 550);
+      }
+
+      function preloadAtlasImages() {
+        const urls = atlasIndex.map(s => s.image).filter(Boolean);
+        const total = urls.length;
+        const PER_IMAGE_TIMEOUT = 8000;   // single image timeout (ms)
+        const GLOBAL_TIMEOUT = 20000;     // hard cap for the whole preload (ms)
+        let loaded = 0, failed = 0;
+        let finished = false;
+
+        loadingStatus.textContent = '正在加载 0 / ' + total + ' 张图片';
+        if (!total) { bootstrap(); return; }
+
+        const updateProgress = () => {
+          const done = loaded + failed;
+          const pct = Math.round(done / total * 100);
+          loadingBar.style.width = pct + '%';
+          loadingStatus.textContent = '正在加载 ' + done + ' / ' + total + ' 张图片' +
+            (failed ? '（' + failed + ' 张跳过）' : '');
+        };
+
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(globalTimer);
+          loadingBar.style.width = '100%';
+          bootstrap();
+        };
+
+        // Global hard-cap: never keep the user on the loading screen.
+        const globalTimer = setTimeout(finish, GLOBAL_TIMEOUT);
+
+        // Allow the user to skip manually at any time.
+        loadingEnter.classList.add('show');
+        loadingEnter.addEventListener('click', finish, { once: true });
+
+        // Limited-concurrency loader.
+        let next = 0;
+        const CONCURRENCY = 8;
+        function loadOne(url) {
+          return new Promise((resolve) => {
+            const img = new Image();
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (!settled) { settled = true; failed++; resolve(); }
+            }, PER_IMAGE_TIMEOUT);
+            const ok = () => {
+              if (settled) return;
+              settled = true; clearTimeout(timer); loaded++; resolve();
+            };
+            const fail = () => {
+              if (settled) return;
+              settled = true; clearTimeout(timer); failed++; resolve();
+            };
+            img.onload = ok;
+            img.onerror = fail;
+            img.src = url;
+          });
+        }
+        async function worker() {
+          while (next < total && !finished) {
+            const url = urls[next++];
+            await loadOne(url);
+            updateProgress();
+          }
+        }
+        const workers = [];
+        for (let i = 0; i < Math.min(CONCURRENCY, total); i++) workers.push(worker());
+        Promise.all(workers).then(finish);
+      }
+
+      preloadAtlasImages();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "小鼠脑图谱 · 立体定位坐标查询",
+  "short_name": "小鼠脑图谱",
+  "description": "基于 Paxinos & Franklin 第4版的在线小鼠脑图谱立体定位坐标查询工具，支持离线使用。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f4f8",
+  "theme_color": "#f0f4f8",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
