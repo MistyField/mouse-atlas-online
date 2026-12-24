@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f0f4f8">
-  <title>小鼠脑图谱立体定位坐标查询系统</title>
-  <meta name="description" content="在线小鼠脑图谱立体定位坐标查询工具，支持按AP坐标浏览脑图谱切片，鼠标悬停查看实时AP/ML/DV坐标。基于Paxinos & Franklin 小鼠脑图谱第4版。">
-  <link rel="manifest" href="./manifest.json">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="apple-touch-icon" href="./icon-192.png">
-  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-  <script>
+<html data-page-node-id="vK8CNPwj8D8usocr6i6iDM" lang="zh-CN"><head data-page-node-id="XHVmCuPMT8TxfrwdhRkSnn">
+  <meta data-page-node-id="MI2EGj764LP0ctHBbOnPCL" charset="UTF-8">
+  <meta data-page-node-id="m2Cu8GtB4O1AhEzMgZkzIJ" name="viewport" content="width=device-width, initial-scale=1">
+  <meta data-page-node-id="Pvla0aSDARpMRhjQWRkrcw" name="theme-color" content="#f0f4f8">
+  <title data-page-node-id="hfRcuy5Ycu5x5kiNGWSxf3" data-pnid-children="010aTXs5dl4eKfZpLyahDw">小鼠脑图谱立体定位坐标查询系统</title>
+  <meta data-page-node-id="zwfTlweeF5y78HUDI3KTpa" name="description" content="在线小鼠脑图谱立体定位坐标查询工具，支持按AP坐标浏览脑图谱切片，鼠标悬停查看实时AP/ML/DV坐标。基于Paxinos &amp; Franklin 小鼠脑图谱第4版。">
+  <link data-page-node-id="VdnkFei2BRQnQjQb4yEugX" rel="manifest" href="./manifest.json">
+  <meta data-page-node-id="yKPsNd40qMYCXarfNmE1BE" name="apple-mobile-web-app-capable" content="yes">
+  <meta data-page-node-id="CnhE9xfeYLphlWctDZ5tAg" name="apple-mobile-web-app-status-bar-style" content="default">
+  <link data-page-node-id="sd6hIKkMjnxTT9ED19DJv6" rel="apple-touch-icon" href="./icon-192.png">
+  
+  <script data-page-node-id="EKJBrdnborU0PwKvvfbjkD" data-pnid-children="5h34nXVYtCW5su9PpQswu2">
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function (e) {
@@ -20,7 +19,7 @@
       });
     }
   </script>
-  <style>
+  <style data-page-node-id="70X1VNhD3j6F9tgFpQmQ55" data-pnid-children="Q9mdyvaLsCtTRUPg2w7NMT">
     /* ===== Design System ===== */
     :root {
       /* Colors */
@@ -36,6 +35,9 @@
       --destructive: #dc2626;
       --destructive-bg: rgba(220, 38, 38, 0.08);
       --destructive-border: rgba(220, 38, 38, 0.25);
+      --rotated: #dc2626;
+      --rotated-bg: rgba(220, 38, 38, 0.10);
+      --rotated-border: rgba(220, 38, 38, 0.30);
 
       /* Shadows */
       --shadow-sm: 0 1px 3px rgba(30, 41, 59, .06);
@@ -296,6 +298,10 @@
       color: var(--accent);
     }
     .toggle-btn:active { transform: scale(.98); }
+    /* Subtle rotation toggle */
+    .rot-toggle { opacity: 0.72; transition: opacity .15s ease, background .15s ease, border-color .15s ease; }
+    .rot-toggle:hover { opacity: 1; }
+    .rot-toggle.active { opacity: 1; }
 
     .region-results {
       max-height: 200px;
@@ -347,6 +353,35 @@
     .viewer-info .ap-label {
       color: var(--accent);
       font-weight: 700;
+    }
+
+    /* ===== Tab Bar ===== */
+    .tab-bar {
+      display: flex;
+      gap: 2px;
+      margin-left: auto;
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .tab-bar .tab-btn {
+      font-size: 12px;
+      padding: 4px 14px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .tab-bar .tab-btn:hover { background: var(--accent-light); color: var(--accent); }
+    .tab-bar .tab-btn.active {
+      background: var(--panel);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
     }
 
     .viewer-stack {
@@ -528,6 +563,286 @@
     }
     .btn-clear-pin:active { transform: scale(.97); }
 
+    /* ===== Rotation Page ===== */
+    .rotation-container { display: none; }
+    .rotation-container.active { display: block; }
+    .rotation-container .diagram {
+      width: 100%;
+      aspect-ratio: 1374 / 874;
+      max-width: 1374px;
+      margin: 0 auto;
+    }
+    .rotation-container svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      user-select: none;
+    }
+
+          cursor: pointer;
+    }
+
+    .rotation-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .rotation-metric {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      background: #fafcff;
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .rotation-metric:hover {
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+    .rotation-metric .metric-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 2px;
+    }
+    .rotation-metric .metric-value {
+      font-size: clamp(16px, 1.8vw, 22px);
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+      transition: color .15s ease;
+    }
+    .rotation-metric .metric-value.fixed-value { color: var(--accent); }
+    .rotation-metric .metric-value.rotated-value { color: var(--rotated); }
+
+    /* Rotation input bar — mimics main page .pin-section */
+    .rot-input-bar {
+      margin-top: var(--space-md);
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .rot-input-card {
+      flex: 1;
+      min-width: 280px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md) var(--space-lg);
+      background: #fafcff;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .rot-input-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .rot-input-title {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .rot-input-card .badge {
+      color: var(--rotated);
+      border: 1px solid var(--rotated-border);
+      background: var(--rotated-bg);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .rot-slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .rot-slider-row input[type="range"] {
+      flex: 1;
+      min-width: 0;
+      accent-color: var(--rotated);
+    }
+    .rot-degree-input {
+      width: 60px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 12px;
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+      text-align: center;
+    }
+    .rot-degree-input:focus {
+      border-color: var(--rotated);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, .12);
+    }
+    .rot-input-card .help {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .rot-input-card .pin-input-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+    .rot-input-card .pin-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+    }
+    .rot-input-card .pin-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+      display: inline;
+    }
+    .rot-input-card .pin-field input[type="number"] {
+      width: 80px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 12px;
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .rot-input-card .pin-field input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, .12);
+    }
+    .rot-input-card .pin-field input[type="number"]:hover {
+      border-color: var(--accent);
+    }
+    .rot-input-card .btn-pin {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: opacity .15s ease, transform .12s ease;
+    }
+    .rot-input-card .btn-pin:hover { opacity: .88; transform: scale(1.02); }
+    .rot-input-card .btn-pin:active { transform: scale(.97); }
+    .rot-input-card .pin-status {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      min-height: 1.2em;
+    }
+
+    /* SVG coordinate styling */
+    .fixed-grid { stroke: var(--accent); pointer-events: none; vector-effect: non-scaling-stroke; }
+    .fixed-axis, .fixed-proj { stroke: var(--accent); }
+    .rot-axis, .rot-proj, .angle-arc { stroke: var(--rotated); }
+    .fixed-text { fill: var(--accent); }
+    .rot-text { fill: var(--rotated); }
+    .halo {
+      paint-order: stroke;
+      stroke: #fff;
+      stroke-width: 6px;
+      stroke-linejoin: round;
+    }
+    .point-handle { cursor: grab; }
+    .point-handle:active { cursor: grabbing; }
+    .rot-point-crosshair {
+      stroke: rgba(220, 38, 38, 0.5);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .rot-point-dot {
+      fill: rgba(220, 38, 38, 0.9);
+      stroke: #fff;
+      stroke-width: 2;
+    }
+    .rot-point-ring {
+      fill: none;
+      stroke: rgba(220, 38, 38, 0.5);
+      stroke-width: 1.5;
+    }
+    .atlas-frame { pointer-events: none; }
+
+    .formula-card {
+      margin-top: var(--space-md);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #fbfdff 0%, var(--panel) 100%);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .formula-card .formula-title {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .formula-card .formula-title::before,
+    .formula-card .formula-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border));
+    }
+    .formula-card .formula-title::after {
+      background: linear-gradient(to left, transparent, var(--border));
+    }
+    .formula-card .formula-lines {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+    .formula-card .formula-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-family: "STIX Two Math", "Cambria Math", "Times New Roman", serif;
+      font-size: clamp(16px, 1.6vw, 22px);
+      line-height: 1.3;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .formula-card .formula-item:hover {
+      box-shadow: var(--shadow-sm);
+    }
+    .formula-card .formula-item.ml-item { border-left: 3px solid var(--accent); }
+    .formula-card .formula-item.dv-item { border-left: 3px solid var(--rotated); }
+    .formula-card .formula-item .fx-result { font-weight: 700; }
+    .formula-card .formula-item .fx-result.ml { color: var(--accent); }
+    .formula-card .formula-item .fx-result.dv { color: var(--rotated); }
+    .formula-card .formula-item .fx-op { color: var(--text-secondary); padding: 0 2px; }
+    .formula-card .formula-item .fx-fn { color: var(--text-secondary); font-style: normal; }
+    .formula-card .formula-item math { max-width: 100%; overflow: visible; }
+    @media (max-width: 760px) {
+      .formula-card .formula-lines { grid-template-columns: 1fr; }
+    }
+
+    
     /* ===== Region Detail ===== */
     .region-detail {
       margin-top: var(--space-lg);
@@ -668,141 +983,265 @@
     .loading-retry.show { display: inline-flex; }
   </style>
 </head>
-<body>
-  <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
-    <div class="loading-card">
-      <div class="loading-brain"></div>
-      <h2 class="loading-title">小鼠脑图谱</h2>
-      <p class="loading-subtitle">正在准备图谱切片，请稍候…</p>
-      <div class="loading-track"><div id="loadingBar" class="loading-bar"></div></div>
-      <div id="loadingStatus" class="loading-status">正在加载 0 / 0 张图片</div>
-      <button id="loadingEnter" class="toggle-btn loading-retry" type="button">直接进入</button>
+<body data-page-node-id="fXTqE07kNwB6MFTA3aubzq">
+  <div data-page-node-id="dsjew6tlSFz69vfrLvuRw8" id="loadingScreen" class="loading-screen" role="status" aria-live="polite">
+    <div data-page-node-id="M9TAG1dxdeeThrlrzYFEXq" class="loading-card">
+      <div data-page-node-id="wiEuIhTrUaOijiXY7CbZtr" class="loading-brain"></div>
+      <h2 data-page-node-id="RPRCjiYoHE902XJVk4r0Xe" class="loading-title">小鼠脑图谱</h2>
+      <p data-page-node-id="hRky0kcwrpT0zZem3foMsv" class="loading-subtitle">正在准备图谱切片，请稍候…</p>
+      <div data-page-node-id="Myepn1BjR7MkZkgfOlMS0A" class="loading-track"><div data-page-node-id="ruxb6m1FDSQfhfmKwWDbc3" id="loadingBar" class="loading-bar"></div></div>
+      <div data-page-node-id="EomDzx72ePEb2nt6v7G9Ra" id="loadingStatus" class="loading-status">正在加载 0 / 0 张图片</div>
+      <button data-page-node-id="dPvTrxnnSLkMqBehzXKNp4" id="loadingEnter" class="toggle-btn loading-retry" type="button">直接进入</button>
     </div>
   </div>
-  <div class="app">
-    <header class="header">
-      <h1>小鼠脑图谱 · 立体定位坐标查询</h1>
-      <p>浏览脑图谱冠状面切片，移动鼠标实时查看立体定位坐标 AP/ML/DV · Paxinos &amp; Franklin 第4版</p>
+  <div data-page-node-id="z5sX2Jhclt02NfuYmlYIEc" class="app">
+    <header data-page-node-id="fnE8E7d8iXfX3HtZIradP2" class="header">
+      <h1 data-page-node-id="lOzggghEDjHhfCTum1vl0I">小鼠脑图谱 · 立体定位坐标查询</h1>
+      <p data-page-node-id="4DOKZ3APVyUdVRUep8qcVx">浏览脑图谱冠状面切片，移动鼠标实时查看立体定位坐标 AP/ML/DV · Paxinos &amp; Franklin 第4版</p>
     </header>
 
-    <aside class="panel sidebar">
-      <section class="section">
-        <h2>冠状面切片</h2>
-        <label>
+    <aside data-page-node-id="Lp11dPzLPToTWIygf92571" class="panel sidebar" style="background-color:#FFFFFF">
+      <section data-page-node-id="E5uFJqLt6aYvB3asYqDKfk" class="section">
+        <h2 data-page-node-id="EgnldwFEhlUn9ZrYuSEtQl">冠状面切片</h2>
+        <label data-page-node-id="Vd4nNydli0SpJyYtHQeiY0">
           AP 坐标 (mm)，相对于 Bregma
-          <div class="input-row">
-            <input type="number" id="apInput" step="0.01" value="0.25">
-            <span class="unit">mm</span>
+          <div data-page-node-id="rWxmOeajUcgFYMf8Hgc7On" class="input-row">
+            <input data-page-node-id="UJLRwwrtMYwfoRCCtcFkhf" type="number" id="apInput" step="0.01" value="0.25">
+            <span data-page-node-id="BGHScLjUNmJSBeEfB1vLGW" class="unit">mm</span>
           </div>
         </label>
-        <input type="range" id="apRange" step="0.01" value="0.25">
-        <p class="help" id="pageInfo">加载中……</p>
+        <input data-page-node-id="iwzj5XggRUO1pQ3d1spd6Z" type="range" id="apRange" step="0.01" min="-8.15" max="4.25" value="0.25">
+        <p data-page-node-id="kRhXSNmvAItPtmx1IStVgY" class="help" id="pageInfo">加载中……</p>
       </section>
 
-      <section class="section">
-        <h2>快速跳转</h2>
-        <div class="slice-list" id="sliceList"></div>
+      <section data-page-node-id="NcGjMovrqA5c3Q9jLtsAbR" class="section">
+        <h2 data-page-node-id="mVCv7yAQ6q6wtm7UPBNBJ4">快速跳转</h2>
+        <div data-page-node-id="sYtFDpT2X2kPowq4YPHSAC" class="slice-list" id="sliceList"></div>
       </section>
 
-      <section class="section">
-        <h2>脑区搜索</h2>
-        <input type="text" id="regionSearch" class="search-box" placeholder="输入脑区缩写或名称，如 CPu、VTA、海马……">
-        <div class="region-results" id="regionResults"></div>
+      <section data-page-node-id="IuapUuBT6GRqLHCO2Jz6Ux" class="section">
+        <h2 data-page-node-id="215AewyCAReOPxeIRreBGK">脑区搜索</h2>
+        <input data-page-node-id="9aNctR4dfrDeBvyaOCA3Lj" type="text" id="regionSearch" class="search-box" placeholder="输入脑区缩写或名称，如 CPu、VTA、海马……">
+        <div data-page-node-id="GzZ6s0c5U8betH9lnPk76J" class="region-results" id="regionResults"></div>
       </section>
 
-      <section class="section">
-        <h2>显示设置</h2>
-        <label>
+      <section data-page-node-id="fkNf5ouATnxa6zCLg1Zszx" class="section">
+        <h2 data-page-node-id="NQYzl6P7SoF8WHfvM0zzuI">显示设置</h2>
+        <label data-page-node-id="YxUw2QV1DsuBUUTkzoczk6">
           图谱透明度
-          <input type="range" id="atlasOpacity" min="0.05" max="1" step="0.01" value="0.92">
+          <input data-page-node-id="a9Xr0QVYPI4wETXQfD5mru" type="range" id="atlasOpacity" min="0.05" max="1" step="0.01" value="0.92">
         </label>
-        <button id="showGridBtn" class="toggle-btn active">显示坐标网格</button>
+        <button data-page-node-id="HkCOE2AJD1dUUJFMvuUy6u" id="showGridBtn" class="toggle-btn active">显示坐标网格</button>
       </section>
     </aside>
 
-    <main class="panel workspace">
-      <div class="viewer-info">
-        <span class="page-label" id="pageLabel">Figure —</span>
-        <span class="ap-label" id="apLabel">AP = —</span>
-      </div>
-
-      <div class="viewer-wrapper">
-        <div class="viewer-stack" id="viewerStack">
-          <img id="atlasImg" src="" alt="脑图谱切片" style="opacity:0.92">
-          <canvas id="overlayCanvas"></canvas>
-          <div class="click-layer" id="clickLayer"></div>
+    <main data-page-node-id="9C0JsjfQmyXBxhwxSSy3CK" class="panel workspace">
+      <div data-page-node-id="hcVpVgYkGIGqt8reJVoADF" class="viewer-info">
+        <span data-page-node-id="rhkOAWvzIAiMCwXAu8fmid" class="page-label" id="pageLabel">Figure —</span>
+        <div data-page-node-id="L8tit1YbspfWJFKi2eAobw" class="tab-bar">
+          <button data-page-node-id="a58pNSXrhZnAyzwi95pCCu" id="toggleRotationBtn" class="tab-btn active" type="button" data-tab="browse">坐标查询</button>
+          <button data-page-node-id="N6czI5Mb9TmcHC9ouyl9pH" id="toggleRotationBtn2" class="tab-btn" type="button" data-tab="rotation">旋转坐标</button>
         </div>
       </div>
 
-      <div class="coord-panel">
-        <div class="coord-card">
-          <div class="label">AP (前-后)</div>
-          <div class="value" id="coordAp">—</div>
-          <div class="note">相对于 Bregma</div>
-        </div>
-        <div class="coord-card">
-          <div class="label">ML (中-侧)</div>
-          <div class="value" id="coordMl">—</div>
-          <div class="note">相对于中线，右为正</div>
-        </div>
-        <div class="coord-card">
-          <div class="label">DV (背-腹)</div>
-          <div class="value" id="coordDv">—</div>
-          <div class="note">相对于 Bregma，下为负</div>
-        </div>
-        <div class="coord-card">
-          <div class="label">图像坐标</div>
-          <div class="value highlight" id="coordPixel">—</div>
-          <div class="note">像素 (x, y)</div>
+      <div data-page-node-id="rftSggJzKUuuZJBIT1ZGdV" class="viewer-wrapper">
+        <div data-page-node-id="JbayNFh8XhRWGoPN2giL9d" class="viewer-stack" id="viewerStack">
+          <img data-page-node-id="RFAOQ1VNREJWDDCngj2NaS" id="atlasImg" src="" alt="脑图谱切片" style="opacity:0.92">
+          <canvas data-page-node-id="tODBHW14PJbWrHVDufGSC5" id="overlayCanvas"></canvas>
+          <div data-page-node-id="4TuDC8cLgJIEwMVZu4BUQa" class="click-layer" id="clickLayer"></div>
         </div>
       </div>
 
-      <div class="pin-section">
-        <div class="pin-controls" id="fixedPointInfo">
-          <div class="pin-controls-header">
-            <span class="pin-controls-title">固定点坐标</span>
-            <div class="pin-input-group">
-              <span class="pin-field">
-                <label for="pinApInput">AP</label>
-                <input type="number" id="pinApInput" step="0.01" value="0.25" onfocus="this.select()">
+      <!-- ===== Rotation Workspace (hidden by default) ===== -->
+      <div data-page-node-id="8HzPOc5F9RjteXHAvbXUhp" class="rotation-container" id="rotationContainer">
+        <div data-page-node-id="Nx5zJUjaKWUJDy1FIwahz4" class="diagram">
+          <svg data-page-node-id="G69Lb40YYJKWDxF8yGuwGr" id="rotSvg" viewBox="0 0 1374 874" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="rotTitle rotDesc">
+            <title data-page-node-id="mRmSP31usHFePasZUq7TP5" data-pnid-children="4W15pHvq1U5L5IgcsJddYz" id="rotTitle">旋转坐标脑图谱</title>
+            <desc data-page-node-id="0WnCbAGWBvypZWh4ZnQwAp" id="rotDesc">脑图谱底图叠加ML-DV坐标系，红色坐标系绕原点旋转。</desc>
+            <defs data-page-node-id="eisbz9ioNF3haRiDZ6uuln">
+              <clipPath data-page-node-id="9bSzWbawk6x8iYxTJ0Gt4i" id="rotClip">
+                <rect data-page-node-id="ZoT9Xgdh8YlmJDGDMutUGi" x="40" y="40" width="1294" height="794" rx="8"></rect>
+              </clipPath>
+            </defs>
+            <rect data-page-node-id="vAV5O1CpzutMQa6034QPdi" x="40" y="40" width="1294" height="794" rx="8" fill="var(--panel)" stroke="var(--border)"></rect>
+            <g data-page-node-id="t9RugG0cdnEoK0Q5dvHdJI" clip-path="url(#rotClip)">
+              <image data-page-node-id="HY6gANBK74JPRFlHJ4ZD3H" id="rotAtlasImage" class="atlas-frame" x="40" y="40" width="1294" height="794" preserveAspectRatio="xMidYMid meet" opacity="0.82"></image>
+              <g data-page-node-id="xmnmS4DBKG8dDgbLhMy9gQ" id="rotFixedGrid"></g>
+              <g data-page-node-id="CzM7sjdNi1Spljvxq4ByZZ" id="rotatingSystem">
+                <g data-page-node-id="kFTmLl0AwTshYDbENqqBsa" id="rotRotatedAxes"></g>
+              </g>
+              <g data-page-node-id="ZYr46AjSxfxlWOeFiWEXQP" id="rotFixedAxes"></g>
+              <g data-page-node-id="LoxaEpKP9rbc6sNQaLkCyE" id="rotProjectionLines"></g>
+              <g data-page-node-id="oV1cwESDXCzYFFmaClqDRd" id="rotAngleArcGroup"></g>
+            </g>
+            <g data-page-node-id="OzisXQGuNjC48fBjEdKszs" id="rotFixedTickLabels"></g>
+            <g data-page-node-id="hG9MUcdmR8XE5BOOFmtQcu" id="rotRotatedTickLabels"></g>
+            <g data-page-node-id="oh0vfiLo4DLNFOtDg61sbe" id="rotProjectionLabels"></g>
+            <g data-page-node-id="JJIA9Pi65E2dAUSUk1EFak" id="rotAxisNameLabels"></g>
+            <g data-page-node-id="Cw177iRjP2IskFMQGrCliv" id="rotAngleLabelGroup"></g>
+            <g data-page-node-id="EMAM9rhxmgEQ3aWnGIvWsF" id="rotPointGroup" class="point-handle">
+              <!-- crosshair lines -->
+              <line data-page-node-id="q4iA7gdaojazhv48Ai44Vf" class="rot-point-crosshair" x1="-500" y1="0" x2="500" y2="0"></line>
+              <line data-page-node-id="Wd2dCjXCgls3VbkamLtQHe" class="rot-point-crosshair" x1="0" y1="-500" x2="0" y2="500"></line>
+              <!-- outer ring -->
+              <circle data-page-node-id="jcF3YkQXyWEpqBaZlEBlUZ" class="rot-point-ring" r="11"></circle>
+              <!-- inner dot -->
+              <circle data-page-node-id="NFZM9eU90CM0Yyi5XyugTi" class="rot-point-dot" r="6"></circle>
+              <!-- transparent large hit area -->
+              <circle data-page-node-id="u1t8VO6wEI3Gmxpb84Zch6" r="22" fill="transparent"></circle>
+            </g>
+          </svg>
+        </div>
+
+        
+        <!-- ===== Rotation metrics (AP + coordinate readouts + angle) ===== -->
+        <div data-page-node-id="59lAjRpgDCrXlyVPPAxt2g" class="rotation-metrics">
+          <div data-page-node-id="Y8gYjVohCFY2KpBAeC3Kwp" class="rotation-metric">
+            <div data-page-node-id="mVVzOyHd4ObFqFJEP3fqYs" class="metric-label">匹配 AP</div>
+            <div data-page-node-id="vOD2Z6L6XdCG5Nn94y7KHd" id="rotApReadout" class="metric-value">—</div>
+          </div>
+          <div data-page-node-id="aCRBvfxRwwsl8LyCiClz0D" class="rotation-metric">
+            <div data-page-node-id="qFs63cKq6hd4A8jbEmgPa2" class="metric-label">固定坐标 (old)</div>
+            <div data-page-node-id="xf0RH50WeAg30RC0r98dEj" id="rotFixedReadout" class="metric-value fixed-value">ML = —</div>
+          </div>
+          <div data-page-node-id="cgOSJUHSyG8fABCMh7ywpM" class="rotation-metric">
+            <div data-page-node-id="ovI9hdG7mzssBxVAaMahz5" class="metric-label">旋转坐标 (new)</div>
+            <div data-page-node-id="QePy5DLXAlpqB2oznvDLDA" id="rotRotatedReadout" class="metric-value rotated-value">ML = —</div>
+          </div>
+          <div data-page-node-id="6385nTCkNFLIR6Mqs6G8eu" class="rotation-metric">
+            <div data-page-node-id="rgqbhhYddK8LgmBxPswJsi" class="metric-label">y 轴夹角</div>
+            <div data-page-node-id="CQgodhnFJeLOYCaBrlhRtA" id="rotAlphaReadout" class="metric-value">α = 0°</div>
+          </div>
+        </div>
+
+        <!-- ===== Rotation angle & coordinate input bar (like main page pin-section) ===== -->
+        <div data-page-node-id="lQfpW3EwlE4wTxzFDThOa9" class="rot-input-bar">
+          <div data-page-node-id="evybVNCBAALA3FrrRG08iS" class="rot-input-card">
+            <div data-page-node-id="p6cpU1esCfAz84NZ45i6LU" class="rot-input-header">
+              <span data-page-node-id="1s1VL9vq1cAE5IItQEVy1E" class="rot-input-title">旋转角度 θ</span>
+              <span data-page-node-id="t6dVbpDEhi8O6jTZVXSGgK" id="rotAngleBadge" class="badge">0°</span>
+            </div>
+            <div data-page-node-id="vZLUD1ANKDhvYspWmLDe9q" class="rot-slider-row">
+              <input data-page-node-id="d2QWBWlBFB2ksim7zGUqS9" type="range" id="rotAngleRange" min="-90" max="90" step="1" value="0" aria-label="旋转角度">
+              <input data-page-node-id="rezWsaLlM5PXDHy85Pwb5k" type="number" id="rotAngleInput" class="rot-degree-input" min="-90" max="90" step="1" value="0" aria-label="角度数值">
+              <span data-page-node-id="gKEf5lSFl4PcJQFSAySkWO" class="unit">°</span>
+            </div>
+            <p data-page-node-id="cT0y7QP92tcG7qK11rzCYY" class="help">红色坐标系绕原点旋转的角度，正数表示顺时针。</p>
+          </div>
+          <div data-page-node-id="mFK4CTLcQZEkVzYvjogqFA" class="rot-input-card">
+            <div data-page-node-id="sLoMSJ2kifB41FYPY9zaU5" class="rot-input-header">
+              <span data-page-node-id="cmr1NN9XxKVusKKVdT5QPc" class="rot-input-title">固定坐标系坐标 (old)</span>
+              <button data-page-node-id="kNFz3gw9Ebg5FzpG89jaV3" id="rotResetBtn" class="btn-pin" type="button">恢复到固定点</button>
+            </div>
+            <div data-page-node-id="N5T8fcybeaaReXaqsWcO1f" class="pin-input-group">
+              <span data-page-node-id="ICjqrcmBIaQ77PZ6C7yi8m" class="pin-field">
+                <label data-page-node-id="91IGO5nuP5jamcWspAFGZi" for="rotXInput">ML</label>
+                <input data-page-node-id="bZUGhF5FhDiTlVEGZxRCtV" type="number" id="rotXInput" step="0.001" value="1.000">
               </span>
-              <span class="pin-field">
-                <label for="pinMlInput">ML</label>
-                <input type="number" id="pinMlInput" step="0.01" value="0" onfocus="this.select()">
+              <span data-page-node-id="Pw0cOcNd5PjOmrQZ1zYOsG" class="pin-field">
+                <label data-page-node-id="S2wjuhnfO0rb2z7eVVY97D" for="rotYInput">DV</label>
+                <input data-page-node-id="u6Yg30NTyHEdXFDaicWJ9b" type="number" id="rotYInput" step="0.001" value="-2.000">
               </span>
-              <span class="pin-field">
-                <label for="pinDvInput">DV</label>
-                <input type="number" id="pinDvInput" step="0.01" value="-2" onfocus="this.select()">
-              </span>
-              <button id="setPinBtn" class="btn-pin">设置</button>
+            </div>
+            <div data-page-node-id="ufaxZcvpDQzYi6O9FDbzGV" class="pin-status" id="rotPinStatus">点击图谱或拖拽红点调整坐标，输入后按 Enter</div>
+          </div>
+        </div>
+
+        <section data-page-node-id="m8GlRIYEHSQgi9cb8SSEVA" class="formula-card" aria-label="坐标旋转公式">
+          <div data-page-node-id="YhDzjBxc0O8SDHfhmHEXuI" class="formula-title">坐标旋转公式</div>
+          <div data-page-node-id="9JlcFV4GABW0OhBNZO8BEM" class="formula-lines">
+            <div class="formula-item ml-item">
+              <math data-page-node-id="1oOlHHcS5omer3uAHy5vl4" aria-label="new ML equals ML cosine α minus DV sine α">
+                <mrow data-page-node-id="PPC2HpIDk5YFuhxyEaEzDw">
+                  <mtext data-page-node-id="GKcJttQHmnCNgZPp7kgEqI" class="fx-result ml">new&nbsp;ML</mtext>
+                  <mo data-page-node-id="HJZedcvBLq04305szbeW2b" class="fx-op">=</mo><mi data-page-node-id="ZrUiDT2GNRXd9D7TFCKDJi">ML</mi><mi data-page-node-id="tT1gA98FmkISB6eQr9Pjoo" class="fx-fn" mathvariant="normal">cos</mi><mi data-page-node-id="lBN9MEPrevMenei70B7pY6">α</mi>
+                  <mo data-page-node-id="c5BKyFc37r6Lw3dALqbE9Y" class="fx-op">−</mo><mi data-page-node-id="UWln1kBBwliha2G0XTvamG">DV</mi><mi data-page-node-id="bmH6hwEglN7KFOnNJBEa1X" class="fx-fn" mathvariant="normal">sin</mi><mi data-page-node-id="I4WMi0asF7ZoZDaTjArUEl">α</mi>
+                </mrow>
+              </math>
+            </div>
+            <div class="formula-item dv-item">
+              <math data-page-node-id="EBdFGhhkpm3hz7QojuOpc1" aria-label="new DV equals ML sine α plus DV cosine α">
+                <mrow data-page-node-id="axsItEvcaEDkluEZtR72qL">
+                  <mtext data-page-node-id="uHvC0E320lzI6zBO6dsOPI" class="fx-result dv">new&nbsp;DV</mtext>
+                  <mo data-page-node-id="b6DMaFa6lfHtquvymIPXs6" class="fx-op">=</mo><mi data-page-node-id="DdNFa5RTgyqGNzUsHYEG1b">ML</mi><mi data-page-node-id="rdDsqx3hgm7jJh69vsaEoe" class="fx-fn" mathvariant="normal">sin</mi><mi data-page-node-id="UBAiAWsAof61kEbu0bp2JU">α</mi>
+                  <mo data-page-node-id="xxvBEJiAiVVWi5l4iwvQ6Y" class="fx-op">+</mo><mi data-page-node-id="w78MF31Vm8lXm9svRhyg2F">DV</mi><mi data-page-node-id="ayMVlctbyzGIeOAitPG2kQ" class="fx-fn" mathvariant="normal">cos</mi><mi data-page-node-id="vOHif4qURyeqbTuac35LyB">α</mi>
+                </mrow>
+              </math>
             </div>
           </div>
-          <div class="pin-status" id="pinStatus">点击图谱定位或输入坐标后点"设置"</div>
+        </section>
+      </div>
+      <!-- ===== End Rotation Workspace ===== -->
+
+      <div data-page-node-id="VTYgnilxymrVArK5VJi8VH" class="coord-panel" id="coordPanel">
+        <div data-page-node-id="j56n5Mcfex8CqdACoId3Kn" class="coord-card">
+          <div data-page-node-id="jX13ZeVVwJ6Z0sxQuIiDYS" class="label">AP (前-后)</div>
+          <div data-page-node-id="44xP39VvBbFmbmRDOi6fEX" class="value" id="coordAp">—</div>
+          <div data-page-node-id="A1AikFqTv5yvRvNDG7V7r2" class="note">相对于 Bregma</div>
         </div>
-        <button id="clearPinBtn" class="btn-clear-pin">清除固定点</button>
+        <div data-page-node-id="Jrff3lMiTMXT6ZBB7wVEuC" class="coord-card">
+          <div data-page-node-id="ZeNjzfK1835VQUUH415iFQ" class="label">ML (中-侧)</div>
+          <div data-page-node-id="keg9KOa7aqfAK8sXQ55eCE" class="value" id="coordMl">—</div>
+          <div data-page-node-id="QgCiZDiOjudDhgwm2KYqTq" class="note">相对于中线，右为正</div>
+        </div>
+        <div data-page-node-id="7eJExbJvA0mdQTIE5CrEeb" class="coord-card">
+          <div data-page-node-id="lgfVj1IvIfTXSXeZmba0gG" class="label">DV (背-腹)</div>
+          <div data-page-node-id="DlXqpzKyP72xKg27tLeQVb" class="value" id="coordDv">—</div>
+          <div data-page-node-id="iBdsxdcclPTNTSv5pjWpJ7" class="note">相对于 Bregma，下为负</div>
+        </div>
+        <div data-page-node-id="cJyCIiGbracNdRdXdkY7LY" class="coord-card">
+          <div data-page-node-id="UDPNpZsduUI3GEJDZzB6ST" class="label">图像坐标</div>
+          <div data-page-node-id="zVakKhhMALXHTO54eB0GAL" class="value highlight" id="coordPixel">—</div>
+          <div data-page-node-id="JchCJC7g3IT0kM723UJCH1" class="note">像素 (x, y)</div>
+        </div>
       </div>
 
-      <div class="region-detail" id="regionDetail">
-        <h3 id="regionName">—</h3>
-        <span class="abbr-badge" id="regionAbbr">—</span>
-        <dl class="info-grid">
-          <dt>缩写</dt><dd id="detailAbbr">—</dd>
-          <dt>全称</dt><dd id="detailFullName">—</dd>
-          <dt>切片范围</dt><dd id="detailSlices">—</dd>
-          <dt>AP 范围</dt><dd id="detailApRange">—</dd>
-          <dt>参考切片</dt><dd id="detailCoord">—</dd>
+      <div data-page-node-id="YoqbaXtdRj5bTRbz1pNzFM" class="pin-section">
+        <div data-page-node-id="KMCe9SAEXBWLuovCeyr67C" class="pin-controls" id="fixedPointInfo">
+          <div data-page-node-id="UuxG2ucGCvLdHNoCGZGZGY" class="pin-controls-header">
+            <span data-page-node-id="y63wjdTEGMSrlRuLgPdwfv" class="pin-controls-title">固定点坐标</span>
+            <div data-page-node-id="NcOqiGfsZVF2rT7dUZk1Za" class="pin-input-group">
+              <span data-page-node-id="blqA8r4NnWKwPKdLJsEvOq" class="pin-field">
+                <label data-page-node-id="JGZYOHEKPGryZ4GSg7APRa" for="pinApInput">AP</label>
+                <input data-page-node-id="jXSWGfDBsMH1CmC2obSOhM" type="number" id="pinApInput" step="0.01" value="0.25" onfocus="this.select()">
+              </span>
+              <span data-page-node-id="wpcz1BfdVCC5V1ufH1VWrc" class="pin-field">
+                <label data-page-node-id="D46SfLb4jy4jdLs2HHZ1I2" for="pinMlInput">ML</label>
+                <input data-page-node-id="z4f4rI5Zb9XqEuyN6OioZr" type="number" id="pinMlInput" step="0.01" value="0" onfocus="this.select()">
+              </span>
+              <span data-page-node-id="f8aZmMB5VHogryZ9UzLC5T" class="pin-field">
+                <label data-page-node-id="Rm1Kp2cscH82BTin2C2zrc" for="pinDvInput">DV</label>
+                <input data-page-node-id="fK0gvXq6O192liVjKjJUOm" type="number" id="pinDvInput" step="0.01" value="-2" onfocus="this.select()">
+              </span>
+              <button data-page-node-id="eGlbxYP2GBewkM6JPJFTLC" id="setPinBtn" class="btn-pin">设置</button>
+            </div>
+          </div>
+          <div data-page-node-id="ODb4ENeAYDIfJPCXvziJka" class="pin-status" id="pinStatus">点击图谱定位或输入坐标后点"设置"</div>
+        </div>
+        <button data-page-node-id="WDbEk8LGsJh0WJvbdbpEdu" id="clearPinBtn" class="btn-clear-pin">清除固定点</button>
+      </div>
+
+      <div data-page-node-id="wmQnR4B1wGWpKm1dVxw1xp" class="region-detail" id="regionDetail">
+        <h3 data-page-node-id="Pt9rSLibEZalQxf7FACEds" id="regionName">—</h3>
+        <span data-page-node-id="Ygm2beBJRXNOVYpqtetgQw" class="abbr-badge" id="regionAbbr">—</span>
+        <dl data-page-node-id="RJtkYjxfiPhdmLPM8qnwHF" class="info-grid">
+          <dt data-page-node-id="V9UWhxBclkxDHiIoiKmMNS">缩写</dt><dd data-page-node-id="rSlMxeFIOBrwiEPrRFuQs7" id="detailAbbr">—</dd>
+          <dt data-page-node-id="uWFID2kETmK13GDrfZOA7u">全称</dt><dd data-page-node-id="Y0OX3I121GxPuISYl8cJ59" id="detailFullName">—</dd>
+          <dt data-page-node-id="6nv2tlmvKUDe9hl4dOTzMI">切片范围</dt><dd data-page-node-id="Nj90lHBNLX0AgLQkS4tglI" id="detailSlices">—</dd>
+          <dt data-page-node-id="cqpq0l5CwxoKJ16nTBXC1j">AP 范围</dt><dd data-page-node-id="B5bxfUn8jqbFerUTEsxBVy" id="detailApRange">—</dd>
+          <dt data-page-node-id="O96RiGiGG5kUHa6q0nAklW">参考切片</dt><dd data-page-node-id="bEFIyZE6gzx9uKjKyWw79w" id="detailCoord">—</dd>
         </dl>
       </div>
     </main>
 
-    <footer class="footer">
+    <footer data-page-node-id="Hb0MJZNXHCxLzxdoxOOpxk" class="footer">
       基于 Paxinos &amp; Franklin's The Mouse Brain in Stereotaxic Coordinates, 4th Edition (2013) · 图谱切片 Figure 1–100
     </footer>
   </div>
 
-  <script src="atlas-data.js"></script>
-  <script src="atlas-regions-data.js"></script>
-  <script>
+  <script data-page-node-id="w0ln9rzV2MYOuuy4CSN0xG" src="atlas-data.js"></script>
+  <script data-page-node-id="HO4OIAsI4YNwKwGOsqNMTy" src="atlas-regions-data.js"></script>
+  <script data-page-node-id="PSHrAT1LiQlqkHWdrJNq5F" data-pnid-children="8gZpTsRXBNDfBA3qCHZMHA">
     (() => {
       'use strict';
 
@@ -1133,7 +1572,6 @@
         if (!slice) return;
 
         pageLabel.textContent = 'Figure ' + slice.figure + ' | PDF p.' + slice.pdfPage;
-        apLabel.textContent = 'AP = ' + slice.ap.toFixed(2) + ' mm';
         pageInfo.textContent = 'Figure ' + slice.figure + ' · AP ' + slice.ap.toFixed(2) + ' mm (偏差 ' + (currentAp - slice.ap).toFixed(2) + ' mm)';
 
         apInput.value = slice.ap.toFixed(2);
@@ -1151,6 +1589,12 @@
 
         highlightSliceInList();
         updateCoordDisplay();
+
+        // If in rotation mode, also update the rotation view
+        if (isRotationMode) {
+          rotState.ap = slice.ap;
+          rotRender();
+        }
       }
 
       function onImgLoad() {
@@ -1513,6 +1957,16 @@
         const ap = parseFloat(apInput.value);
         if (Number.isFinite(ap)) loadSlice(ap);
       });
+      apInput.addEventListener('change', () => {
+        const ap = parseFloat(apInput.value);
+        if (Number.isFinite(ap)) loadSlice(ap);
+      });
+      apInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          const ap = parseFloat(apInput.value);
+          if (Number.isFinite(ap)) loadSlice(ap);
+        }
+      });
 
       apRange.addEventListener('input', () => {
         loadSlice(parseFloat(apRange.value));
@@ -1520,14 +1974,25 @@
 
       atlasOpacity.addEventListener('input', () => {
         atlasImg.style.opacity = parseFloat(atlasOpacity.value);
+        if (isRotationMode) {
+          rotState.opacity = parseFloat(atlasOpacity.value);
+          rotRender();
+        }
       });
 
       showGridBtn.addEventListener('click', () => {
         showGridEnabled = !showGridEnabled;
         showGridBtn.classList.toggle('active', showGridEnabled);
         drawOverlay();
+        if (isRotationMode) {
+          rotGridVisible = showGridBtn.classList.contains('active');
+          rotRender();
+        }
       });
       window.addEventListener('resize', resizeOverlay);
+
+      // "直接进入" button click → bootstrap
+      loadingEnter.addEventListener('click', bootstrap);
 
       // ===== BOOTSTRAP (preload then init) =====
       let booted = false;
@@ -1550,74 +2015,486 @@
       function preloadAtlasImages() {
         const urls = atlasIndex.map(s => s.image).filter(Boolean);
         const total = urls.length;
-        const PER_IMAGE_TIMEOUT = 8000;   // single image timeout (ms)
-        const GLOBAL_TIMEOUT = 20000;     // hard cap for the whole preload (ms)
-        let loaded = 0, failed = 0;
-        let finished = false;
 
-        loadingStatus.textContent = '正在加载 0 / ' + total + ' 张图片';
-        if (!total) { bootstrap(); return; }
-
-        const updateProgress = () => {
-          const done = loaded + failed;
-          const pct = Math.round(done / total * 100);
-          loadingBar.style.width = pct + '%';
-          loadingStatus.textContent = '正在加载 ' + done + ' / ' + total + ' 张图片' +
-            (failed ? '（' + failed + ' 张跳过）' : '');
-        };
-
-        const finish = () => {
-          if (finished) return;
-          finished = true;
-          clearTimeout(globalTimer);
-          loadingBar.style.width = '100%';
-          bootstrap();
-        };
-
-        // Global hard-cap: never keep the user on the loading screen.
-        const globalTimer = setTimeout(finish, GLOBAL_TIMEOUT);
-
-        // Allow the user to skip manually at any time.
+        // Show "直接进入" button immediately
         loadingEnter.classList.add('show');
-        loadingEnter.addEventListener('click', finish, { once: true });
 
-        // Limited-concurrency loader.
-        let next = 0;
-        const CONCURRENCY = 8;
-        function loadOne(url) {
-          return new Promise((resolve) => {
-            const img = new Image();
-            let settled = false;
-            const timer = setTimeout(() => {
-              if (!settled) { settled = true; failed++; resolve(); }
-            }, PER_IMAGE_TIMEOUT);
-            const ok = () => {
-              if (settled) return;
-              settled = true; clearTimeout(timer); loaded++; resolve();
-            };
-            const fail = () => {
-              if (settled) return;
-              settled = true; clearTimeout(timer); failed++; resolve();
-            };
-            img.onload = ok;
-            img.onerror = fail;
-            img.src = url;
-          });
-        }
-        async function worker() {
-          while (next < total && !finished) {
-            const url = urls[next++];
-            await loadOne(url);
-            updateProgress();
-          }
-        }
-        const workers = [];
-        for (let i = 0; i < Math.min(CONCURRENCY, total); i++) workers.push(worker());
-        Promise.all(workers).then(finish);
+        // Skip preload entirely for file:// protocol - just bootstrap
+        // (new Image() onload/onerror may not fire for local files)
+        loadingStatus.textContent = '正在加载 ' + total + ' 张图片...';
+        loadingBar.style.width = '100%';
+        bootstrap();
       }
+
+      // =====================================================================
+      // ROTATION VIEWER
+      // =====================================================================
+
+      // DOM refs for rotation view
+      const rotSvg = document.getElementById('rotSvg');
+      const rotAtlasImage = document.getElementById('rotAtlasImage');
+      const rotFixedGrid = document.getElementById('rotFixedGrid');
+      const rotAngleRange = document.getElementById('rotAngleRange');
+      const rotAngleInput = document.getElementById('rotAngleInput');
+      const rotXInput = document.getElementById('rotXInput');
+      const rotYInput = document.getElementById('rotYInput');
+      const rotAngleBadge = document.getElementById('rotAngleBadge');
+      const rotResetBtn = document.getElementById('rotResetBtn');
+      const rotFixedReadout = document.getElementById('rotFixedReadout');
+      const rotRotatedReadout = document.getElementById('rotRotatedReadout');
+      const rotAlphaReadout = document.getElementById('rotAlphaReadout');
+      const rotApReadout = document.getElementById('rotApReadout');
+      const rotPinStatus = document.getElementById('rotPinStatus');
+      const toggleRotationBtn = document.getElementById('toggleRotationBtn');
+      const toggleRotationBtn2 = document.getElementById('toggleRotationBtn2');
+      const rotationContainer = document.getElementById('rotationContainer');
+      const coordPanel = document.getElementById('coordPanel');
+
+      
+      let isRotationMode = false;
+      let rotGridVisible = true;
+
+      // Use the same image coordinate system constants (SVG_W, SVG_H, ML_ORIGIN_X, etc.)
+      // Rotation viewport constants (same as rotation-viewer)
+      const ROT_PLOT_X = 40;
+      const ROT_PLOT_Y = 40;
+      const ROT_PLOT_WIDTH = 1294;
+      const ROT_PLOT_HEIGHT = 794;
+
+      const ROT_MIN_Y = -6;
+      const ROT_MAX_Y = 0;
+
+      const rotState = {
+        x: 1,
+        y: -2,
+        angle: 0,
+        ap: 0.25,
+        dragging: false,
+        atlasScale: 0.95,
+        atlasX: 0,
+        atlasY: -30.8,
+        opacity: 0.82
+      };
+
+      const ROT_UNIT_SCALE = PT_PER_MM * rotState.atlasScale;
+      const ROT_VIEW_HALF_X = 5.5;
+      const ROT_VIEW_MIN_X = -ROT_VIEW_HALF_X;
+      const ROT_VIEW_MAX_X = ROT_VIEW_HALF_X;
+      const ROT_CX = ROT_PLOT_X + ROT_PLOT_WIDTH / 2;
+      const ROT_CY = ROT_PLOT_Y + ROT_MAX_Y * ROT_UNIT_SCALE;
+      const ROT_POINT_MIN_X = -5;
+      const ROT_POINT_MAX_X = 5;
+
+      // Reuse atlas index and nearestSlice from parent scope
+
+      function rotMapX(value) { return ROT_CX + value * ROT_UNIT_SCALE; }
+      function rotMapY(value) { return ROT_CY - value * ROT_UNIT_SCALE; }
+      function rotRadians(deg) { return deg * Math.PI / 180; }
+      function rotClean(v) { return Math.abs(v) < 0.0000005 ? 0 : v; }
+      function rotFmt(v) { return rotClean(v).toFixed(3); }
+      function rotFmt2(v) { return rotClean(v).toFixed(2); }
+      function rotFmtAngle(v) { return String(Math.round(rotClean(v))); }
+
+      function rotCreateSvg(name, attrs) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+        if (attrs) Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+        return node;
+      }
+
+      function rotAddLine(parent, x1, y1, x2, y2, cls, w, dash) {
+        const line = rotCreateSvg('line', { x1, y1, x2, y2, class: cls, 'stroke-width': w || 1, 'stroke-linecap': 'round' });
+        if (dash) line.setAttribute('stroke-dasharray', dash);
+        parent.appendChild(line);
+        return line;
+      }
+
+      function rotAddText(parent, text, x, y, cls, anchor, size) {
+        const node = rotCreateSvg('text', {
+          x, y, class: cls + ' halo',
+          'text-anchor': anchor || 'middle',
+          'dominant-baseline': 'middle',
+          'font-size': size || 12
+        });
+        node.textContent = text;
+        parent.appendChild(node);
+        return node;
+      }
+
+      function rotBuildAxesAndGrid() {
+        const fixedAxes = document.getElementById('rotFixedAxes');
+        const rotatedAxes = document.getElementById('rotRotatedAxes');
+        const fixedTickLabels = document.getElementById('rotFixedTickLabels');
+
+        rotFixedGrid.replaceChildren();
+        fixedAxes.replaceChildren();
+        rotatedAxes.replaceChildren();
+        fixedTickLabels.replaceChildren();
+
+        const tickMinX = Math.ceil(ROT_VIEW_MIN_X);
+        const tickMaxX = Math.floor(ROT_VIEW_MAX_X);
+        const tickMinY = Math.ceil(ROT_MIN_Y);
+        const tickMaxY = Math.floor(ROT_MAX_Y);
+
+        // Grid lines (1 mm spacing)
+        for (let v = tickMinX; v <= tickMaxX; v += 1) {
+          if (v === 0) continue;
+          rotAddLine(rotFixedGrid, rotMapX(v), rotMapY(ROT_MIN_Y), rotMapX(v), rotMapY(ROT_MAX_Y), 'fixed-grid', 1.2);
+        }
+        for (let v = tickMinY; v <= tickMaxY; v += 1) {
+          if (v === 0) continue;
+          rotAddLine(rotFixedGrid, rotMapX(ROT_VIEW_MIN_X), rotMapY(v), rotMapX(ROT_VIEW_MAX_X), rotMapY(v), 'fixed-grid', 1.2);
+        }
+
+        // Fixed axes (no arrow markers)
+        rotAddLine(fixedAxes, rotMapX(ROT_VIEW_MIN_X), ROT_CY, rotMapX(ROT_VIEW_MAX_X), ROT_CY, 'fixed-axis', 3);
+        rotAddLine(fixedAxes, ROT_CX, rotMapY(ROT_MIN_Y), ROT_CX, rotMapY(ROT_MAX_Y), 'fixed-axis', 3);
+
+        // Rotated axes (initial, before transform)
+        rotAddLine(rotatedAxes, rotMapX(ROT_VIEW_MIN_X), ROT_CY, rotMapX(ROT_VIEW_MAX_X), ROT_CY, 'rot-axis', 3);
+        rotAddLine(rotatedAxes, ROT_CX, rotMapY(ROT_MIN_Y), ROT_CX, rotMapY(ROT_MAX_Y), 'rot-axis', 3);
+
+        // Tick marks and labels
+        for (let v = tickMinX; v <= tickMaxX; v += 1) {
+          if (v === 0) continue;
+          rotAddLine(fixedAxes, rotMapX(v), ROT_CY - 6, rotMapX(v), ROT_CY + 6, 'fixed-axis', 1.7);
+          rotAddLine(rotatedAxes, rotMapX(v), ROT_CY - 6, rotMapX(v), ROT_CY + 6, 'rot-axis', 1.7);
+          rotAddText(fixedTickLabels, String(v), rotMapX(v), ROT_CY + 23, 'fixed-text', 'middle', 14);
+        }
+        for (let v = tickMinY; v <= tickMaxY; v += 1) {
+          if (v === 0) continue;
+          rotAddLine(fixedAxes, ROT_CX - 6, rotMapY(v), ROT_CX + 6, rotMapY(v), 'fixed-axis', 1.7);
+          rotAddLine(rotatedAxes, ROT_CX - 6, rotMapY(v), ROT_CX + 6, rotMapY(v), 'rot-axis', 1.7);
+          rotAddText(fixedTickLabels, String(v), ROT_CX - 17, rotMapY(v), 'fixed-text', 'end', 14);
+        }
+        rotAddText(fixedTickLabels, '0', ROT_CX - 14, ROT_CY + 22, 'fixed-text', 'end', 14);
+      }
+
+      function rotUpdateAtlas() {
+        const slice = nearestSlice(rotState.ap);
+        if (!slice) {
+          rotApReadout.textContent = '—';
+          return;
+        }
+        // Preserve image aspect ratio: use SVG_W/SVG_H instead of ROT_PLOT_WIDTH/ROT_PLOT_HEIGHT
+        const w = SVG_W * rotState.atlasScale;
+        const h = SVG_H * rotState.atlasScale;
+        // Position image so its top pixel (y=0) aligns with DV=0 line (ROT_CY)
+        const x = ROT_CX - ML_ORIGIN_X * rotState.atlasScale + rotState.atlasX;
+        const y = ROT_CY - DV_ORIGIN_Y * rotState.atlasScale + rotState.atlasY;
+
+        rotAtlasImage.setAttribute('href', slice.image);
+        rotAtlasImage.setAttribute('x', x);
+        rotAtlasImage.setAttribute('y', y);
+        rotAtlasImage.setAttribute('width', w);
+        rotAtlasImage.setAttribute('height', h);
+        rotAtlasImage.setAttribute('opacity', rotState.opacity);
+        rotApReadout.textContent = slice.ap.toFixed(2) + ' mm';
+      }
+
+      function rotRender() {
+        const theta = rotRadians(rotState.angle);
+        const cos = Math.cos(theta);
+        const sin = Math.sin(theta);
+        const ex = { x: cos, y: -sin };
+        const ey = { x: sin, y: cos };
+        const xPrime = rotClean(rotState.x * cos - rotState.y * sin);
+        const yPrime = rotClean(rotState.x * sin + rotState.y * cos);
+
+        rotUpdateAtlas();
+        rotFixedGrid.style.display = rotGridVisible ? '' : 'none';
+        document.getElementById('rotatingSystem').setAttribute('transform', 'rotate(' + rotState.angle + ' ' + ROT_CX + ' ' + ROT_CY + ')');
+        document.getElementById('rotPointGroup').setAttribute('transform', 'translate(' + rotMapX(rotState.x) + ' ' + rotMapY(rotState.y) + ')');
+
+        rotAngleRange.value = String(rotState.angle);
+        rotAngleInput.value = rotFmtAngle(rotState.angle);
+        rotXInput.value = rotFmt(rotState.x);
+        rotYInput.value = rotFmt(rotState.y);
+        rotAngleBadge.textContent = rotFmtAngle(rotState.angle) + '°';
+        rotFixedReadout.textContent = 'ML = ' + rotFmt(rotState.x) + ' , DV = ' + rotFmt(rotState.y);
+        rotRotatedReadout.textContent = 'ML = ' + rotFmt(xPrime) + ' , DV = ' + rotFmt(yPrime);
+        rotPinStatus.textContent = 'ML = ' + rotFmt(rotState.x) + ' mm , DV = ' + rotFmt(rotState.y) + ' mm — 点击图谱或拖拽红点调整，输入后按 Enter';
+        rotAlphaReadout.textContent = 'α = ' + rotFmtAngle(Math.abs(rotState.angle)) + '°';
+
+        // Update rotated tick labels
+        const rotatedTickLabels = document.getElementById('rotRotatedTickLabels');
+        rotatedTickLabels.replaceChildren();
+        const tickMinX = Math.ceil(ROT_VIEW_MIN_X);
+        const tickMaxX = Math.floor(ROT_VIEW_MAX_X);
+        const tickMinY = Math.ceil(ROT_MIN_Y);
+        const tickMaxY = Math.floor(ROT_MAX_Y);
+
+        for (let v = tickMinX; v <= tickMaxX; v += 1) {
+          if (v === 0) continue;
+          const p = { x: v * ex.x, y: v * ex.y };
+          rotAddText(rotatedTickLabels, String(v), rotMapX(p.x - 0.28 * ey.x), rotMapY(p.y - 0.28 * ey.y), 'rot-text', 'middle', 14);
+        }
+        for (let v = tickMinY; v <= tickMaxY; v += 1) {
+          if (v === 0) continue;
+          const p = { x: v * ey.x, y: v * ey.y };
+          rotAddText(rotatedTickLabels, String(v), rotMapX(p.x + 0.28 * ex.x), rotMapY(p.y + 0.28 * ex.y), 'rot-text', 'middle', 14);
+        }
+
+        // Axis names
+        const axisNames = document.getElementById('rotAxisNameLabels');
+        axisNames.replaceChildren();
+        const fixedXLabel = ROT_VIEW_MAX_X - 0.45;
+        const fixedYLabel = ROT_MAX_Y - 0.25;
+        rotAddText(axisNames, 'ML', rotMapX(fixedXLabel), rotMapY(0.32), 'fixed-text', 'middle', 20);
+        rotAddText(axisNames, 'DV', rotMapX(0.42), rotMapY(fixedYLabel), 'fixed-text', 'middle', 20);
+        rotAddText(axisNames, 'ML', rotMapX(fixedXLabel * ex.x + 0.34 * ey.x), rotMapY(fixedXLabel * ex.y + 0.34 * ey.y), 'rot-text', 'middle', 20);
+        rotAddText(axisNames, 'DV', rotMapX(fixedYLabel * ey.x + 0.34 * ex.x), rotMapY(fixedYLabel * ey.y + 0.34 * ex.y), 'rot-text', 'middle', 20);
+
+        // Angle arc
+        const arcGroup = document.getElementById('rotAngleArcGroup');
+        const angleLabel = document.getElementById('rotAngleLabelGroup');
+        arcGroup.replaceChildren();
+        angleLabel.replaceChildren();
+
+        const absAngle = Math.abs(rotState.angle);
+        const radius = 82;
+        if (absAngle < 0.0001) {
+          rotAddText(angleLabel, 'α = 0°', ROT_CX + 24, ROT_CY - 104, 'rot-text', 'start', 17);
+        } else {
+          const startDeg = -90;
+          const endDeg = -90 + rotState.angle;
+          const sr = rotRadians(startDeg);
+          const er = rotRadians(endDeg);
+          const sx = ROT_CX + radius * Math.cos(sr);
+          const sy = ROT_CY + radius * Math.sin(sr);
+          const ex2 = ROT_CX + radius * Math.cos(er);
+          const ey2 = ROT_CY + radius * Math.sin(er);
+          const path = rotCreateSvg('path', {
+            d: 'M ' + sx + ' ' + sy + ' A ' + radius + ' ' + radius + ' 0 0 ' + (rotState.angle > 0 ? 1 : 0) + ' ' + ex2 + ' ' + ey2,
+            fill: 'none', class: 'angle-arc', 'stroke-width': 3, 'stroke-linecap': 'round'
+          });
+          arcGroup.appendChild(path);
+          const midDeg = -90 + rotState.angle / 2;
+          const lr = radius + 31;
+          const mr = rotRadians(midDeg);
+          rotAddText(angleLabel, 'α = ' + rotFmtAngle(absAngle) + '°', ROT_CX + lr * Math.cos(mr), ROT_CY + lr * Math.sin(mr), 'rot-text', 'middle', 17);
+        }
+
+        // Projection lines
+        const projLines = document.getElementById('rotProjectionLines');
+        const projLabels = document.getElementById('rotProjectionLabels');
+        projLines.replaceChildren();
+        projLabels.replaceChildren();
+
+        const px = rotMapX(rotState.x);
+        const py = rotMapY(rotState.y);
+        rotAddLine(projLines, px, py, rotMapX(rotState.x), rotMapY(0), 'fixed-proj', 2.2, '10 8');
+        rotAddLine(projLines, px, py, rotMapX(0), rotMapY(rotState.y), 'fixed-proj', 2.2, '10 8');
+        rotAddText(projLabels, 'old DV = ' + rotFmt(rotState.y), px + 14, (py + rotMapY(0)) / 2, 'fixed-text', 'start', 16);
+        rotAddText(projLabels, 'old ML = ' + rotFmt(rotState.x), (px + rotMapX(0)) / 2, py - 16, 'fixed-text', 'middle', 16);
+
+        const footX = { x: xPrime * ex.x, y: xPrime * ex.y };
+        const footY = { x: yPrime * ey.x, y: yPrime * ey.y };
+        rotAddLine(projLines, px, py, rotMapX(footX.x), rotMapY(footX.y), 'rot-proj', 2.2, '6 8');
+        rotAddLine(projLines, px, py, rotMapX(footY.x), rotMapY(footY.y), 'rot-proj', 2.2, '6 8');
+
+        const midX = { x: (rotState.x + footX.x) / 2, y: (rotState.y + footX.y) / 2 };
+        const midY = { x: (rotState.x + footY.x) / 2, y: (rotState.y + footY.y) / 2 };
+        rotAddText(projLabels, 'new DV = ' + rotFmt(yPrime), rotMapX(midX.x + 0.24 * ex.x), rotMapY(midX.y + 0.24 * ex.y), 'rot-text', 'middle', 16);
+        rotAddText(projLabels, 'new ML = ' + rotFmt(xPrime), rotMapX(midY.x + 0.24 * ey.x), rotMapY(midY.y + 0.24 * ey.y), 'rot-text', 'middle', 16);
+      }
+
+      function rotSyncFromPin() {
+        let ml = 0, dv = -2, ap = currentAp;
+        if (pinnedPoint) {
+          const coord = pixelToCoord(pinnedPoint.x * SVG_W, pinnedPoint.y * SVG_H, pinnedPoint.ap);
+          ml = coord.ml;
+          dv = coord.dv;
+          ap = coord.ap;
+        }
+        rotState.x = clamp(ml, ROT_POINT_MIN_X, ROT_POINT_MAX_X);
+        rotState.y = clamp(dv, ROT_MIN_Y, 0);
+        rotState.angle = 0;
+        rotState.ap = ap;
+      }
+
+      function enterRotationMode() {
+        if (isRotationMode) return;
+        isRotationMode = true;
+
+        // Update tabs
+        toggleRotationBtn.classList.remove('active');
+        toggleRotationBtn2.classList.add('active');
+
+        // Hide browse content, show rotation content
+        document.querySelector('.viewer-wrapper').style.display = 'none';
+        document.getElementById('pageLabel').style.display = 'none';
+        document.getElementById('coordPanel').style.display = 'none';
+        document.querySelector('.pin-section').style.display = 'none';
+        document.getElementById('regionDetail').style.display = 'none';
+        rotationContainer.classList.add('active');
+
+        // Sync opacity and grid state
+        rotState.opacity = parseFloat(atlasOpacity.value) || 0.82;
+        rotGridVisible = showGridBtn.classList.contains('active');
+
+        // Sync state from pin or defaults
+        rotSyncFromPin();
+        rotBuildAxesAndGrid();
+        rotRender();
+      }
+
+      function leaveRotationMode() {
+        if (!isRotationMode) return;
+        isRotationMode = false;
+
+        // Update tabs
+        toggleRotationBtn.classList.add('active');
+        toggleRotationBtn2.classList.remove('active');
+
+        document.querySelector('.viewer-wrapper').style.display = '';
+        document.getElementById('pageLabel').style.display = '';
+        document.getElementById('coordPanel').style.display = '';
+        document.querySelector('.pin-section').style.display = '';
+        document.getElementById('regionDetail').style.display = '';
+        rotationContainer.classList.remove('active');
+      }
+
+      // ===== ROTATION EVENTS =====
+      toggleRotationBtn.addEventListener('click', () => {
+        if (isRotationMode) leaveRotationMode();
+      });
+      toggleRotationBtn2.addEventListener('click', () => {
+        if (!isRotationMode) enterRotationMode();
+      });
+
+      rotAngleRange.addEventListener('input', function() {
+        const v = Number(this.value);
+        if (Number.isFinite(v)) { rotState.angle = Math.round(clamp(v, -90, 90)); rotRender(); }
+      });
+      rotAngleInput.addEventListener('input', function() {
+        const v = Number(this.value);
+        if (Number.isFinite(v)) { rotState.angle = Math.round(clamp(v, -90, 90)); rotRender(); }
+      });
+      rotAngleInput.addEventListener('change', function() {
+        const v = Number(this.value);
+        if (Number.isFinite(v)) { rotState.angle = Math.round(clamp(v, -90, 90)); rotRender(); }
+      });
+
+      rotResetBtn.addEventListener('click', () => {
+        rotSyncFromPin();
+        rotRender();
+      });
+
+      // ===== Rotation display controls =====
+      // ===== ROTATION POINT INTERACTION: click + drag =====
+      const rotPointGroup = document.getElementById('rotPointGroup');
+      let rotDragging = false;
+
+      function rotSvgPoint(event) {
+        const matrix = rotSvg.getScreenCTM();
+        if (!matrix) return null;
+        const pt = rotSvg.createSVGPoint();
+        pt.x = event.clientX;
+        pt.y = event.clientY;
+        return pt.matrixTransform(matrix.inverse());
+      }
+
+      // Click on SVG background (not on point) to set point
+      rotSvg.addEventListener('pointerdown', function(event) {
+        // If user clicked exactly on the point group, let the point handle it
+        if (event.target === rotPointGroup || rotPointGroup.contains(event.target)) return;
+        const pt = rotSvgPoint(event);
+        if (!pt) return;
+        const svgX = pt.x, svgY = pt.y;
+        // Map SVG coords back to ML/DV using the same formula as dragging
+        const newX = clamp((svgX - ROT_CX) / ROT_UNIT_SCALE, ROT_POINT_MIN_X, ROT_POINT_MAX_X);
+        const newY = clamp((ROT_CY - svgY) / ROT_UNIT_SCALE, ROT_MIN_Y, 0);
+        rotState.x = Math.round(newX * 1000) / 1000;
+        rotState.y = Math.round(newY * 1000) / 1000;
+        rotRender();
+      });
+
+      // Drag the point
+      rotPointGroup.addEventListener('pointerdown', function(event) {
+        rotDragging = true;
+        this.setPointerCapture(event.pointerId);
+        event.stopPropagation();
+      });
+
+      rotPointGroup.addEventListener('pointermove', function(event) {
+        if (!rotDragging) return;
+        const pt = rotSvgPoint(event);
+        if (!pt) return;
+        rotState.x = Math.round(clamp((pt.x - ROT_CX) / ROT_UNIT_SCALE, ROT_POINT_MIN_X, ROT_POINT_MAX_X) * 1000) / 1000;
+        rotState.y = Math.round(clamp((ROT_CY - pt.y) / ROT_UNIT_SCALE, ROT_MIN_Y, 0) * 1000) / 1000;
+        rotRender();
+      });
+
+      const rotStopDrag = function(event) {
+        if (!rotDragging) return;
+        rotDragging = false;
+        if (rotPointGroup.hasPointerCapture(event.pointerId)) {
+          rotPointGroup.releasePointerCapture(event.pointerId);
+        }
+      };
+      rotPointGroup.addEventListener('pointerup', rotStopDrag);
+      rotPointGroup.addEventListener('pointercancel', rotStopDrag);
+
+      // ===== ROTATION WHEEL: switch AP slices =====
+      rotSvg.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        if (!isRotationMode) return;
+        const slice = nearestSlice(rotState.ap);
+        if (!slice) return;
+        const idx = atlasIndex.findIndex(s => s.figure === slice.figure);
+        if (idx === -1) return;
+        const dir = e.deltaY < 0 ? -1 : 1;
+        const nextIdx = clamp(idx + dir, 0, atlasIndex.length - 1);
+        if (nextIdx === idx) return;
+        const nextAp = atlasIndex[nextIdx].ap;
+        rotState.ap = nextAp;
+        rotRender();
+        // Sync sidebar AP display
+        currentAp = nextAp;
+        const nextSlice = nearestSlice(nextAp);
+        apInput.value = nextAp.toFixed(2);
+        apRange.value = nextAp;
+        if (nextSlice) {
+          pageLabel.textContent = 'Figure ' + nextSlice.figure + ' | PDF p.' + nextSlice.pdfPage;
+          pageInfo.textContent = 'Figure ' + nextSlice.figure + ' · AP ' + nextSlice.ap.toFixed(2) + ' mm (偏差 ' + (nextAp - nextSlice.ap).toFixed(2) + ' mm)';
+        }
+        updateApRangeFill();
+        highlightSliceInList();
+      }, { passive: false });
+
+      // ===== MANUAL INPUT with validation =====
+      function rotValidateInputs() {
+        const ml = parseFloat(rotXInput.value);
+        const dv = parseFloat(rotYInput.value);
+        const mlOk = Number.isFinite(ml) && ml >= ROT_POINT_MIN_X && ml <= ROT_POINT_MAX_X;
+        const dvOk = Number.isFinite(dv) && dv >= ROT_MIN_Y && dv <= 0;
+        rotXInput.style.borderColor = mlOk ? 'var(--border)' : '#dc2626';
+        rotXInput.style.backgroundColor = mlOk ? '#fff' : 'rgba(220,38,38,0.06)';
+        rotYInput.style.borderColor = dvOk ? 'var(--border)' : '#dc2626';
+        rotYInput.style.backgroundColor = dvOk ? '#fff' : 'rgba(220,38,38,0.06)';
+        return mlOk && dvOk;
+      }
+
+      // Real-time validation on input
+      rotXInput.addEventListener('input', rotValidateInputs);
+      rotYInput.addEventListener('input', rotValidateInputs);
+
+      // Apply on Enter key
+      function rotApplyManualInput() {
+        if (!rotValidateInputs()) return;
+        const ml = parseFloat(rotXInput.value);
+        const dv = parseFloat(rotYInput.value);
+        rotState.x = clamp(ml, ROT_POINT_MIN_X, ROT_POINT_MAX_X);
+        rotState.y = clamp(dv, ROT_MIN_Y, 0);
+        rotRender();
+      }
+      rotXInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') rotApplyManualInput(); });
+      rotYInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') rotApplyManualInput(); });
+      rotXInput.addEventListener('blur', rotApplyManualInput);
+      rotYInput.addEventListener('blur', rotApplyManualInput);
 
       preloadAtlasImages();
     })();
   </script>
-</body>
-</html>
+
+</body></html>

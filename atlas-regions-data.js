@@ -1,6 +1,6 @@
 // 自动从脑图谱PDF索引页提取的脑区数据
 // 来源: 脑图谱.pdf 第2-21页 (Paxinos & Franklin 4th Ed.)
-const ATLAS_REGIONS = [
+window.ATLAS_REGIONS = [
   {abbr:"E/OV",name:"ependymal and subendymal layer/olfactory ventricle",figStart:1,figEnd:14,apStart:4.25,apEnd:1.97},
   {abbr:"Epl",name:"external plexiform layer of the olfactory bulb",figStart:1,figEnd:9,apStart:4.25,apEnd:2.57},
   {abbr:"Fl",name:"glomerular layer of the olfactory bulb",figStart:1,figEnd:8,apStart:4.25,apEnd:2.65},
